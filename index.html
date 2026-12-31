@@ -3,8 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#07060a" />
-  <meta name="description" content="assets — dark minimalist bio, live presence, audio engine & interactive shell." />
   <title>assets — bio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,73 +11,46 @@
     rel="stylesheet"
   />
   <style>
-    /* ==========================================================================
-       1. DESIGN TOKENS & THEMES
-       ========================================================================== */
     :root {
       --bg: #07060a;
-      --bg-elevated: #0d0b12;
-      --surface: rgba(14, 12, 18, 0.78);
-      --surface-hover: rgba(20, 17, 26, 0.88);
-      --surface-strong: rgba(16, 13, 22, 0.94);
-      --line: rgba(255, 255, 255, 0.09);
-      --line-strong: rgba(255, 255, 255, 0.22);
+      --surface: rgba(12, 10, 16, 0.72);
+      --surface-strong: rgba(18, 15, 24, 0.94);
+      --line: rgba(255, 255, 255, 0.11);
+      --line-strong: rgba(255, 255, 255, 0.24);
       --text: #f3f1f7;
-      --text-soft: #d2cddb;
-      --muted: #9b95a8;
+      --muted: #9f99ad;
       --accent: #e11d48;
       --accent-2: #fb7185;
-      --accent-glow: rgba(225, 29, 72, 0.34);
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --err: #ef4444;
-      --radius-xl: 26px;
+      --accent-glow: rgba(225, 29, 72, 0.36);
       --radius-lg: 22px;
       --radius-md: 14px;
       --radius-sm: 10px;
-      --radius-pill: 999px;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --font-serif: "Instrument Serif", Georgia, serif;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.48);
     }
 
     html[data-theme="violet"] {
       --accent: #a855f7;
       --accent-2: #d8b4fe;
-      --accent-glow: rgba(168, 85, 247, 0.34);
+      --accent-glow: rgba(168, 85, 247, 0.36);
     }
 
     html[data-theme="cyan"] {
       --accent: #06b6d4;
       --accent-2: #67e8f9;
-      --accent-glow: rgba(6, 182, 212, 0.32);
+      --accent-glow: rgba(6, 182, 212, 0.34);
     }
 
     html[data-theme="emerald"] {
       --accent: #10b981;
       --accent-2: #6ee7b7;
-      --accent-glow: rgba(16, 185, 129, 0.32);
+      --accent-glow: rgba(16, 185, 129, 0.34);
     }
 
-    html[data-theme="amber"] {
-      --accent: #f59e0b;
-      --accent-2: #fcd34d;
-      --accent-glow: rgba(245, 158, 11, 0.32);
-    }
-
-    /* ==========================================================================
-       2. RESET & BASE
-       ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      color-scheme: dark;
     }
 
     html, body {
@@ -91,7 +62,6 @@
       line-height: 1.5;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
 
     a {
@@ -99,49 +69,20 @@
       text-decoration: none;
     }
 
-    button, input {
+    button {
       font: inherit;
       color: inherit;
-    }
-
-    button {
       background: none;
       border: 0;
       cursor: pointer;
     }
 
     button:disabled {
-      opacity: 0.42;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
-    ::selection {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.02);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--accent);
-    }
-
-    /* ==========================================================================
-       3. BACKGROUND LAYERS (WEBGL, RAIN, MATRIX, VIGNETTE)
-       ========================================================================== */
-    #shaderBg,
-    #ambientRain,
-    #matrixCanvas {
+    #shaderBg, #ambientRain {
       position: fixed;
       inset: 0;
       width: 100vw;
@@ -150,17 +91,15 @@
     }
 
     #shaderBg { z-index: 0; }
-    #ambientRain { z-index: 1; opacity: 0.72; transition: opacity 0.35s ease; }
-    #matrixCanvas { z-index: 2; opacity: 0; transition: opacity 0.4s ease; }
-    #matrixCanvas.is-active { opacity: 0.42; }
+    #ambientRain { z-index: 1; opacity: 0.72; transition: opacity 0.3s ease; }
 
     .vignette {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 3;
+      z-index: 2;
       background:
-        radial-gradient(circle at 50% 22%, transparent 0%, rgba(5, 4, 8, 0.48) 68%, rgba(3, 2, 5, 0.9) 100%),
+        radial-gradient(circle at 50% 25%, transparent 0%, rgba(5, 4, 8, 0.45) 70%, rgba(3, 2, 5, 0.88) 100%),
         repeating-linear-gradient(
           to bottom,
           rgba(255, 255, 255, 0.012) 0px,
@@ -170,22 +109,15 @@
         );
     }
 
-    /* ==========================================================================
-       4. ENTRY GATE
-       ========================================================================== */
     .gate {
       position: fixed;
       inset: 0;
-      z-index: 80;
+      z-index: 50;
       display: grid;
       place-items: center;
-      padding: 20px;
-      background:
-        radial-gradient(circle at 50% 45%, var(--accent-glow) 0%, transparent 45%),
-        rgba(6, 5, 9, 0.88);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      transition: opacity 0.6s var(--ease-out), visibility 0.6s var(--ease-out);
+      background: rgba(6, 5, 9, 0.82);
+      overflow: hidden;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
     }
 
     .gate.is-hidden {
@@ -194,56 +126,54 @@
       pointer-events: none;
     }
 
-    .gate-inner {
-      display: grid;
-      justify-items: center;
-      gap: 16px;
+    .gate-shader {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    .gate-ui {
+      position: relative;
+      z-index: 2;
       text-align: center;
     }
 
-    .gate-brand {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: clamp(46px, 9vw, 76px);
-      line-height: 0.95;
-      letter-spacing: 0.01em;
-      text-shadow: 0 0 38px var(--accent-glow);
-    }
-
     .gate-btn {
-      padding: 16px 36px;
-      border-radius: var(--radius-pill);
+      padding: 18px 36px;
+      border-radius: 999px;
       border: 1px solid var(--line-strong);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(10, 8, 14, 0.65);
+      backdrop-filter: blur(12px);
       color: var(--text);
-      letter-spacing: 0.24em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       font-size: 12px;
-      box-shadow: 0 0 42px var(--accent-glow), inset 0 0 20px rgba(255, 255, 255, 0.04);
-      transition: transform 0.22s var(--ease-out), border-color 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 0 44px var(--accent-glow), inset 0 0 20px rgba(255, 255, 255, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .gate-btn:hover {
-      transform: translateY(-2px) scale(1.02);
+      transform: translateY(-2px);
       border-color: var(--accent);
-      box-shadow: 0 0 60px var(--accent-glow), inset 0 0 26px rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 60px var(--accent-glow), inset 0 0 24px rgba(255, 255, 255, 0.09);
     }
 
     .gate-hint {
+      margin-top: 14px;
       font-size: 11px;
       color: var(--muted);
       letter-spacing: 0.08em;
     }
 
-    /* ==========================================================================
-       5. LAYOUT & HUD
-       ========================================================================== */
     .shell-wrap {
       position: relative;
       z-index: 10;
-      max-width: 1220px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 20px 18px 72px;
+      padding: 22px 18px 64px;
       display: grid;
       gap: 16px;
     }
@@ -253,21 +183,20 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 11px 15px;
+      gap: 12px;
+      padding: 12px 16px;
       border-radius: var(--radius-lg);
       border: 1px solid var(--line);
       background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
 
     .hud-left, .hud-right {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
 
     .brand-dot {
@@ -275,21 +204,15 @@
       height: 9px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 14px var(--accent);
-      animation: pulseDot 2.4s ease-in-out infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(0.78); opacity: 0.65; }
+      box-shadow: 0 0 12px var(--accent);
     }
 
     .brand-title {
-      font-weight: 700;
-      letter-spacing: 0.14em;
+      font-weight: 600;
+      letter-spacing: 0.12em;
       font-size: 12px;
       text-transform: uppercase;
-      margin-right: 4px;
+      margin-right: 6px;
     }
 
     .pill-badge {
@@ -297,13 +220,13 @@
       align-items: center;
       gap: 6px;
       padding: 5px 11px;
-      border-radius: var(--radius-pill);
+      border-radius: 999px;
       border: 1px solid var(--line);
       background: rgba(255, 255, 255, 0.03);
       font-size: 11px;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--text);
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease, color 0.2s ease;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .pill-badge.interactive:hover,
@@ -322,23 +245,9 @@
       color: #86efac;
     }
 
-    .kbd {
-      display: inline-grid;
-      place-items: center;
-      padding: 1px 5px;
-      border-radius: 5px;
-      border: 1px solid var(--line-strong);
-      background: rgba(255, 255, 255, 0.05);
-      font-size: 10px;
-      color: var(--muted);
-    }
-
-    /* ==========================================================================
-       6. BENTO GRID & TILT CARDS
-       ========================================================================== */
     .bento-3 {
       display: grid;
-      grid-template-columns: 1.06fr 1fr 1.04fr;
+      grid-template-columns: 1.08fr 1fr 1fr;
       gap: 16px;
       align-items: stretch;
     }
@@ -352,32 +261,23 @@
       border-radius: var(--radius-lg);
       border: 1px solid var(--line);
       background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
       overflow: hidden;
-      transform-style: preserve-3d;
-      transition: border-color 0.25s ease, transform 0.2s var(--ease-out);
-      --mx: 50%;
-      --my: 50%;
     }
 
-    .card:hover {
-      border-color: color-mix(in srgb, var(--accent) 38%, var(--line-strong));
-    }
-
-    .card::before {
-      content: "";
+    .card-shader {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.48;
       pointer-events: none;
-      background:
-        radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
-        linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0%, transparent 45%);
-      opacity: 0.9;
+      z-index: 0;
     }
 
-    .card > * {
+    .card > :not(.card-shader) {
       position: relative;
       z-index: 1;
     }
@@ -390,9 +290,6 @@
       font-size: 11px;
     }
 
-    /* ==========================================================================
-       7. PROFILE CARD
-       ========================================================================== */
     .profile-box {
       flex: 1;
       display: flex;
@@ -404,7 +301,7 @@
       border: 1px solid var(--line);
       background:
         radial-gradient(circle at 50% 0%, var(--accent-glow) 0%, transparent 65%),
-        rgba(8, 7, 12, 0.68);
+        rgba(8, 7, 12, 0.58);
     }
 
     .profile-hero {
@@ -419,17 +316,17 @@
     .profile-name {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 44px;
-      line-height: 0.96;
-      letter-spacing: 0.01em;
+      font-size: 40px;
+      line-height: 1;
+      color: var(--text);
     }
 
     .profile-age {
       font-size: 12px;
       color: var(--accent-2);
       border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
+      padding: 3px 9px;
+      border-radius: 999px;
       background: rgba(255, 255, 255, 0.03);
     }
 
@@ -452,51 +349,17 @@
     }
 
     .chip {
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
+      padding: 4px 9px;
+      border-radius: 999px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.04);
       font-size: 11px;
       color: var(--text);
-      transition: border-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .chip:hover {
-      border-color: var(--line-strong);
-      transform: translateY(-1px);
     }
 
     .chip.ai {
-      border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 40%, transparent);
       color: var(--accent-2);
-    }
-
-    .profile-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--line);
-    }
-
-    .stat-cell {
-      padding: 8px 9px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .stat-val {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .stat-key {
-      font-size: 9px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
     }
 
     .profile-foot {
@@ -505,7 +368,8 @@
       justify-content: space-between;
       font-size: 11px;
       color: var(--muted);
-      padding-top: 4px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
     }
 
     .links-row {
@@ -516,9 +380,9 @@
 
     .link-pill {
       padding: 6px 12px;
-      border-radius: var(--radius-pill);
+      border-radius: 999px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.04);
       font-size: 11px;
       transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
     }
@@ -529,31 +393,22 @@
       transform: translateY(-1px);
     }
 
-    /* ==========================================================================
-       8. DISCORD / LANYARD CARD
-       ========================================================================== */
     .discord-head {
       display: flex;
       align-items: center;
       gap: 13px;
     }
 
-    .status-ring {
-      position: relative;
-      flex-shrink: 0;
-    }
-
     .avatar-wrap {
-      width: 60px;
-      height: 60px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
+      flex-shrink: 0;
       border: 1px solid var(--line-strong);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
       display: grid;
       place-items: center;
       overflow: hidden;
-      font-weight: 700;
-      color: var(--accent-2);
     }
 
     .avatar-wrap img {
@@ -562,25 +417,28 @@
       object-fit: cover;
     }
 
+    .status-ring {
+      position: relative;
+    }
+
     .status-dot {
       position: absolute;
       right: 1px;
       bottom: 1px;
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       border: 2px solid #0b090f;
       background: #71717a;
       z-index: 2;
     }
 
-    .status-dot.online { background: var(--ok); box-shadow: 0 0 10px rgba(34, 197, 94, 0.6); }
-    .status-dot.idle { background: var(--warn); box-shadow: 0 0 10px rgba(245, 158, 11, 0.6); }
-    .status-dot.dnd { background: var(--err); box-shadow: 0 0 10px rgba(239, 68, 68, 0.6); }
+    .status-dot.online { background: #22c55e; }
+    .status-dot.idle { background: #f59e0b; }
+    .status-dot.dnd { background: #ef4444; }
 
     .discord-names {
       min-width: 0;
-      flex: 1;
     }
 
     .discord-global {
@@ -596,26 +454,14 @@
       color: var(--muted);
     }
 
-    .custom-status {
-      padding: 8px 11px;
-      border-radius: var(--radius-sm);
-      border: 1px dashed var(--line-strong);
-      background: rgba(255, 255, 255, 0.02);
-      font-size: 11px;
-      color: var(--text-soft);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
     .activity-box {
       padding: 12px 13px;
       border-radius: var(--radius-md);
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.025);
+      background: rgba(8, 7, 12, 0.55);
       display: grid;
       gap: 4px;
-      min-height: 76px;
+      min-height: 74px;
       align-content: center;
     }
 
@@ -631,12 +477,6 @@
       word-break: break-word;
     }
 
-    .activity-elapsed {
-      font-size: 10px;
-      color: var(--accent-2);
-      margin-top: 2px;
-    }
-
     .copy-grid {
       margin-top: auto;
       display: grid;
@@ -648,18 +488,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 9px 11px;
+      padding: 8px 11px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.025);
+      background: rgba(8, 7, 12, 0.55);
       font-size: 11px;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .copy-row:hover {
       border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.06);
-      transform: translateX(2px);
+      background: rgba(255, 255, 255, 0.07);
     }
 
     .copy-key {
@@ -675,9 +514,6 @@
       white-space: nowrap;
     }
 
-    /* ==========================================================================
-       9. AUDIO PLAYER + VISUALIZER + PLAYLIST
-       ========================================================================== */
     .player-top {
       display: flex;
       align-items: center;
@@ -691,11 +527,11 @@
       border: 1px solid var(--line-strong);
       background:
         radial-gradient(circle at 30% 30%, var(--accent-glow), transparent 70%),
-        rgba(255, 255, 255, 0.03);
+        rgba(255, 255, 255, 0.04);
       display: grid;
       place-items: center;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--accent-2);
       flex-shrink: 0;
       overflow: hidden;
@@ -704,7 +540,7 @@
 
     .cover-box.is-playing {
       border-color: var(--accent);
-      box-shadow: 0 0 26px var(--accent-glow);
+      box-shadow: 0 0 24px var(--accent-glow);
     }
 
     .cover-box img {
@@ -734,24 +570,9 @@
       text-overflow: ellipsis;
     }
 
-    .viz-wrap {
-      height: 44px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--line);
-      background: rgba(6, 5, 10, 0.65);
-      overflow: hidden;
-      padding: 4px 6px;
-    }
-
-    #vizCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
     .seek-wrap {
       display: grid;
-      gap: 5px;
+      gap: 6px;
     }
 
     .seek-bar {
@@ -769,17 +590,16 @@
 
     .player-controls {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 5px;
+      gap: 6px;
     }
 
     .ctrl-btn {
-      padding: 6px 10px;
-      border-radius: var(--radius-pill);
+      padding: 6px 11px;
+      border-radius: 999px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(8, 7, 12, 0.55);
       font-size: 11px;
       transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
@@ -809,78 +629,32 @@
       cursor: pointer;
     }
 
-    .playlist-drawer {
-      display: grid;
-      gap: 4px;
-      max-height: 148px;
-      overflow-y: auto;
-      padding-right: 3px;
-      border-top: 1px solid var(--line);
-      padding-top: 8px;
-    }
-
-    .pl-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-      text-align: left;
-      padding: 6px 9px;
-      border-radius: 9px;
-      border: 1px solid transparent;
-      background: rgba(255, 255, 255, 0.02);
-      font-size: 11px;
-      color: var(--muted);
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-    }
-
-    .pl-item:hover {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-    }
-
-    .pl-item.is-active {
-      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-      background: color-mix(in srgb, var(--accent) 14%, transparent);
-      color: var(--text);
-    }
-
-    .pl-idx {
-      font-size: 10px;
-      color: var(--accent-2);
-      width: 18px;
-      flex-shrink: 0;
-    }
-
-    .pl-name {
-      flex: 1;
-      white-space: nowrap;
+    .spotify-embed {
+      margin-top: auto;
+      border-radius: 12px;
       overflow: hidden;
-      text-overflow: ellipsis;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.35);
     }
 
-    /* ==========================================================================
-       10. BRANCH SECTION (NODES / PLAYLIST / SHELL / SETTINGS)
-       ========================================================================== */
     .branch-card {
       gap: 16px;
     }
 
     .tab-row {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
 
     .tab-btn {
       padding: 6px 14px;
-      border-radius: var(--radius-pill);
+      border-radius: 999px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.025);
+      background: rgba(8, 7, 12, 0.55);
       font-size: 11px;
       letter-spacing: 0.08em;
-      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .tab-btn.is-active {
@@ -891,16 +665,10 @@
 
     .branch-panel {
       display: none;
-      animation: fadePanel 0.25s var(--ease-out);
     }
 
     .branch-panel.is-active {
       display: block;
-    }
-
-    @keyframes fadePanel {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .nodes-grid {
@@ -910,18 +678,12 @@
     }
 
     .node-item {
-      padding: 15px;
+      padding: 14px;
       border-radius: var(--radius-md);
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.025);
+      background: rgba(8, 7, 12, 0.58);
       display: grid;
       gap: 6px;
-      transition: border-color 0.2s ease, transform 0.18s var(--ease-out);
-    }
-
-    .node-item:hover {
-      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-      transform: translateY(-2px);
     }
 
     .node-id {
@@ -940,66 +702,29 @@
       color: var(--muted);
     }
 
-    .spotify-embed {
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: rgba(0, 0, 0, 0.35);
-    }
-
-    .settings-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 15px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.025);
-    }
-
-    .setting-title {
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .setting-desc {
-      font-size: 10px;
-      color: var(--muted);
-    }
-
-    /* Terminal Shell */
     .shell-box {
       border-radius: var(--radius-md);
       border: 1px solid var(--line);
-      background: rgba(5, 4, 9, 0.88);
+      background: rgba(5, 4, 9, 0.85);
       padding: 14px;
       display: grid;
       gap: 10px;
     }
 
     .shell-log {
-      min-height: 190px;
-      max-height: 300px;
+      min-height: 150px;
+      max-height: 240px;
       overflow-y: auto;
       font-size: 12px;
       display: grid;
       gap: 4px;
       align-content: start;
       white-space: pre-wrap;
-      word-break: break-word;
     }
 
     .shell-line.dim { color: var(--muted); }
     .shell-line.acc { color: var(--accent-2); }
     .shell-line.ok { color: #86efac; }
-    .shell-line.err { color: #fca5a5; }
 
     .shell-form {
       display: flex;
@@ -1020,105 +745,19 @@
       background: transparent;
       border: 0;
       outline: 0;
-      font-size: 12px;
-    }
-
-    /* ==========================================================================
-       11. COMMAND PALETTE (CTRL+K)
-       ========================================================================== */
-    .palette-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      display: grid;
-      place-items: start center;
-      padding: 12vh 16px 20px;
-      background: rgba(4, 3, 7, 0.76);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.2s ease, visibility 0.2s ease;
-    }
-
-    .palette-backdrop.is-open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    .palette {
-      width: min(560px, 100%);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--line-strong);
-      background: var(--surface-strong);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75), 0 0 40px var(--accent-glow);
-      overflow: hidden;
-    }
-
-    .palette-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 15px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .palette-input {
-      flex: 1;
-      background: transparent;
-      border: 0;
-      outline: 0;
-      font-size: 13px;
-    }
-
-    .palette-list {
-      max-height: 310px;
-      overflow-y: auto;
-      padding: 8px;
-      display: grid;
-      gap: 4px;
-    }
-
-    .pal-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 10px;
-      text-align: left;
-      font-size: 12px;
-      color: var(--text-soft);
-      transition: background 0.14s ease, color 0.14s ease;
-    }
-
-    .pal-item:hover,
-    .pal-item.is-selected {
-      background: color-mix(in srgb, var(--accent) 22%, transparent);
       color: var(--text);
+      font: inherit;
+      font-size: 12px;
     }
 
-    .pal-cat {
-      font-size: 10px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    /* ==========================================================================
-       12. TOAST & RESPONSIVE
-       ========================================================================== */
     .toast {
       position: fixed;
       left: 50%;
       bottom: 26px;
       transform: translateX(-50%) translateY(16px);
-      z-index: 95;
+      z-index: 60;
       padding: 9px 18px;
-      border-radius: var(--radius-pill);
+      border-radius: 999px;
       border: 1px solid var(--accent);
       background: var(--surface-strong);
       color: var(--text);
@@ -1135,34 +774,9 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    .site-foot {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 4px 6px 0;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    @media (max-width: 1024px) {
-      .bento-3 {
-        grid-template-columns: 1fr 1fr;
-      }
-      .bento-3 .card:last-child {
-        grid-column: span 2;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .bento-3,
-      .nodes-grid,
-      .settings-grid {
+    @media (max-width: 980px) {
+      .bento-3, .nodes-grid {
         grid-template-columns: 1fr;
-      }
-      .bento-3 .card:last-child {
-        grid-column: auto;
       }
     }
   </style>
@@ -1170,19 +784,16 @@
 <body>
   <canvas id="shaderBg" aria-hidden="true"></canvas>
   <canvas id="ambientRain" aria-hidden="true"></canvas>
-  <canvas id="matrixCanvas" aria-hidden="true"></canvas>
   <div class="vignette" aria-hidden="true"></div>
 
-  <!-- Entry Gate -->
   <div class="gate" id="gate">
-    <div class="gate-inner">
-      <div class="gate-brand">assets</div>
+    <canvas class="gate-shader" data-water-shader="1.45" aria-hidden="true"></canvas>
+    <div class="gate-ui">
       <button class="gate-btn" id="enterBtn" type="button">click to enter</button>
-      <div class="gate-hint">audio engine · webgl domain-warp · ctrl+k palette</div>
+      <div class="gate-hint">assets-bio · water shaders + audio</div>
     </div>
   </div>
 
-  <!-- Main Content -->
   <main class="shell-wrap">
     <header class="hud">
       <div class="hud-left">
@@ -1190,22 +801,19 @@
         <span class="brand-title">assets</span>
         <span class="pill-badge" id="fpsBadge">60 FPS</span>
         <span class="pill-badge" id="clockBadge">--:--:--</span>
-        <span class="pill-badge" id="glBadge">webgl</span>
       </div>
       <div class="hud-right">
-        <button class="pill-badge interactive" id="paletteBtn" type="button">cmd <span class="kbd">Ctrl+K</span></button>
         <button class="pill-badge interactive" id="rainToggle" type="button">rain: on</button>
         <button class="pill-badge interactive is-active" data-theme-btn="crimson" type="button">crimson</button>
         <button class="pill-badge interactive" data-theme-btn="violet" type="button">violet</button>
         <button class="pill-badge interactive" data-theme-btn="cyan" type="button">cyan</button>
         <button class="pill-badge interactive" data-theme-btn="emerald" type="button">emerald</button>
-        <button class="pill-badge interactive" data-theme-btn="amber" type="button">amber</button>
       </div>
     </header>
 
     <section class="bento-3" id="bio">
-      <!-- Card 1: Profile -->
-      <article class="card tilt-card">
+      <article class="card">
+        <canvas class="card-shader" data-water-shader="1.15" aria-hidden="true"></canvas>
         <div class="card-top">
           <span class="pill-badge">profile</span>
           <span class="pill-badge accent" id="lanyardBadge">lanyard init</span>
@@ -1247,21 +855,6 @@
             </div>
           </div>
 
-          <div class="profile-stats">
-            <div class="stat-cell">
-              <div class="stat-val" id="statTracks">07</div>
-              <div class="stat-key">tracks</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-val">05</div>
-              <div class="stat-key">themes</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-val" id="statVisits">01</div>
-              <div class="stat-key">visits</div>
-            </div>
-          </div>
-
           <div class="profile-foot">
             <span id="browserTimeLabel">local time</span>
             <span id="themeLabel">theme: crimson</span>
@@ -1270,14 +863,14 @@
 
         <div class="links-row">
           <a class="link-pill" href="#branch">branch</a>
-          <button class="link-pill" id="jumpShellBtn" type="button">shell</button>
+          <button class="link-pill" id="jumpShellBtn" type="button">calc.py</button>
           <a class="link-pill" href="https://discord.com/users/1337034794852417586" target="_blank" rel="noreferrer">discord</a>
           <a class="link-pill" href="https://t.me/ExtraPython" target="_blank" rel="noreferrer">telegram</a>
         </div>
       </article>
 
-      <!-- Card 2: Discord Presence -->
-      <article class="card tilt-card">
+      <article class="card">
+        <canvas class="card-shader" data-water-shader="1.3" aria-hidden="true"></canvas>
         <div class="card-top">
           <span class="pill-badge">discord</span>
           <span class="pill-badge" id="presenceState">offline</span>
@@ -1296,12 +889,9 @@
           </div>
         </div>
 
-        <div class="custom-status" id="customStatus">no custom status</div>
-
         <div class="activity-box">
           <div class="activity-title" id="activityTitle">no active session</div>
           <div class="activity-sub" id="activitySub">waiting for lanyard presence...</div>
-          <div class="activity-elapsed" id="activityElapsed"></div>
         </div>
 
         <div class="copy-grid">
@@ -1316,8 +906,8 @@
         </div>
       </article>
 
-      <!-- Card 3: Audio Player + Visualizer + Playlist -->
-      <article class="card tilt-card">
+      <article class="card">
+        <canvas class="card-shader" data-water-shader="1.55" aria-hidden="true"></canvas>
         <div class="card-top">
           <span class="pill-badge" id="audioBadge">audio</span>
           <span class="pill-badge" id="trackCounter">01 / 07</span>
@@ -1329,12 +919,8 @@
           </div>
           <div class="track-meta">
             <div class="track-title" id="trackTitle">Baby Cute — Универ</div>
-            <div class="track-sub" id="trackSub">local rotation · ready</div>
+            <div class="track-sub" id="trackSub">local rotation</div>
           </div>
-        </div>
-
-        <div class="viz-wrap">
-          <canvas id="vizCanvas" aria-hidden="true"></canvas>
         </div>
 
         <div class="seek-wrap">
@@ -1349,8 +935,7 @@
           <button class="ctrl-btn" id="prevBtn" type="button">prev</button>
           <button class="ctrl-btn is-active" id="playBtn" type="button">play</button>
           <button class="ctrl-btn" id="nextBtn" type="button">next</button>
-          <button class="ctrl-btn" id="shuffleBtn" type="button" title="shuffle">shfl</button>
-          <button class="ctrl-btn" id="repeatBtn" type="button" title="repeat mode">rep: all</button>
+          <button class="ctrl-btn" id="shuffleBtn" type="button" title="shuffle">shuffle</button>
         </div>
 
         <div class="vol-row">
@@ -1359,63 +944,6 @@
           <span id="volPct">45%</span>
         </div>
 
-        <div class="playlist-drawer" id="playlistDrawer" aria-label="track list"></div>
-      </article>
-    </section>
-
-    <!-- Branch Section -->
-    <section class="card branch-card" id="branch">
-      <div class="card-top">
-        <div class="tab-row">
-          <button class="tab-btn is-active" data-tab="nodes" type="button">nodes</button>
-          <button class="tab-btn" data-tab="shell" type="button">shell</button>
-          <button class="tab-btn" data-tab="spotify" type="button">spotify</button>
-          <button class="tab-btn" data-tab="settings" type="button">settings</button>
-        </div>
-        <span class="pill-badge">space · ← · → · m mute · ctrl+k</span>
-      </div>
-
-      <!-- Nodes -->
-      <div class="branch-panel is-active" id="panel-nodes">
-        <div class="nodes-grid">
-          <div class="node-item">
-            <div class="node-id">NODE 01</div>
-            <div class="node-title">webgl + rain + matrix</div>
-            <div class="node-desc">domain-warped GLSL shader with recovery, dynamic rain puddles & optional matrix rain.</div>
-          </div>
-          <div class="node-item">
-            <div class="node-id">NODE 02</div>
-            <div class="node-title">lanyard live stream</div>
-            <div class="node-desc">websocket presence with heartbeat, custom status, elapsed timer & REST fallback.</div>
-          </div>
-          <div class="node-item">
-            <div class="node-id">NODE 03</div>
-            <div class="node-title">audio engine v3</div>
-            <div class="node-desc">7 local tracks, Web Audio spectrum visualizer, shuffle, repeat modes & spotify override.</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Shell -->
-      <div class="branch-panel" id="panel-shell">
-        <div class="shell-box">
-          <div class="shell-log" id="shellLog">
-            <div class="shell-line dim">assets-shell v3.0 — type "help", "neofetch", "ls" or "calc.py 2+2*5"</div>
-          </div>
-          <form class="shell-form" id="shellForm" autocomplete="off">
-            <span class="shell-prompt">extra@assets:~$</span>
-            <input
-              class="shell-input"
-              id="shellInput"
-              type="text"
-              placeholder="help | neofetch | ls | play | next | theme violet | matrix | calc.py 12*8"
-            />
-          </form>
-        </div>
-      </div>
-
-      <!-- Spotify Embed -->
-      <div class="branch-panel" id="panel-spotify">
         <div class="spotify-embed">
           <iframe
             style="border-radius:12px"
@@ -1428,60 +956,52 @@
             loading="lazy"
           ></iframe>
         </div>
+      </article>
+    </section>
+
+    <section class="card branch-card" id="branch">
+      <canvas class="card-shader" data-water-shader="1.0" aria-hidden="true"></canvas>
+      <div class="card-top">
+        <div class="tab-row">
+          <button class="tab-btn is-active" data-tab="nodes" type="button">nodes</button>
+          <button class="tab-btn" data-tab="shell" type="button">shell</button>
+        </div>
+        <span class="pill-badge">hotkeys: space · ← · →</span>
       </div>
 
-      <!-- Settings -->
-      <div class="branch-panel" id="panel-settings">
-        <div class="settings-grid">
-          <div class="setting-row">
-            <div>
-              <div class="setting-title">Ambient Rain</div>
-              <div class="setting-desc">Diagonal drops & floor ripples</div>
-            </div>
-            <button class="ctrl-btn" id="setRainBtn" type="button">on</button>
+      <div class="branch-panel is-active" id="panel-nodes">
+        <div class="nodes-grid">
+          <div class="node-item">
+            <div class="node-id">NODE 01</div>
+            <div class="node-title">water shaders + rain</div>
+            <div class="node-desc">domain-warped puddle & ripple GLSL shaders across background, gate, and cards.</div>
           </div>
-          <div class="setting-row">
-            <div>
-              <div class="setting-title">Matrix Overlay</div>
-              <div class="setting-desc">Green/accent falling glyphs</div>
-            </div>
-            <button class="ctrl-btn" id="setMatrixBtn" type="button">off</button>
+          <div class="node-item">
+            <div class="node-id">NODE 02</div>
+            <div class="node-title">lanyard live</div>
+            <div class="node-desc">websocket presence stream with automatic REST fallback for stability.</div>
           </div>
-          <div class="setting-row">
-            <div>
-              <div class="setting-title">3D Card Tilt</div>
-              <div class="setting-desc">Subtle perspective on hover</div>
-            </div>
-            <button class="ctrl-btn is-active" id="setTiltBtn" type="button">on</button>
-          </div>
-          <div class="setting-row">
-            <div>
-              <div class="setting-title">Reset Preferences</div>
-              <div class="setting-desc">Clear saved theme & audio state</div>
-            </div>
-            <button class="ctrl-btn" id="resetPrefsBtn" type="button">reset</button>
+          <div class="node-item">
+            <div class="node-id">NODE 03</div>
+            <div class="node-title">audio engine</div>
+            <div class="node-desc">7-track local rotation with shuffle, hotkeys, error skip, and spotify override.</div>
           </div>
         </div>
       </div>
-    </section>
 
-    <footer class="site-foot">
-      <span>assets-bio v3.0 · built with HTML / CSS / JS / WebGL</span>
-      <span>@ExtraPython · local time synced</span>
-    </footer>
-  </main>
-
-  <!-- Command Palette -->
-  <div class="palette-backdrop" id="paletteBackdrop" aria-hidden="true">
-    <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
-      <div class="palette-head">
-        <span style="color:var(--accent-2)">›</span>
-        <input class="palette-input" id="paletteInput" type="text" placeholder="Type a command or track name..." />
-        <button class="kbd" id="paletteClose" type="button">ESC</button>
+      <div class="branch-panel" id="panel-shell">
+        <div class="shell-box">
+          <div class="shell-log" id="shellLog">
+            <div class="shell-line dim">assets-shell v2.0 — type "help" or run "calc.py"</div>
+          </div>
+          <form class="shell-form" id="shellForm" autocomplete="off">
+            <span class="shell-prompt">extra@assets:~$</span>
+            <input class="shell-input" id="shellInput" type="text" placeholder="help | whoami | stack | ai | calc.py 2+2*5 | clear" />
+          </form>
+        </div>
       </div>
-      <div class="palette-list" id="paletteList"></div>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite">copied!</div>
   <audio id="bgm" preload="metadata"></audio>
@@ -1490,12 +1010,8 @@
     (() => {
       "use strict";
 
-      /* ========================================================================
-         1. CONFIG & PLAYLIST
-         ======================================================================== */
       const DISCORD_ID = "1337034794852417586";
       const DEFAULT_TITLE = "assets — bio";
-
       const tracks = [
         { title: "Baby Cute — Универ", src: "./track.m4a" },
         { title: "Edo Hunnidz — Мен Қазақпын", src: "track2.m4a" },
@@ -1510,59 +1026,31 @@
         crimson: [0.88, 0.11, 0.28],
         violet: [0.66, 0.33, 0.97],
         cyan: [0.02, 0.71, 0.83],
-        emerald: [0.06, 0.73, 0.51],
-        amber: [0.96, 0.62, 0.04]
+        emerald: [0.06, 0.73, 0.51]
       };
 
-      const STORE = {
-        get(k, fallback) {
-          try {
-            const v = localStorage.getItem(k);
-            return v === null ? fallback : v;
-          } catch {
-            return fallback;
-          }
-        },
-        set(k, v) {
-          try { localStorage.setItem(k, String(v)); } catch {}
-        },
-        clearAll() {
-          try {
-            ["assets_theme", "assets_rain", "assets_matrix", "assets_tilt", "assets_vol", "assets_track", "assets_shuffle", "assets_repeat"].forEach((k) => localStorage.removeItem(k));
-          } catch {}
-        }
-      };
-
-      /* ========================================================================
-         2. STATE & HELPERS
-         ======================================================================== */
-      let currentTheme = STORE.get("assets_theme", "crimson");
+      let currentTheme = localStorage.getItem("assets_theme") || "crimson";
       if (!THEME_RGB[currentTheme]) currentTheme = "crimson";
-      let rainEnabled = STORE.get("assets_rain", "on") !== "off";
-      let matrixEnabled = STORE.get("assets_matrix", "off") === "on";
-      let tiltEnabled = STORE.get("assets_tilt", "on") !== "off";
-
-      const visits = Math.max(1, parseInt(STORE.get("assets_visits", "0"), 10) + 1);
-      STORE.set("assets_visits", visits);
-      document.getElementById("statVisits").textContent = String(visits).padStart(2, "0");
-      document.getElementById("statTracks").textContent = String(tracks.length).padStart(2, "0");
+      let rainEnabled = localStorage.getItem("assets_rain") !== "off";
 
       const htmlEl = document.documentElement;
+      const themeLabel = document.getElementById("themeLabel");
+      const rainToggle = document.getElementById("rainToggle");
       const toastEl = document.getElementById("toast");
-      let toastTimer = null;
 
+      let toastTimer = null;
       function showToast(msg = "copied!") {
         toastEl.textContent = msg;
         toastEl.classList.add("is-show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove("is-show"), 1600);
+        toastTimer = setTimeout(() => toastEl.classList.remove("is-show"), 1500);
       }
 
       function applyTheme(name) {
         currentTheme = THEME_RGB[name] ? name : "crimson";
         htmlEl.setAttribute("data-theme", currentTheme);
-        STORE.set("assets_theme", currentTheme);
-        document.getElementById("themeLabel").textContent = `theme: ${currentTheme}`;
+        try { localStorage.setItem("assets_theme", currentTheme); } catch {}
+        if (themeLabel) themeLabel.textContent = `theme: ${currentTheme}`;
         document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
           btn.classList.toggle("is-active", btn.dataset.themeBtn === currentTheme);
         });
@@ -1570,62 +1058,21 @@
 
       function applyRain(on) {
         rainEnabled = !!on;
-        STORE.set("assets_rain", rainEnabled ? "on" : "off");
-        const hudBtn = document.getElementById("rainToggle");
-        const setBtn = document.getElementById("setRainBtn");
-        hudBtn.textContent = rainEnabled ? "rain: on" : "rain: off";
-        hudBtn.classList.toggle("is-active", rainEnabled);
-        setBtn.textContent = rainEnabled ? "on" : "off";
-        setBtn.classList.toggle("is-active", rainEnabled);
-        document.getElementById("ambientRain").style.opacity = rainEnabled ? "0.72" : "0";
-      }
-
-      function applyMatrix(on) {
-        matrixEnabled = !!on;
-        STORE.set("assets_matrix", matrixEnabled ? "on" : "off");
-        document.getElementById("matrixCanvas").classList.toggle("is-active", matrixEnabled);
-        const btn = document.getElementById("setMatrixBtn");
-        btn.textContent = matrixEnabled ? "on" : "off";
-        btn.classList.toggle("is-active", matrixEnabled);
-      }
-
-      function applyTilt(on) {
-        tiltEnabled = !!on;
-        STORE.set("assets_tilt", tiltEnabled ? "on" : "off");
-        const btn = document.getElementById("setTiltBtn");
-        btn.textContent = tiltEnabled ? "on" : "off";
-        btn.classList.toggle("is-active", tiltEnabled);
-        if (!tiltEnabled) {
-          document.querySelectorAll(".tilt-card").forEach((c) => {
-            c.style.transform = "";
-          });
-        }
+        try { localStorage.setItem("assets_rain", rainEnabled ? "on" : "off"); } catch {}
+        rainToggle.textContent = rainEnabled ? "rain: on" : "rain: off";
+        rainToggle.classList.toggle("is-active", rainEnabled);
+        const rc = document.getElementById("ambientRain");
+        if (rc) rc.style.opacity = rainEnabled ? "0.72" : "0";
       }
 
       applyTheme(currentTheme);
       applyRain(rainEnabled);
-      applyMatrix(matrixEnabled);
-      applyTilt(tiltEnabled);
 
       document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
         btn.addEventListener("click", () => applyTheme(btn.dataset.themeBtn));
       });
-      document.getElementById("rainToggle").addEventListener("click", () => applyRain(!rainEnabled));
-      document.getElementById("setRainBtn").addEventListener("click", () => applyRain(!rainEnabled));
-      document.getElementById("setMatrixBtn").addEventListener("click", () => applyMatrix(!matrixEnabled));
-      document.getElementById("setTiltBtn").addEventListener("click", () => applyTilt(!tiltEnabled));
-      document.getElementById("resetPrefsBtn").addEventListener("click", () => {
-        STORE.clearAll();
-        applyTheme("crimson");
-        applyRain(true);
-        applyMatrix(false);
-        applyTilt(true);
-        showToast("preferences reset");
-      });
+      rainToggle.addEventListener("click", () => applyRain(!rainEnabled));
 
-      /* ========================================================================
-         3. COPY & CLOCK & TILT
-         ======================================================================== */
       document.querySelectorAll("[data-copy]").forEach((el) => {
         el.addEventListener("click", async () => {
           const val = el.dataset.copy;
@@ -1644,41 +1091,18 @@
         const now = new Date();
         const t = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         clockBadge.textContent = t;
-        browserTimeLabel.textContent = `local · ${t}`;
+        if (browserTimeLabel) browserTimeLabel.textContent = `local · ${t}`;
       }
       tickClock();
       setInterval(tickClock, 1000);
 
-      document.querySelectorAll(".tilt-card").forEach((card) => {
-        card.addEventListener("pointermove", (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          card.style.setProperty("--mx", `${x}px`);
-          card.style.setProperty("--my", `${y}px`);
-          if (!tiltEnabled) return;
-          const rx = ((y / rect.height) - 0.5) * -5.5;
-          const ry = ((x / rect.width) - 0.5) * 5.5;
-          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-        });
-        card.addEventListener("pointerleave", () => {
-          card.style.transform = "";
-        });
-      });
-
-      /* ========================================================================
-         4. TABS
-         ======================================================================== */
       const tabBtns = document.querySelectorAll(".tab-btn");
       const panels = {
         nodes: document.getElementById("panel-nodes"),
-        shell: document.getElementById("panel-shell"),
-        spotify: document.getElementById("panel-spotify"),
-        settings: document.getElementById("panel-settings")
+        shell: document.getElementById("panel-shell")
       };
 
       function switchTab(name) {
-        if (!panels[name]) return;
         tabBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.tab === name));
         Object.entries(panels).forEach(([k, p]) => p.classList.toggle("is-active", k === name));
       }
@@ -1687,294 +1111,12 @@
       document.getElementById("jumpShellBtn").addEventListener("click", () => {
         switchTab("shell");
         document.getElementById("branch").scrollIntoView({ behavior: "smooth" });
-        setTimeout(() => document.getElementById("shellInput").focus(), 320);
+        setTimeout(() => document.getElementById("shellInput").focus(), 300);
       });
 
-      /* ========================================================================
-         5. AUDIO ENGINE + WEB AUDIO VISUALIZER + PLAYLIST
-         ======================================================================== */
-      const bgm = document.getElementById("bgm");
-      const audioBadge = document.getElementById("audioBadge");
-      const trackCounter = document.getElementById("trackCounter");
-      const coverBox = document.getElementById("coverBox");
-      const trackTitle = document.getElementById("trackTitle");
-      const trackSub = document.getElementById("trackSub");
-      const seekBar = document.getElementById("seekBar");
-      const curTime = document.getElementById("curTime");
-      const durTime = document.getElementById("durTime");
-      const prevBtn = document.getElementById("prevBtn");
-      const playBtn = document.getElementById("playBtn");
-      const nextBtn = document.getElementById("nextBtn");
-      const shuffleBtn = document.getElementById("shuffleBtn");
-      const repeatBtn = document.getElementById("repeatBtn");
-      const volSlider = document.getElementById("volSlider");
-      const volPct = document.getElementById("volPct");
-      const playlistDrawer = document.getElementById("playlistDrawer");
-
-      let trackIdx = Math.min(tracks.length - 1, Math.max(0, parseInt(STORE.get("assets_track", "0"), 10) || 0));
-      let shuffleOn = STORE.get("assets_shuffle", "off") === "on";
-      let repeatMode = STORE.get("assets_repeat", "all"); // off | all | one
-      if (!["off", "all", "one"].includes(repeatMode)) repeatMode = "all";
-      let spotifyLive = null;
-      let lastNonZeroVol = 0.45;
-
-      let audioCtx = null;
-      let analyser = null;
-      let freqData = null;
-
-      function ensureAudioGraph() {
-        if (audioCtx) {
-          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-          return;
-        }
-        try {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return;
-          audioCtx = new AC();
-          const src = audioCtx.createMediaElementSource(bgm);
-          analyser = audioCtx.createAnalyser();
-          analyser.fftSize = 64;
-          freqData = new Uint8Array(analyser.frequencyBinCount);
-          src.connect(analyser);
-          analyser.connect(audioCtx.destination);
-        } catch {
-          analyser = null;
-        }
-      }
-
-      function renderPlaylist() {
-        playlistDrawer.innerHTML = "";
-        tracks.forEach((t, i) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = `pl-item ${i === trackIdx && !spotifyLive ? "is-active" : ""}`.trim();
-          btn.innerHTML = `<span class="pl-idx">${String(i + 1).padStart(2, "0")}</span><span class="pl-name">${t.title}</span>`;
-          btn.addEventListener("click", () => loadTrack(i, true));
-          playlistDrawer.appendChild(btn);
-        });
-      }
-
-      function fmtTime(sec) {
-        if (!Number.isFinite(sec) || sec < 0) return "0:00";
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        return `${m}:${String(s).padStart(2, "0")}`;
-      }
-
-      function updateRepeatUI() {
-        repeatBtn.textContent = `rep: ${repeatMode}`;
-        repeatBtn.classList.toggle("is-active", repeatMode !== "off");
-      }
-
-      function updateShuffleUI() {
-        shuffleBtn.classList.toggle("is-active", shuffleOn);
-      }
-
-      function renderAudioUI() {
-        if (spotifyLive) {
-          audioBadge.textContent = "spotify";
-          audioBadge.classList.add("spotify");
-          coverBox.classList.add("is-playing");
-          coverBox.innerHTML = spotifyLive.album_art_url
-            ? `<img src="${spotifyLive.album_art_url}" alt="cover" />`
-            : "<span>SP</span>";
-          trackTitle.textContent = spotifyLive.song || "Spotify";
-          trackSub.textContent = spotifyLive.artist || "listening live";
-          playBtn.disabled = true;
-          playBtn.textContent = "live";
-          trackCounter.textContent = "LIVE";
-          document.title = `♫ ${spotifyLive.song || "Spotify"} — assets`;
-          renderPlaylist();
-          return;
-        }
-
-        audioBadge.textContent = "audio";
-        audioBadge.classList.remove("spotify");
-        playBtn.disabled = false;
-        playBtn.textContent = bgm.paused ? "play" : "pause";
-        const t = tracks[trackIdx];
-        coverBox.classList.toggle("is-playing", !bgm.paused);
-        coverBox.innerHTML = `<span>${String(trackIdx + 1).padStart(2, "0")}</span>`;
-        trackTitle.textContent = t.title;
-        trackSub.textContent = bgm.paused ? "paused · local rotation" : "playing · local rotation";
-        trackCounter.textContent = `${String(trackIdx + 1).padStart(2, "0")} / ${String(tracks.length).padStart(2, "0")}`;
-        document.title = bgm.paused ? DEFAULT_TITLE : `♫ ${t.title} — assets`;
-        renderPlaylist();
-      }
-
-      function loadTrack(idx, autoplay = false) {
-        trackIdx = (idx + tracks.length) % tracks.length;
-        STORE.set("assets_track", trackIdx);
-        bgm.src = tracks[trackIdx].src;
-        seekBar.value = "0";
-        curTime.textContent = "0:00";
-        durTime.textContent = "0:00";
-        renderAudioUI();
-        if (autoplay && !spotifyLive) {
-          ensureAudioGraph();
-          bgm.play().catch(() => {});
-        }
-      }
-
-      function pickNextIndex(dir = 1) {
-        if (shuffleOn && tracks.length > 1) {
-          let next = trackIdx;
-          while (next === trackIdx) next = Math.floor(Math.random() * tracks.length);
-          return next;
-        }
-        return (trackIdx + dir + tracks.length) % tracks.length;
-      }
-
-      const savedVol = Math.min(1, Math.max(0, parseFloat(STORE.get("assets_vol", "0.45"))));
-      volSlider.value = String(Number.isFinite(savedVol) ? savedVol : 0.45);
-      bgm.volume = Number(volSlider.value);
-      volPct.textContent = `${Math.round(bgm.volume * 100)}%`;
-
-      updateShuffleUI();
-      updateRepeatUI();
-      loadTrack(trackIdx, false);
-
-      volSlider.addEventListener("input", () => {
-        bgm.volume = Number(volSlider.value);
-        if (bgm.volume > 0) lastNonZeroVol = bgm.volume;
-        volPct.textContent = `${Math.round(bgm.volume * 100)}%`;
-        STORE.set("assets_vol", bgm.volume.toFixed(2));
-      });
-
-      function toggleMute() {
-        if (bgm.volume > 0) {
-          lastNonZeroVol = bgm.volume;
-          bgm.volume = 0;
-          volSlider.value = "0";
-        } else {
-          bgm.volume = lastNonZeroVol || 0.45;
-          volSlider.value = String(bgm.volume);
-        }
-        volPct.textContent = `${Math.round(bgm.volume * 100)}%`;
-        STORE.set("assets_vol", bgm.volume.toFixed(2));
-        showToast(bgm.volume === 0 ? "muted" : `vol: ${volPct.textContent}`);
-      }
-
-      playBtn.addEventListener("click", () => {
-        if (spotifyLive) return;
-        ensureAudioGraph();
-        if (bgm.paused) bgm.play().catch(() => {});
-        else bgm.pause();
-        renderAudioUI();
-      });
-
-      prevBtn.addEventListener("click", () => loadTrack(pickNextIndex(-1), true));
-      nextBtn.addEventListener("click", () => loadTrack(pickNextIndex(1), true));
-      shuffleBtn.addEventListener("click", () => {
-        shuffleOn = !shuffleOn;
-        STORE.set("assets_shuffle", shuffleOn ? "on" : "off");
-        updateShuffleUI();
-        showToast(shuffleOn ? "shuffle: on" : "shuffle: off");
-      });
-      repeatBtn.addEventListener("click", () => {
-        const order = ["all", "one", "off"];
-        repeatMode = order[(order.indexOf(repeatMode) + 1) % order.length];
-        STORE.set("assets_repeat", repeatMode);
-        updateRepeatUI();
-        showToast(`repeat: ${repeatMode}`);
-      });
-
-      bgm.addEventListener("play", renderAudioUI);
-      bgm.addEventListener("pause", renderAudioUI);
-      bgm.addEventListener("ended", () => {
-        if (repeatMode === "one") {
-          bgm.currentTime = 0;
-          bgm.play().catch(() => {});
-        } else if (repeatMode === "all" || trackIdx < tracks.length - 1 || shuffleOn) {
-          loadTrack(pickNextIndex(1), true);
-        } else {
-          renderAudioUI();
-        }
-      });
-      bgm.addEventListener("timeupdate", () => {
-        if (!Number.isFinite(bgm.duration) || bgm.duration <= 0) return;
-        seekBar.value = String((bgm.currentTime / bgm.duration) * 100);
-        curTime.textContent = fmtTime(bgm.currentTime);
-        durTime.textContent = fmtTime(bgm.duration);
-      });
-      seekBar.addEventListener("input", () => {
-        if (!Number.isFinite(bgm.duration) || bgm.duration <= 0) return;
-        bgm.currentTime = (Number(seekBar.value) / 100) * bgm.duration;
-      });
-
-      // Visualizer Render
-      const vizCanvas = document.getElementById("vizCanvas");
-      const vctx = vizCanvas.getContext("2d");
-      function resizeViz() {
-        const rect = vizCanvas.getBoundingClientRect();
-        vizCanvas.width = Math.max(200, Math.floor(rect.width * (window.devicePixelRatio || 1)));
-        vizCanvas.height = Math.max(36, Math.floor(rect.height * (window.devicePixelRatio || 1)));
-      }
-      window.addEventListener("resize", resizeViz);
-      resizeViz();
-
-      function renderViz(now) {
-        const w = vizCanvas.width;
-        const h = vizCanvas.height;
-        vctx.clearRect(0, 0, w, h);
-
-        const bars = 28;
-        const gap = w * 0.01;
-        const bw = (w - gap * (bars - 1)) / bars;
-        const rgb = THEME_RGB[currentTheme] || THEME_RGB.crimson;
-        const c = `rgb(${Math.round(rgb[0] * 255)}, ${Math.round(rgb[1] * 255)}, ${Math.round(rgb[2] * 255)})`;
-
-        if (analyser && freqData && !bgm.paused && !spotifyLive) {
-          analyser.getByteFrequencyData(freqData);
-        }
-
-        for (let i = 0; i < bars; i++) {
-          let amp = 0.08;
-          if (analyser && freqData && !bgm.paused && !spotifyLive) {
-            amp = Math.max(0.08, freqData[i % freqData.length] / 255);
-          } else if (!bgm.paused || spotifyLive) {
-            amp = 0.16 + 0.55 * Math.abs(Math.sin(now * 0.004 + i * 0.45));
-          } else {
-            amp = 0.08 + 0.06 * Math.abs(Math.sin(now * 0.0015 + i * 0.35));
-          }
-          const bh = Math.max(3, amp * (h - 4));
-          vctx.fillStyle = c;
-          vctx.globalAlpha = 0.35 + amp * 0.65;
-          vctx.fillRect(i * (bw + gap), h - bh, bw, bh);
-        }
-        vctx.globalAlpha = 1;
-        requestAnimationFrame(renderViz);
-      }
-      requestAnimationFrame(renderViz);
-
-      /* ========================================================================
-         6. GATE & GLOBAL HOTKEYS
-         ======================================================================== */
-      const gate = document.getElementById("gate");
-      function dismissGate() {
-        if (gate.classList.contains("is-hidden")) return;
-        gate.classList.add("is-hidden");
-        if (!spotifyLive) {
-          ensureAudioGraph();
-          bgm.play().catch(() => {});
-        }
-      }
-      document.getElementById("enterBtn").addEventListener("click", dismissGate);
-
-      /* ========================================================================
-         7. TERMINAL SHELL v3.0 (HISTORY + AUTOCOMPLETE + COMMANDS)
-         ======================================================================== */
       const shellLog = document.getElementById("shellLog");
       const shellForm = document.getElementById("shellForm");
       const shellInput = document.getElementById("shellInput");
-      const shellHistory = [];
-      let histPos = 0;
-
-      const SHELL_COMMANDS = [
-        "help", "whoami", "neofetch", "ls", "stack", "ai", "interests",
-        "tracks", "play", "pause", "next", "prev", "mute", "theme",
-        "rain", "matrix", "calc.py", "clear"
-      ];
 
       function pushLog(text, cls = "") {
         const line = document.createElement("div");
@@ -1997,32 +1139,10 @@
         }
       }
 
-      shellInput.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowUp") {
-          if (!shellHistory.length) return;
-          e.preventDefault();
-          histPos = Math.max(0, histPos - 1);
-          shellInput.value = shellHistory[histPos] || "";
-        } else if (e.key === "ArrowDown") {
-          if (!shellHistory.length) return;
-          e.preventDefault();
-          histPos = Math.min(shellHistory.length, histPos + 1);
-          shellInput.value = shellHistory[histPos] || "";
-        } else if (e.key === "Tab") {
-          e.preventDefault();
-          const cur = shellInput.value.trim().toLowerCase();
-          if (!cur) return;
-          const match = SHELL_COMMANDS.find((c) => c.startsWith(cur));
-          if (match) shellInput.value = match;
-        }
-      });
-
       shellForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const raw = shellInput.value.trim();
         if (!raw) return;
-        shellHistory.push(raw);
-        histPos = shellHistory.length;
         shellInput.value = "";
         pushLog(`extra@assets:~$ ${raw}`, "acc");
 
@@ -2030,19 +1150,10 @@
         const arg = rest.join(" ");
         switch (cmd.toLowerCase()) {
           case "help":
-            pushLog("commands: help, neofetch, whoami, ls, tracks, stack, ai, interests, play, pause, next, prev, mute, theme <name>, rain, matrix, calc.py <expr>, clear", "dim");
-            break;
-          case "neofetch":
-            pushLog(`user    : assets (@ExtraPython)\nos      : browser-webgl\ntheme   : ${currentTheme}\nrain    : ${rainEnabled ? "on" : "off"}\nmatrix  : ${matrixEnabled ? "on" : "off"}\ntracks  : ${tracks.length}\nstack   : HTML / Python / JS / Java / CSS`, "ok");
+            pushLog("commands: help, whoami, stack, ai, interests, calc.py <expr>, clear", "dim");
             break;
           case "whoami":
             pushLog("assets · 14 y.o. · tg @ExtraPython · discord 1337034794852417586", "ok");
-            break;
-          case "ls":
-            pushLog("index.html  " + tracks.map((t) => t.src.replace(/^\.\//, "")).join("  "), "ok");
-            break;
-          case "tracks":
-            tracks.forEach((t, i) => pushLog(`${String(i + 1).padStart(2, "0")}. ${t.title}`, i === trackIdx ? "acc" : "dim"));
             break;
           case "stack":
             pushLog("HTML · Python · JS · Java · CSS", "ok");
@@ -2053,42 +1164,6 @@
           case "interests":
             pushLog("motorsport · formula 1 · coding · video edits", "ok");
             break;
-          case "play":
-            if (!spotifyLive) { ensureAudioGraph(); bgm.play().catch(() => {}); }
-            pushLog(`playing: ${tracks[trackIdx].title}`, "ok");
-            break;
-          case "pause":
-            bgm.pause();
-            pushLog("paused", "dim");
-            break;
-          case "next":
-            loadTrack(pickNextIndex(1), true);
-            pushLog(`next: ${tracks[trackIdx].title}`, "ok");
-            break;
-          case "prev":
-            loadTrack(pickNextIndex(-1), true);
-            pushLog(`prev: ${tracks[trackIdx].title}`, "ok");
-            break;
-          case "mute":
-            toggleMute();
-            pushLog(bgm.volume === 0 ? "muted" : "unmuted", "dim");
-            break;
-          case "theme":
-            if (THEME_RGB[arg.toLowerCase()]) {
-              applyTheme(arg.toLowerCase());
-              pushLog(`theme set -> ${arg.toLowerCase()}`, "ok");
-            } else {
-              pushLog(`usage: theme <${Object.keys(THEME_RGB).join("|")}>`, "err");
-            }
-            break;
-          case "rain":
-            applyRain(!rainEnabled);
-            pushLog(`rain -> ${rainEnabled ? "on" : "off"}`, "ok");
-            break;
-          case "matrix":
-            applyMatrix(!matrixEnabled);
-            pushLog(`matrix -> ${matrixEnabled ? "on" : "off"}`, "ok");
-            break;
           case "calc.py":
           case "calc":
             pushLog(safeCalc(arg), "ok");
@@ -2097,112 +1172,156 @@
             shellLog.innerHTML = "";
             break;
           default:
-            pushLog(`command not found: ${cmd} (try "help")`, "err");
+            pushLog(`command not found: ${cmd} (try "help")`, "dim");
         }
       });
 
-      /* ========================================================================
-         8. COMMAND PALETTE (CTRL+K)
-         ======================================================================== */
-      const paletteBackdrop = document.getElementById("paletteBackdrop");
-      const paletteInput = document.getElementById("paletteInput");
-      const paletteList = document.getElementById("paletteList");
-      let palSelected = 0;
+      const bgm = document.getElementById("bgm");
+      const audioBadge = document.getElementById("audioBadge");
+      const trackCounter = document.getElementById("trackCounter");
+      const coverBox = document.getElementById("coverBox");
+      const trackTitle = document.getElementById("trackTitle");
+      const trackSub = document.getElementById("trackSub");
+      const seekBar = document.getElementById("seekBar");
+      const curTime = document.getElementById("curTime");
+      const durTime = document.getElementById("durTime");
+      const prevBtn = document.getElementById("prevBtn");
+      const playBtn = document.getElementById("playBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const shuffleBtn = document.getElementById("shuffleBtn");
+      const volSlider = document.getElementById("volSlider");
+      const volPct = document.getElementById("volPct");
 
-      function getPaletteActions() {
-        const items = [
-          { label: "Toggle Play / Pause", cat: "audio", run: () => playBtn.click() },
-          { label: "Next Track", cat: "audio", run: () => loadTrack(pickNextIndex(1), true) },
-          { label: "Previous Track", cat: "audio", run: () => loadTrack(pickNextIndex(-1), true) },
-          { label: "Toggle Mute", cat: "audio", run: () => toggleMute() },
-          { label: "Toggle Ambient Rain", cat: "fx", run: () => applyRain(!rainEnabled) },
-          { label: "Toggle Matrix Overlay", cat: "fx", run: () => applyMatrix(!matrixEnabled) },
-          { label: "Toggle 3D Card Tilt", cat: "fx", run: () => applyTilt(!tiltEnabled) },
-          { label: "Open Shell Tab", cat: "nav", run: () => { switchTab("shell"); document.getElementById("branch").scrollIntoView({ behavior: "smooth" }); } },
-          { label: "Open Spotify Tab", cat: "nav", run: () => { switchTab("spotify"); document.getElementById("branch").scrollIntoView({ behavior: "smooth" }); } },
-          { label: "Open Settings Tab", cat: "nav", run: () => { switchTab("settings"); document.getElementById("branch").scrollIntoView({ behavior: "smooth" }); } },
-          { label: "Copy Discord ID", cat: "copy", run: () => navigator.clipboard?.writeText(DISCORD_ID).then(() => showToast("copied!")) },
-          { label: "Copy @ExtraPython", cat: "copy", run: () => navigator.clipboard?.writeText("@ExtraPython").then(() => showToast("copied!")) }
-        ];
-        Object.keys(THEME_RGB).forEach((t) => {
-          items.push({ label: `Theme: ${t}`, cat: "theme", run: () => applyTheme(t) });
-        });
-        tracks.forEach((tr, i) => {
-          items.push({ label: `Play ${i + 1}: ${tr.title}`, cat: "track", run: () => loadTrack(i, true) });
-        });
-        return items;
+      let trackIdx = 0;
+      let shuffleOn = false;
+      let spotifyLive = null;
+      let errorStreak = 0;
+
+      function fmtTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return "0:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${String(s).padStart(2, "0")}`;
       }
 
-      function renderPalette(query = "") {
-        const q = query.trim().toLowerCase();
-        const filtered = getPaletteActions().filter((it) => !q || it.label.toLowerCase().includes(q) || it.cat.includes(q));
-        palSelected = Math.min(palSelected, Math.max(0, filtered.length - 1));
-        paletteList.innerHTML = "";
-        filtered.forEach((it, idx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = `pal-item ${idx === palSelected ? "is-selected" : ""}`.trim();
-          btn.innerHTML = `<span>${it.label}</span><span class="pal-cat">${it.cat}</span>`;
-          btn.addEventListener("click", () => {
-            it.run();
-            closePalette();
-          });
-          paletteList.appendChild(btn);
-        });
-        paletteList._items = filtered;
+      function loadTrack(idx, autoplay = false) {
+        trackIdx = (idx + tracks.length) % tracks.length;
+        bgm.src = tracks[trackIdx].src;
+        seekBar.value = "0";
+        curTime.textContent = "0:00";
+        durTime.textContent = "0:00";
+        trackSub.textContent = "local rotation";
+        renderAudioUI();
+        if (autoplay && !spotifyLive) {
+          bgm.play().catch(() => {});
+        }
       }
 
-      function openPalette() {
-        paletteBackdrop.classList.add("is-open");
-        paletteBackdrop.setAttribute("aria-hidden", "false");
-        paletteInput.value = "";
-        palSelected = 0;
-        renderPalette("");
-        setTimeout(() => paletteInput.focus(), 40);
+      function pickNextIndex(dir = 1) {
+        if (shuffleOn && tracks.length > 1) {
+          let next = trackIdx;
+          while (next === trackIdx) next = Math.floor(Math.random() * tracks.length);
+          return next;
+        }
+        return (trackIdx + dir + tracks.length) % tracks.length;
       }
 
-      function closePalette() {
-        paletteBackdrop.classList.remove("is-open");
-        paletteBackdrop.setAttribute("aria-hidden", "true");
+      function renderAudioUI() {
+        if (spotifyLive) {
+          audioBadge.textContent = "spotify";
+          audioBadge.classList.add("spotify");
+          coverBox.classList.add("is-playing");
+          coverBox.innerHTML = spotifyLive.album_art_url
+            ? `<img src="${spotifyLive.album_art_url}" alt="cover" />`
+            : "<span>SP</span>";
+          trackTitle.textContent = spotifyLive.song || "Spotify";
+          trackSub.textContent = spotifyLive.artist || "live";
+          playBtn.disabled = true;
+          playBtn.textContent = "live";
+          trackCounter.textContent = "LIVE";
+          document.title = `♫ ${spotifyLive.song || "Spotify"} — assets`;
+          return;
+        }
+
+        audioBadge.textContent = "audio";
+        audioBadge.classList.remove("spotify");
+        playBtn.disabled = false;
+        playBtn.textContent = bgm.paused ? "play" : "pause";
+        const t = tracks[trackIdx];
+        coverBox.classList.toggle("is-playing", !bgm.paused);
+        coverBox.innerHTML = `<span>${String(trackIdx + 1).padStart(2, "0")}</span>`;
+        trackTitle.textContent = t.title;
+        trackCounter.textContent = `${String(trackIdx + 1).padStart(2, "0")} / ${String(tracks.length).padStart(2, "0")}`;
+        document.title = bgm.paused ? DEFAULT_TITLE : `♫ ${t.title} — assets`;
       }
 
-      document.getElementById("paletteBtn").addEventListener("click", openPalette);
-      document.getElementById("paletteClose").addEventListener("click", closePalette);
-      paletteBackdrop.addEventListener("click", (e) => {
-        if (e.target === paletteBackdrop) closePalette();
+      bgm.volume = Number(volSlider.value);
+      volPct.textContent = `${Math.round(bgm.volume * 100)}%`;
+      loadTrack(0, false);
+
+      volSlider.addEventListener("input", () => {
+        bgm.volume = Number(volSlider.value);
+        volPct.textContent = `${Math.round(bgm.volume * 100)}%`;
       });
-      paletteInput.addEventListener("input", () => {
-        palSelected = 0;
-        renderPalette(paletteInput.value);
+
+      playBtn.addEventListener("click", () => {
+        if (spotifyLive) return;
+        errorStreak = 0;
+        if (bgm.paused) bgm.play().catch(() => {});
+        else bgm.pause();
+        renderAudioUI();
       });
-      paletteInput.addEventListener("keydown", (e) => {
-        const list = paletteList._items || [];
-        if (e.key === "ArrowDown") {
-          e.preventDefault();
-          palSelected = (palSelected + 1) % Math.max(1, list.length);
-          renderPalette(paletteInput.value);
-        } else if (e.key === "ArrowUp") {
-          e.preventDefault();
-          palSelected = (palSelected - 1 + Math.max(1, list.length)) % Math.max(1, list.length);
-          renderPalette(paletteInput.value);
-        } else if (e.key === "Enter" && list[palSelected]) {
-          e.preventDefault();
-          list[palSelected].run();
-          closePalette();
+
+      prevBtn.addEventListener("click", () => { errorStreak = 0; loadTrack(pickNextIndex(-1), true); });
+      nextBtn.addEventListener("click", () => { errorStreak = 0; loadTrack(pickNextIndex(1), true); });
+      shuffleBtn.addEventListener("click", () => {
+        shuffleOn = !shuffleOn;
+        shuffleBtn.classList.toggle("is-active", shuffleOn);
+        showToast(shuffleOn ? "shuffle: on" : "shuffle: off");
+      });
+
+      bgm.addEventListener("playing", () => {
+        errorStreak = 0;
+        trackSub.textContent = "playing";
+        renderAudioUI();
+      });
+      bgm.addEventListener("pause", () => {
+        if (!bgm.error) trackSub.textContent = "paused";
+        renderAudioUI();
+      });
+      bgm.addEventListener("ended", () => {
+        errorStreak = 0;
+        loadTrack(pickNextIndex(1), true);
+      });
+      bgm.addEventListener("error", () => {
+        trackSub.textContent = "missing or unsupported file";
+        renderAudioUI();
+        errorStreak++;
+        if (errorStreak < tracks.length && !bgm.paused) {
+          setTimeout(() => loadTrack(pickNextIndex(1), true), 650);
         }
       });
+      bgm.addEventListener("timeupdate", () => {
+        if (!Number.isFinite(bgm.duration) || bgm.duration <= 0) return;
+        seekBar.value = String((bgm.currentTime / bgm.duration) * 100);
+        curTime.textContent = fmtTime(bgm.currentTime);
+        durTime.textContent = fmtTime(bgm.duration);
+      });
+      seekBar.addEventListener("input", () => {
+        if (!Number.isFinite(bgm.duration) || bgm.duration <= 0) return;
+        bgm.currentTime = (Number(seekBar.value) / 100) * bgm.duration;
+      });
+
+      const gate = document.getElementById("gate");
+      const enterBtn = document.getElementById("enterBtn");
+      function dismissGate() {
+        if (gate.classList.contains("is-hidden")) return;
+        gate.classList.add("is-hidden");
+        if (!spotifyLive) bgm.play().catch(() => {});
+      }
+      enterBtn.addEventListener("click", dismissGate);
 
       window.addEventListener("keydown", (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-          e.preventDefault();
-          if (paletteBackdrop.classList.contains("is-open")) closePalette();
-          else openPalette();
-          return;
-        }
-        if (e.key === "Escape" && paletteBackdrop.classList.contains("is-open")) {
-          closePalette();
-          return;
-        }
         const tag = (e.target && e.target.tagName) || "";
         if (tag === "INPUT" || tag === "TEXTAREA") return;
         if (e.code === "Space") {
@@ -2212,7 +1331,6 @@
             return;
           }
           if (!spotifyLive) {
-            ensureAudioGraph();
             if (bgm.paused) bgm.play().catch(() => {});
             else bgm.pause();
             renderAudioUI();
@@ -2221,40 +1339,17 @@
           loadTrack(pickNextIndex(1), true);
         } else if (e.code === "ArrowLeft") {
           loadTrack(pickNextIndex(-1), true);
-        } else if (e.key.toLowerCase() === "m") {
-          toggleMute();
         }
       });
 
-      /* ========================================================================
-         9. LANYARD (WS + REST + ELAPSED TIMER)
-         ======================================================================== */
       const lanyardBadge = document.getElementById("lanyardBadge");
       const presenceState = document.getElementById("presenceState");
       const statusDot = document.getElementById("statusDot");
       const avatarWrap = document.getElementById("avatarWrap");
       const discordGlobal = document.getElementById("discordGlobal");
       const discordUser = document.getElementById("discordUser");
-      const customStatus = document.getElementById("customStatus");
       const activityTitle = document.getElementById("activityTitle");
       const activitySub = document.getElementById("activitySub");
-      const activityElapsed = document.getElementById("activityElapsed");
-      let activeStartMs = null;
-
-      function updateElapsed() {
-        if (!activeStartMs) {
-          activityElapsed.textContent = "";
-          return;
-        }
-        const diff = Math.max(0, Math.floor((Date.now() - activeStartMs) / 1000));
-        const h = Math.floor(diff / 3600);
-        const m = Math.floor((diff % 3600) / 60);
-        const s = diff % 60;
-        activityElapsed.textContent = h > 0
-          ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")} elapsed`
-          : `${m}:${String(s).padStart(2, "0")} elapsed`;
-      }
-      setInterval(updateElapsed, 1000);
 
       function applyPresence(d, source) {
         if (!d || !d.discord_user) return;
@@ -2270,9 +1365,6 @@
         presenceState.textContent = st;
         statusDot.className = `status-dot ${st}`;
 
-        const cs = (d.activities || []).find((a) => a.type === 4);
-        customStatus.textContent = cs && cs.state ? cs.state : "no custom status";
-
         spotifyLive = d.listening_to_spotify ? d.spotify : null;
         renderAudioUI();
 
@@ -2280,17 +1372,13 @@
         if (spotifyLive) {
           activityTitle.textContent = `Spotify · ${spotifyLive.song}`;
           activitySub.textContent = spotifyLive.artist || "";
-          activeStartMs = spotifyLive.timestamps ? spotifyLive.timestamps.start : null;
         } else if (act) {
           activityTitle.textContent = act.name;
           activitySub.textContent = [act.details, act.state].filter(Boolean).join(" — ") || "active";
-          activeStartMs = act.timestamps ? act.timestamps.start : null;
         } else {
           activityTitle.textContent = st === "offline" ? "no active session" : "chilling";
           activitySub.textContent = `status: ${st}`;
-          activeStartMs = null;
         }
-        updateElapsed();
       }
 
       async function fetchLanyardREST() {
@@ -2332,15 +1420,12 @@
       fetchLanyardREST();
       connectLanyardWS();
 
-      /* ========================================================================
-         10. WEBGL DOMAIN-WARPING SHADER
-         ======================================================================== */
-      const bgCanvas = document.getElementById("shaderBg");
-      const gl = bgCanvas.getContext("webgl", { alpha: false, antialias: false });
-      const fpsBadge = document.getElementById("fpsBadge");
-      const glBadge = document.getElementById("glBadge");
+      // Shared Water / Puddle GLSL Shader Engine (BG + Gate + Cards)
       const mouse = { x: 0.5, y: 0.5 };
-      let glRafId = null;
+      window.addEventListener("pointermove", (e) => {
+        mouse.x = e.clientX / Math.max(window.innerWidth, 1);
+        mouse.y = 1 - e.clientY / Math.max(window.innerHeight, 1);
+      });
 
       const vsSrc = `
         attribute vec2 p;
@@ -2352,6 +1437,7 @@
         uniform float u_time;
         uniform vec3 u_accent;
         uniform vec2 u_mouse;
+        uniform float u_scale;
 
         float hash(vec2 p) {
           return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -2370,62 +1456,68 @@
           mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
           for (int i = 0; i < 4; i++) {
             v += a * noise(p);
-            p = rot * p * 2.05;
+            p = rot * p * 2.04;
             a *= 0.5;
           }
           return v;
         }
+        float puddleRipple(vec2 uv, vec2 center, float t, float freq) {
+          float d = length(uv - center);
+          float ring = sin(d * freq - t * 3.4);
+          float env = exp(-d * 4.6) * smoothstep(0.0, 0.14, d);
+          return ring * env;
+        }
         void main() {
-          vec2 uv = gl_FragCoord.xy / u_res.xy;
-          vec2 p = (uv - 0.5) * vec2(u_res.x / max(u_res.y, 1.0), 1.0) * 2.2;
-          p += (u_mouse - 0.5) * 0.28;
-          float t = u_time * 0.16;
+          vec2 uv = gl_FragCoord.xy / max(u_res, vec2(1.0));
+          vec2 p = (uv - 0.5) * vec2(u_res.x / max(u_res.y, 1.0), 1.0) * (2.1 * u_scale);
+          p += (u_mouse - 0.5) * 0.25;
+          float t = u_time * 0.18;
 
-          vec2 q = vec2(fbm(p + t), fbm(p + vec2(5.2, 1.3) - t * 0.8));
+          vec2 q = vec2(fbm(p + t), fbm(p + vec2(5.2, 1.3) - t * 0.75));
           vec2 r = vec2(
-            fbm(p + 3.2 * q + vec2(1.7, 9.2) + t * 0.5),
-            fbm(p + 3.2 * q + vec2(8.3, 2.8) - t * 0.4)
+            fbm(p + 3.1 * q + vec2(1.7, 9.2) + t * 0.45),
+            fbm(p + 3.1 * q + vec2(8.3, 2.8) - t * 0.35)
           );
-          float f = fbm(p + 2.8 * r);
+          float h = fbm(p + 2.7 * r);
 
-          vec3 base = vec3(0.025, 0.02, 0.038);
-          vec3 col = mix(base, u_accent * 0.56, smoothstep(0.18, 0.92, f * f));
-          col += u_accent * pow(max(0.0, dot(q, r) * 0.55), 2.2) * 0.36;
+          float ripples =
+            puddleRipple(uv, vec2(0.28, 0.66), u_time, 56.0) +
+            puddleRipple(uv, vec2(0.74, 0.34), u_time * 0.9 + 1.7, 62.0) +
+            puddleRipple(uv, vec2(0.52, 0.52), u_time * 1.1 + 3.1, 48.0);
+
+          float puddleMask = smoothstep(0.32, 0.72, h);
+          vec3 deepWater = vec3(0.02, 0.018, 0.034);
+          vec3 col = mix(deepWater, u_accent * 0.48, puddleMask * 0.78);
+          float spec = pow(max(0.0, ripples * 0.5 + 0.5), 6.0) * puddleMask;
+          col += mix(u_accent, vec3(1.0), 0.45) * spec * 0.42;
+          col += u_accent * pow(max(0.0, dot(q, r) * 0.55), 2.4) * 0.28;
+
           gl_FragColor = vec4(col, 1.0);
         }
       `;
 
-      function compileShader(type, src) {
-        const s = gl.createShader(type);
-        if (!s) return null;
-        gl.shaderSource(s, src);
-        gl.compileShader(s);
-        return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
-      }
+      function createWaterInstance(canvas, scale, trackFps) {
+        const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
+        if (!gl) return null;
 
-      function resizeGL() {
-        if (!gl) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-        bgCanvas.width = Math.floor(window.innerWidth * dpr);
-        bgCanvas.height = Math.floor(window.innerHeight * dpr);
-        gl.viewport(0, 0, bgCanvas.width, bgCanvas.height);
-      }
-
-      function initShader() {
-        if (!gl) {
-          glBadge.textContent = "fallback";
-          return;
+        function compile(type, src) {
+          const s = gl.createShader(type);
+          if (!s) return null;
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
         }
-        const vs = compileShader(gl.VERTEX_SHADER, vsSrc);
-        const fs = compileShader(gl.FRAGMENT_SHADER, fsSrc);
-        if (!vs || !fs) return;
+
+        const vs = compile(gl.VERTEX_SHADER, vsSrc);
+        const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+        if (!vs || !fs) return null;
 
         const prog = gl.createProgram();
-        if (!prog) return;
+        if (!prog) return null;
         gl.attachShader(prog, vs);
         gl.attachShader(prog, fs);
         gl.linkProgram(prog);
-        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
 
         gl.useProgram(prog);
         const buf = gl.createBuffer();
@@ -2439,54 +1531,75 @@
         const uTime = gl.getUniformLocation(prog, "u_time");
         const uAccent = gl.getUniformLocation(prog, "u_accent");
         const uMouse = gl.getUniformLocation(prog, "u_mouse");
+        const uScale = gl.getUniformLocation(prog, "u_scale");
 
-        resizeGL();
-        glBadge.textContent = "webgl ok";
+        const fpsBadge = trackFps ? document.getElementById("fpsBadge") : null;
         let frames = 0;
         let lastFps = performance.now();
-        const start = performance.now();
 
-        function renderGL(now) {
-          if (gl.isContextLost()) return;
-          const t = (now - start) * 0.001;
-          const rgb = THEME_RGB[currentTheme] || THEME_RGB.crimson;
-          gl.uniform2f(uRes, bgCanvas.width, bgCanvas.height);
-          gl.uniform1f(uTime, t);
-          gl.uniform3f(uAccent, rgb[0], rgb[1], rgb[2]);
-          gl.uniform2f(uMouse, mouse.x, mouse.y);
-          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-
-          frames++;
-          if (now - lastFps >= 500) {
-            fpsBadge.textContent = `${Math.round((frames * 1000) / (now - lastFps))} FPS`;
-            frames = 0;
-            lastFps = now;
-          }
-          glRafId = requestAnimationFrame(renderGL);
+        function resize() {
+          const rect = canvas.getBoundingClientRect();
+          const w = Math.max(1, rect.width || window.innerWidth);
+          const h = Math.max(1, rect.height || window.innerHeight);
+          const dpr = Math.min(window.devicePixelRatio || 1, trackFps ? 1.25 : 0.85);
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          gl.viewport(0, 0, canvas.width, canvas.height);
         }
 
-        cancelAnimationFrame(glRafId);
-        glRafId = requestAnimationFrame(renderGL);
+        resize();
+        window.addEventListener("resize", resize);
+
+        let lost = false;
+        canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); lost = true; });
+        canvas.addEventListener("webglcontextrestored", () => { lost = false; resize(); });
+
+        return {
+          draw(now, start) {
+            if (lost || gl.isContextLost()) return;
+            gl.useProgram(prog);
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.enableVertexAttribArray(locP);
+            gl.vertexAttribPointer(locP, 2, gl.FLOAT, false, 0, 0);
+            const rgb = THEME_RGB[currentTheme] || THEME_RGB.crimson;
+            gl.uniform2f(uRes, canvas.width, canvas.height);
+            gl.uniform1f(uTime, (now - start) * 0.001);
+            gl.uniform3f(uAccent, rgb[0], rgb[1], rgb[2]);
+            gl.uniform2f(uMouse, mouse.x, mouse.y);
+            gl.uniform1f(uScale, scale);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+            if (fpsBadge) {
+              frames++;
+              if (now - lastFps >= 500) {
+                fpsBadge.textContent = `${Math.round((frames * 1000) / (now - lastFps))} FPS`;
+                frames = 0;
+                lastFps = now;
+              }
+            }
+          }
+        };
       }
 
-      if (gl) {
-        window.addEventListener("pointermove", (e) => {
-          mouse.x = e.clientX / Math.max(window.innerWidth, 1);
-          mouse.y = 1 - e.clientY / Math.max(window.innerHeight, 1);
-        });
-        window.addEventListener("resize", resizeGL);
-        bgCanvas.addEventListener("webglcontextlost", (e) => {
-          e.preventDefault();
-          cancelAnimationFrame(glRafId);
-          glBadge.textContent = "gl lost";
-        });
-        bgCanvas.addEventListener("webglcontextrestored", () => initShader());
-        initShader();
-      }
+      const waterInstances = [];
+      const bgInst = createWaterInstance(document.getElementById("shaderBg"), 1.0, true);
+      if (bgInst) waterInstances.push(bgInst);
 
-      /* ========================================================================
-         11. AMBIENT RAIN + FLOOR RIPPLES
-         ======================================================================== */
+      document.querySelectorAll("[data-water-shader]").forEach((c) => {
+        const sc = parseFloat(c.getAttribute("data-water-shader")) || 1.2;
+        const inst = createWaterInstance(c, sc, false);
+        if (inst) waterInstances.push(inst);
+      });
+
+      const startTime = performance.now();
+      function tickShaders(now) {
+        for (let i = 0; i < waterInstances.length; i++) {
+          waterInstances[i].draw(now, startTime);
+        }
+        requestAnimationFrame(tickShaders);
+      }
+      requestAnimationFrame(tickShaders);
+
       const rainCanvas = document.getElementById("ambientRain");
       const rctx = rainCanvas.getContext("2d");
       let drops = [];
@@ -2495,7 +1608,7 @@
       function resizeRain() {
         rainCanvas.width = window.innerWidth;
         rainCanvas.height = window.innerHeight;
-        drops = Array.from({ length: 128 }, () => ({
+        drops = Array.from({ length: 120 }, () => ({
           x: Math.random() * rainCanvas.width,
           y: Math.random() * rainCanvas.height,
           len: 10 + Math.random() * 18,
@@ -2520,14 +1633,8 @@
             d.x -= d.spd * 0.18;
             d.y += d.spd;
             if (d.y > rainCanvas.height) {
-              if (Math.random() < 0.24 && ripples.length < 36) {
-                ripples.push({
-                  x: d.x,
-                  y: rainCanvas.height - Math.random() * 84,
-                  r: 1,
-                  max: 14 + Math.random() * 18,
-                  a: 0.34
-                });
+              if (Math.random() < 0.25 && ripples.length < 36) {
+                ripples.push({ x: d.x, y: rainCanvas.height - Math.random() * 80, r: 1, max: 14 + Math.random() * 18, a: 0.35 });
               }
               d.y = -d.len;
               d.x = Math.random() * (rainCanvas.width + 120);
@@ -2548,39 +1655,6 @@
         requestAnimationFrame(renderRain);
       }
       requestAnimationFrame(renderRain);
-
-      /* ========================================================================
-         12. MATRIX OVERLAY (TOGGLEABLE)
-         ======================================================================== */
-      const matrixCanvas = document.getElementById("matrixCanvas");
-      const mctx = matrixCanvas.getContext("2d");
-      const glyphs = "01アイウエオカキクケコABCDEF$#%@";
-      let mDrops = [];
-      const mSize = 15;
-
-      function resizeMatrix() {
-        matrixCanvas.width = window.innerWidth;
-        matrixCanvas.height = window.innerHeight;
-        const cols = Math.floor(matrixCanvas.width / mSize);
-        mDrops = Array.from({ length: cols }, () => Math.random() * 40);
-      }
-      window.addEventListener("resize", resizeMatrix);
-      resizeMatrix();
-
-      setInterval(() => {
-        if (!matrixEnabled) return;
-        mctx.fillStyle = "rgba(7, 6, 10, 0.09)";
-        mctx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
-        const rgb = THEME_RGB[currentTheme] || THEME_RGB.emerald;
-        mctx.fillStyle = `rgb(${Math.round(rgb[0] * 255)}, ${Math.round(rgb[1] * 255)}, ${Math.round(rgb[2] * 255)})`;
-        mctx.font = `${mSize}px JetBrains Mono, monospace`;
-        for (let i = 0; i < mDrops.length; i++) {
-          const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
-          mctx.fillText(ch, i * mSize, mDrops[i] * mSize);
-          if (mDrops[i] * mSize > matrixCanvas.height && Math.random() > 0.975) mDrops[i] = 0;
-          mDrops[i]++;
-        }
-      }, 48);
     })();
   </script>
 </body>
