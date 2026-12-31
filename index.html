@@ -8,7 +8,6 @@
     :root {
       --bg: #06070a;
       --panel: rgba(12, 15, 22, 0.86);
-      --panel-hi: rgba(18, 22, 32, 0.92);
       --panel-soft: rgba(255, 255, 255, 0.045);
       --line: rgba(255, 255, 255, 0.11);
       --line-hi: rgba(255, 255, 255, 0.24);
@@ -30,7 +29,6 @@
       overflow: hidden;
     }
 
-    /* === ЭКРАН ВХОДА (GATE) === */
     .gate {
       position: fixed;
       inset: 0;
@@ -105,18 +103,12 @@
       font-size: 11.5px;
       letter-spacing: 0.12em;
       cursor: pointer;
-      transition: background 0.2s, color 0.2s, transform 0.15s;
     }
 
     .lang-btn.active {
       background: var(--text);
       color: var(--bg);
       font-weight: 700;
-    }
-
-    .lang-btn:hover:not(.active) {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.1);
     }
 
     .gate-cta {
@@ -133,7 +125,6 @@
       50% { opacity: 1; transform: translateY(-2px); }
     }
 
-    /* === ФОН БЕЗ moon.jpg === */
     .backdrop {
       position: fixed;
       inset: -18px;
@@ -177,15 +168,13 @@
       height: 140px;
       width: 100%;
       z-index: 26;
-      pointer-events: auto;
-      cursor: pointer;
+      pointer-events: none;
     }
 
-    /* === КОНТЕЙНЕР СКРОЛЛА === */
     .scroll-root {
       position: fixed;
       inset: 0 0 auto 0;
-      z-index: 10;
+      z-index: 30;
       will-change: transform;
       opacity: 0;
       transform: translate3d(0, 0, 0);
@@ -204,7 +193,6 @@
       gap: 14px;
     }
 
-    /* === WINDOW CONTROLS (СВЕТОФОР) === */
     .lights {
       display: inline-flex;
       align-items: center;
@@ -227,11 +215,10 @@
     .dot.y { background: var(--yellow); }
     .dot.g { background: var(--green); }
 
-    /* === HUD === */
     .hud {
       position: sticky;
       top: 12px;
-      z-index: 30;
+      z-index: 35;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -243,7 +230,6 @@
       backdrop-filter: blur(12px);
       font-size: 12px;
       flex-wrap: wrap;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
     }
 
     .hud-left, .hud-right {
@@ -253,10 +239,7 @@
       flex-wrap: wrap;
     }
 
-    .hud-meta {
-      color: var(--muted);
-      font-size: 11.5px;
-    }
+    .hud-meta { color: var(--muted); font-size: 11.5px; }
 
     .pill-time {
       padding: 4px 9px;
@@ -267,9 +250,8 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* === БЛОКИ === */
     .hero {
-      min-height: 290px;
+      min-height: 280px;
       padding: 22px 24px;
       border-radius: 20px;
       background: var(--panel);
@@ -278,13 +260,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
       overflow: hidden;
-      transition: border-color 0.25s;
-    }
-
-    .hero:hover, .block:hover, .code-win:hover {
-      border-color: var(--line-hi);
     }
 
     .hero-top {
@@ -317,7 +293,7 @@
       color: var(--text);
       text-decoration: none;
       font-size: 13.5px;
-      opacity: 0.8;
+      opacity: 0.85;
       transition: opacity 0.2s, transform 0.2s, color 0.2s;
     }
 
@@ -345,7 +321,6 @@
       backdrop-filter: blur(10px);
       display: grid;
       gap: 14px;
-      transition: border-color 0.25s;
     }
 
     .block-head {
@@ -360,28 +335,6 @@
       font-style: italic;
       font-size: 25px;
     }
-
-    .lead {
-      font-size: 13.5px;
-      line-height: 1.62;
-      color: rgba(238, 241, 247, 0.88);
-    }
-
-    .rows { display: grid; gap: 8px; }
-
-    .row {
-      display: flex;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 9px 12px;
-      border-radius: 11px;
-      background: var(--panel-soft);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 12.8px;
-    }
-
-    .row span:first-child { color: var(--muted); }
-    .row span:last-child { text-align: right; }
 
     .grid-2 {
       display: grid;
@@ -398,10 +351,23 @@
       gap: 4px;
     }
 
-    .mini-card .val {
-      font-size: 13.5px;
-      color: var(--text);
+    .mini-card .val { font-size: 13.5px; color: var(--text); }
+
+    .rows { display: grid; gap: 8px; }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: var(--panel-soft);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12.8px;
     }
+
+    .row span:first-child { color: var(--muted); }
+    .row span:last-child { text-align: right; }
 
     .tags { display: flex; flex-wrap: wrap; gap: 7px; }
 
@@ -430,14 +396,12 @@
       color: #f4f8ff;
     }
 
-    /* === ОКНО С PYTHON КАЛЬКУЛЯТОРОМ === */
     .code-win {
       border-radius: 18px;
       background: rgba(9, 11, 17, 0.94);
       border: 1px solid var(--line);
       overflow: hidden;
       backdrop-filter: blur(12px);
-      transition: border-color 0.25s;
     }
 
     .win-bar {
@@ -472,9 +436,7 @@
       overflow: hidden;
     }
 
-    .code-win.is-max .win-body {
-      max-height: 520px;
-    }
+    .code-win.is-max .win-body { max-height: 520px; }
 
     .caret {
       display: inline-block;
@@ -486,11 +448,8 @@
       animation: blink 0.85s step-end infinite;
     }
 
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
+    @keyframes blink { 50% { opacity: 0; } }
 
-    /* === ПЛЕЕР === */
     .player {
       display: grid;
       gap: 10px;
@@ -511,10 +470,10 @@
     .player-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    /* Не грустная кнопка паузы (пилюля с живыми полосками) */
     .live-pill {
       display: inline-flex;
       align-items: center;
@@ -529,7 +488,6 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
     }
 
     .live-pill.is-playing {
@@ -551,7 +509,6 @@
       height: 4px;
       border-radius: 2px;
       background: var(--accent);
-      transition: height 0.15s ease;
     }
 
     .live-pill.is-playing .eq-bars i:nth-child(1) { animation: bar 0.55s ease-in-out infinite alternate; }
@@ -561,6 +518,29 @@
     @keyframes bar {
       from { height: 3px; }
       to { height: 12px; }
+    }
+
+    .playlist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .track-chip {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .track-chip.active {
+      color: var(--text);
+      border-color: rgba(165, 196, 255, 0.55);
+      background: rgba(165, 196, 255, 0.12);
     }
 
     .vol-wrap {
@@ -591,7 +571,6 @@
       width: 0%;
       height: 100%;
       background: linear-gradient(90deg, #8ab4ff, #eef3ff);
-      transition: width 0.15s linear;
     }
 
     .player-meta {
@@ -602,7 +581,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* === DOCK === */
     .dock {
       position: fixed;
       left: 50%;
@@ -624,7 +602,6 @@
       color: var(--muted);
       text-decoration: none;
       font-size: 12px;
-      transition: background 0.2s, color 0.2s;
     }
 
     .dock a.active, .dock a:hover {
@@ -641,13 +618,13 @@
   <div class="gate" id="gate" role="button" tabindex="0" aria-label="Click anywhere to continue">
     <canvas id="shaderBg"></canvas>
     <div class="gate-ui">
-      <div class="gate-kicker" data-i18n="gateKicker">bio / profile</div>
+      <div class="gate-kicker" data-i18n="gateKicker">bio / профиль</div>
       <div class="gate-title">assets</div>
       <div class="lang-switch" id="gateLang">
         <button class="lang-btn active" data-lang="ru" type="button">RU</button>
         <button class="lang-btn" data-lang="en" type="button">EN</button>
       </div>
-      <div class="gate-cta" data-i18n="gateCta">click anywhere to continue</div>
+      <div class="gate-cta" data-i18n="gateCta">нажми в любом месте</div>
     </div>
   </div>
 
@@ -665,11 +642,10 @@
             <button class="dot y" id="hudYellow" type="button" title="toggle code"></button>
             <button class="dot g" id="hudGreen" type="button" title="toggle track"></button>
           </div>
-          <span class="hud-meta" id="hudStatus">assets // Tashkent</span>
+          <span class="hud-meta">assets</span>
         </div>
         <div class="hud-right">
           <button class="btn" id="hudLang" type="button" style="padding:4px 8px;">RU</button>
-          <button class="btn is-on" id="toggleSfx" type="button" style="padding:4px 8px;">sfx: on</button>
           <button class="btn" id="rainMode" type="button" style="padding:4px 8px;">rain: norm</button>
           <span class="pill-time" id="clock">--:--</span>
         </div>
@@ -678,15 +654,15 @@
       <section class="hero" id="top">
         <div class="hero-top">
           <div>
-            <div class="kicker" data-i18n="heroKicker">profile / @ExtraPython</div>
-            <div class="hero-sub" data-i18n="heroSub">код, эдиты, тайминги</div>
+            <div class="kicker" data-i18n="heroKicker">профиль / @ExtraPython</div>
+            <div class="hero-sub" data-i18n="heroSub">код и тайминги</div>
           </div>
           <nav class="links-col">
             <a href="#index">index</a>
             <a href="#code">calc.py</a>
             <a href="#stack">stack</a>
             <a href="#signal">signal</a>
-            <a href="https://t.me/ExtraPython" target="_blank" rel="noreferrer">@ExtraPython</a>
+            <a id="tgTopLink" href="https://t.me/ExtraPython" target="_blank" rel="noopener noreferrer">@ExtraPython</a>
           </nav>
         </div>
         <div class="display" id="word" title="hover / click">assets</div>
@@ -697,21 +673,10 @@
           <h2 class="block-title">Index</h2>
           <span class="kicker">01 / info</span>
         </div>
-        <p class="lead" data-i18n="indexLead">
-          Делаю эдиты, пишу базовые скрипты на Python и играю в соревновательные режимы.
-        </p>
         <div class="grid-2">
           <div class="mini-card">
-            <span class="kicker" data-i18n="lblCity">city</span>
-            <span class="val">Tashkent (UTC+5)</span>
-          </div>
-          <div class="mini-card">
             <span class="kicker" data-i18n="lblTrack">track</span>
-            <span class="val">Baby Cute — Универ</span>
-          </div>
-          <div class="mini-card">
-            <span class="kicker" data-i18n="lblEdit">editing</span>
-            <span class="val">CapCut · Alight Motion</span>
+            <span class="val" id="indexTrack">Baby Cute — Универ</span>
           </div>
           <div class="mini-card">
             <span class="kicker" data-i18n="lblBind">shortcuts</span>
@@ -720,7 +685,6 @@
         </div>
       </section>
 
-      <!-- ОКНО С PYTHON КАЛЬКУЛЯТОРОМ -->
       <section class="code-win" id="code">
         <div class="win-bar">
           <div style="display:flex;align-items:center;gap:10px;">
@@ -739,20 +703,16 @@
       <section class="block" id="stack">
         <div class="block-head">
           <h2 class="block-title">Stack</h2>
-          <span class="kicker">02 / setup</span>
+          <span class="kicker">02 / focus</span>
         </div>
         <div class="rows">
           <div class="row"><span data-i18n="rowCode">code</span><span>Python · HTML / CSS / JS</span></div>
-          <div class="row"><span data-i18n="rowPlay">play</span><span>Minecraft · CS2 · Geometry Dash · GMod</span></div>
-          <div class="row"><span data-i18n="rowGear">gear</span><span>Acer Aspire 3 · Bloody A70</span></div>
           <div class="row"><span data-i18n="rowSpeed">motorsport</span><span>Formula 1 / WEC</span></div>
         </div>
         <div class="tags">
           <span class="tag">PyCharm</span>
-          <span class="tag">Fabric</span>
-          <span class="tag">CapCut</span>
-          <span class="tag">Alight Motion</span>
           <span class="tag">Firefox</span>
+          <span class="tag">WebGL</span>
         </div>
       </section>
 
@@ -765,11 +725,13 @@
         <div class="player">
           <div class="player-top">
             <div class="player-controls">
+              <button class="btn" id="prevTrack" type="button">prev</button>
               <button class="live-pill" id="playPill" type="button">
                 <span class="eq-bars"><i></i><i></i><i></i></span>
                 <span id="playText">play</span>
               </button>
-              <span style="font-size:12.5px;color:#dfe5f2;">Baby Cute — Универ</span>
+              <button class="btn" id="nextTrack" type="button">next</button>
+              <span id="trackTitle" style="font-size:12.5px;color:#dfe5f2;">Baby Cute — Универ</span>
             </div>
             <label class="vol-wrap">
               <span>vol</span>
@@ -777,6 +739,7 @@
               <span id="volPct">26%</span>
             </label>
           </div>
+          <div class="playlist" id="playlist"></div>
           <div class="seek-bar" id="seekBar"><i id="bar"></i></div>
           <div class="player-meta">
             <span id="timeNow">0:00</span>
@@ -784,18 +747,15 @@
           </div>
         </div>
 
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span class="kicker" id="clickStat">clicks: 0</span>
-          <div style="display:flex;gap:8px;">
-            <a class="btn" href="https://t.me/ExtraPython" target="_blank" rel="noreferrer">Telegram</a>
-            <button class="btn" id="copyBtn" type="button" data-i18n="copyBtn">copy @</button>
-          </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+          <a id="tgBtn" class="btn" href="https://t.me/ExtraPython" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <button class="btn" id="copyBtn" type="button" data-i18n="copyBtn">скопировать @</button>
         </div>
       </section>
     </div>
   </div>
 
-  <canvas id="puddles" title="click to ripple"></canvas>
+  <canvas id="puddles"></canvas>
 
   <nav class="dock">
     <a href="#index" class="active">Index</a>
@@ -804,24 +764,22 @@
     <a href="#signal">Signal</a>
   </nav>
 
-  <audio id="bgm" src="./track.m4a" loop preload="auto"></audio>
+  <audio id="bgm" loop preload="auto"></audio>
 
   <script>
-    // === ЛОКАЛИЗАЦИЯ (RU / EN) ===
+    const HANDLE = "@ExtraPython";
+    const TG_URL = "https://t.me/ExtraPython";
+
+    // === ЛОКАЛИЗАЦИЯ ===
     const i18n = {
       ru: {
         gateKicker: "bio / профиль",
         gateCta: "нажми в любом месте",
         heroKicker: "профиль / @ExtraPython",
-        heroSub: "код, эдиты, тайминги",
-        indexLead: "Делаю эдиты, пишу базовые скрипты на Python и играю в соревновательные режимы.",
-        lblCity: "город",
+        heroSub: "код и тайминги",
         lblTrack: "трек",
-        lblEdit: "монтаж",
         lblBind: "клавиши",
         rowCode: "код",
-        rowPlay: "игры",
-        rowGear: "девайсы",
         rowSpeed: "автоспорт",
         copyBtn: "скопировать @"
       },
@@ -829,15 +787,10 @@
         gateKicker: "bio / profile",
         gateCta: "click anywhere to continue",
         heroKicker: "profile / @ExtraPython",
-        heroSub: "code, edits, timing",
-        indexLead: "Making short edits, learning Python fundamentals, and playing competitive games.",
-        lblCity: "location",
+        heroSub: "code & timing",
         lblTrack: "track",
-        lblEdit: "editing",
         lblBind: "shortcuts",
         rowCode: "code",
-        rowPlay: "games",
-        rowGear: "setup",
         rowSpeed: "motorsport",
         copyBtn: "copy @"
       }
@@ -865,15 +818,47 @@
         applyLang(btn.dataset.lang);
       });
     });
-
-    hudLangBtn.addEventListener("click", () => {
-      applyLang(lang === "ru" ? "en" : "ru");
-      playTone({ freq: 520, endFreq: 720, dur: 0.06, gain: 0.03 });
-    });
-
+    hudLangBtn.addEventListener("click", () => applyLang(lang === "ru" ? "en" : "ru"));
     applyLang("ru");
 
-    // === PYTHON КАЛЬКУЛЯТОР (АНИМАЦИЯ НАБОРА) ===
+    // === TG ССЫЛКИ И КОПИРОВАНИЕ @ ===
+    function openTg(e) {
+      e.preventDefault();
+      const win = window.open(TG_URL, "_blank", "noopener,noreferrer");
+      if (!win) location.href = TG_URL;
+    }
+    document.getElementById("tgTopLink").addEventListener("click", openTg);
+    document.getElementById("tgBtn").addEventListener("click", openTg);
+
+    const copyBtn = document.getElementById("copyBtn");
+    async function copyHandle() {
+      let ok = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(HANDLE);
+          ok = true;
+        } catch {}
+      }
+      if (!ok) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = HANDLE;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch {}
+      }
+      const prev = copyBtn.textContent;
+      copyBtn.textContent = ok ? "copied" : "failed";
+      setTimeout(() => { copyBtn.textContent = prev; }, 1200);
+    }
+    copyBtn.addEventListener("click", copyHandle);
+
+    // === PYTHON КАЛЬКУЛЯТОР ===
     const pyCode = [
       'def calc(a: float, op: str, b: float):',
       '    ops = {',
@@ -896,8 +881,7 @@
     const codeWin = document.getElementById("code");
     const codeBody = document.getElementById("codeBody");
     const codeState = document.getElementById("codeState");
-    let typeIdx = 0;
-    let typeTimer = null;
+    let typeIdx = 0, typeTimer = null;
 
     function startTyping() {
       clearInterval(typeTimer);
@@ -905,8 +889,7 @@
       codeState.textContent = "typing";
       typeTimer = setInterval(() => {
         typeIdx++;
-        const slice = pyCode.slice(0, typeIdx);
-        codeBody.textContent = slice;
+        codeBody.textContent = pyCode.slice(0, typeIdx);
         const c = document.createElement("span");
         c.className = "caret";
         codeBody.appendChild(c);
@@ -914,7 +897,7 @@
           clearInterval(typeTimer);
           codeState.textContent = "ready";
         }
-      }, 28);
+      }, 26);
     }
 
     document.getElementById("codeReplay").onclick = startTyping;
@@ -929,11 +912,20 @@
       setTimeout(computeMaxScroll, 320);
     };
 
-    // === ЗВУКОВОЙ ОТКЛИК + ТРЕК (ПОТИШЕ: 0.13) ===
-    const sfxBtn = document.getElementById("toggleSfx");
+    // === ПЛЕЙЛИСТ (ТОЛЬКО МУЗЫКА) ===
+    const tracks = [
+      { title: "Baby Cute — Универ", src: "./track.m4a" },
+      { title: "Track 02", src: "./track2.m4a" },
+      { title: "Track 03", src: "./track3.m4a" }
+    ];
+    let trackIdx = 0;
+
     const bgm = document.getElementById("bgm");
     const playPill = document.getElementById("playPill");
     const playText = document.getElementById("playText");
+    const trackTitle = document.getElementById("trackTitle");
+    const indexTrack = document.getElementById("indexTrack");
+    const playlistEl = document.getElementById("playlist");
     const volSlider = document.getElementById("volSlider");
     const volPct = document.getElementById("volPct");
     const seekBar = document.getElementById("seekBar");
@@ -941,10 +933,30 @@
     const timeNow = document.getElementById("timeNow");
     const timeTotal = document.getElementById("timeTotal");
 
-    let sfxEnabled = true;
-    let audioCtx = null;
-    let bgmFadeTimer = null;
     let targetVol = parseFloat(volSlider.value);
+    let fadeTimer = null;
+
+    function renderPlaylist() {
+      playlistEl.innerHTML = "";
+      tracks.forEach((t, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "track-chip" + (i === trackIdx ? " active" : "");
+        btn.textContent = t.title;
+        btn.onclick = () => loadTrack(i, true);
+        playlistEl.appendChild(btn);
+      });
+    }
+
+    function loadTrack(index, autoplay = false) {
+      trackIdx = (index + tracks.length) % tracks.length;
+      const t = tracks[trackIdx];
+      bgm.src = t.src;
+      trackTitle.textContent = t.title;
+      indexTrack.textContent = t.title;
+      renderPlaylist();
+      if (autoplay) setBgm(true);
+    }
 
     function fmt(sec) {
       if (!isFinite(sec)) return "0:00";
@@ -953,58 +965,16 @@
       return `${m}:${s}`;
     }
 
-    function ensureAudio() {
-      if (!sfxEnabled) return null;
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
-      return audioCtx;
-    }
-
-    function playTone({ freq = 420, endFreq = 180, dur = 0.06, type = "triangle", gain = 0.04, noise = 0 }) {
-      const ctx = ensureAudio();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, now);
-      osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + dur);
-      g.gain.setValueAtTime(0.0001, now);
-      g.gain.linearRampToValueAtTime(gain, now + 0.008);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-      osc.connect(g).connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + dur + 0.01);
-
-      if (noise > 0) {
-        const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
-        const src = ctx.createBufferSource();
-        const ng = ctx.createGain();
-        src.buffer = buf;
-        ng.gain.setValueAtTime(noise, now);
-        ng.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        src.connect(ng).connect(ctx.destination);
-        src.start(now);
-      }
-    }
-
-    function fadeBgm(to, ms = 750) {
-      clearInterval(bgmFadeTimer);
+    function fadeBgm(to, ms = 700) {
+      clearInterval(fadeTimer);
       const start = bgm.volume;
       const diff = to - start;
       const steps = 16;
       let i = 0;
-      bgmFadeTimer = setInterval(() => {
+      fadeTimer = setInterval(() => {
         i++;
         bgm.volume = Math.max(0, Math.min(1, start + (diff * i) / steps));
-        if (i >= steps) clearInterval(bgmFadeTimer);
+        if (i >= steps) clearInterval(fadeTimer);
       }, ms / steps);
     }
 
@@ -1013,7 +983,7 @@
         try {
           bgm.volume = 0;
           await bgm.play();
-          fadeBgm(targetVol, 800);
+          fadeBgm(targetVol, 750);
           playPill.classList.add("is-playing");
           playText.textContent = "live";
         } catch {
@@ -1029,6 +999,8 @@
     }
 
     playPill.onclick = () => setBgm(bgm.paused);
+    document.getElementById("prevTrack").onclick = () => loadTrack(trackIdx - 1, !bgm.paused);
+    document.getElementById("nextTrack").onclick = () => loadTrack(trackIdx + 1, !bgm.paused);
 
     volSlider.addEventListener("input", () => {
       targetVol = parseFloat(volSlider.value);
@@ -1036,33 +1008,21 @@
       if (!bgm.paused) bgm.volume = targetVol;
     });
 
-    bgm.addEventListener("loadedmetadata", () => {
-      timeTotal.textContent = fmt(bgm.duration);
-    });
-
+    bgm.addEventListener("loadedmetadata", () => { timeTotal.textContent = fmt(bgm.duration); });
     bgm.addEventListener("timeupdate", () => {
       timeNow.textContent = fmt(bgm.currentTime);
       if (bgm.duration) bar.style.width = ((bgm.currentTime / bgm.duration) * 100).toFixed(2) + "%";
     });
-
     seekBar.addEventListener("click", (e) => {
       if (!bgm.duration) return;
       const r = seekBar.getBoundingClientRect();
-      const ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-      bgm.currentTime = ratio * bgm.duration;
+      bgm.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * bgm.duration;
     });
 
-    sfxBtn.onclick = () => {
-      sfxEnabled = !sfxEnabled;
-      sfxBtn.textContent = sfxEnabled ? "sfx: on" : "sfx: off";
-      sfxBtn.classList.toggle("is-on", sfxEnabled);
-    };
+    loadTrack(0, false);
 
     // === HUD СВЕТОФОР ===
-    document.getElementById("hudRed").onclick = () => {
-      rainLevel = 1;
-      updateRainBtn();
-    };
+    document.getElementById("hudRed").onclick = () => { rainLevel = 1; updateRainBtn(); };
     document.getElementById("hudYellow").onclick = () => {
       codeWin.classList.toggle("is-min");
       setTimeout(computeMaxScroll, 320);
@@ -1157,8 +1117,6 @@
     function openSite() {
       if (entered) return;
       entered = true;
-      ensureAudio();
-      playTone({ freq: 340, endFreq: 780, dur: 0.14, type: "sine", gain: 0.045 });
       setBgm(true);
       startTyping();
       gate.classList.add("is-leaving");
@@ -1175,7 +1133,7 @@
     // === ЧАСЫ ===
     const clock = document.getElementById("clock");
     const tickClock = () => {
-      clock.textContent = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+      clock.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     };
     tickClock();
     setInterval(tickClock, 15000);
@@ -1188,7 +1146,6 @@
       const target = "assets";
       let i = 0;
       clearInterval(scrambleTimer);
-      playTone({ freq: 260, endFreq: 520, dur: 0.08, type: "sawtooth", gain: 0.018, noise: 0.02 });
       scrambleTimer = setInterval(() => {
         word.textContent = target.split("").map((c, idx) =>
           idx < i ? c : charset[Math.floor(Math.random() * charset.length)]
@@ -1200,17 +1157,7 @@
     word.addEventListener("mouseenter", scramble);
     word.addEventListener("click", scramble);
 
-    // === КОПИРОВАНИЕ + ШОРТКАТЫ ===
-    const copyBtn = document.getElementById("copyBtn");
-    async function copyHandle() {
-      try { await navigator.clipboard.writeText("@ExtraPython"); } catch {}
-      const prev = copyBtn.textContent;
-      copyBtn.textContent = "copied";
-      playTone({ freq: 680, endFreq: 960, dur: 0.08, type: "sine", gain: 0.04 });
-      setTimeout(() => { copyBtn.textContent = prev; }, 1100);
-    }
-    copyBtn.onclick = copyHandle;
-
+    // === ШОРТКАТЫ ===
     addEventListener("keydown", (e) => {
       if (!entered) return;
       if (e.code === "Space") { e.preventDefault(); setBgm(bgm.paused); }
@@ -1218,7 +1165,7 @@
       if (e.key.toLowerCase() === "c") { copyHandle(); }
     });
 
-    // === ПЛАВНЫЙ СКРОЛЛ ===
+    // === СКРОЛЛ ===
     const dockLinks = [...document.querySelectorAll(".dock a")];
     const sections = dockLinks.map(a => document.querySelector(a.getAttribute("href")));
     let targetY = 0, currentY = 0, maxScroll = 0;
@@ -1257,12 +1204,10 @@
       });
     });
 
-    // === FX ШЛЕЙФ + СЧЁТЧИК КЛИКОВ ===
+    // === ЭФФЕКТЫ ВОКРУГ МЫШКИ (БЕЗ ШЛЕЙФА) ===
     const fxCanvas = document.getElementById("fx");
     const fctx = fxCanvas.getContext("2d");
-    const clickStat = document.getElementById("clickStat");
-    const ribbon = [], sparks = [], bursts = [];
-    let clicks = 0;
+    const sparks = [], bursts = [];
     let pointer = { x: innerWidth * 0.5, y: innerHeight * 0.35 };
 
     const rfx = () => { fxCanvas.width = innerWidth; fxCanvas.height = innerHeight; };
@@ -1273,23 +1218,29 @@
       const px = (pointer.x / Math.max(innerWidth, 1) - 0.5) * -16;
       const py = (pointer.y / Math.max(innerHeight, 1) - 0.5) * -12;
       backdrop.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(1.03)`;
-      ribbon.push({ x: pointer.x, y: pointer.y, age: 0 });
-      if (ribbon.length > 36) ribbon.shift();
+      if (Math.random() < 0.35) {
+        const ang = Math.random() * Math.PI * 2;
+        const dist = 8 + Math.random() * 14;
+        sparks.push({
+          x: pointer.x + Math.cos(ang) * dist,
+          y: pointer.y + Math.sin(ang) * dist,
+          vx: Math.cos(ang) * 0.7,
+          vy: Math.sin(ang) * 0.7,
+          life: 0.75
+        });
+      }
     }, { passive: true });
 
     addEventListener("pointerdown", (e) => {
-      clicks++;
-      clickStat.textContent = `clicks: ${clicks}`;
-      bursts.push({ x: e.clientX, y: e.clientY, r: 4, maxR: 64, alpha: 0.8 });
+      bursts.push({ x: e.clientX, y: e.clientY, r: 6, maxR: 60, alpha: 0.8 });
       for (let i = 0; i < 14; i++) {
         const ang = (Math.PI * 2 * i) / 14 + Math.random() * 0.2;
         const spd = 1.6 + Math.random() * 4.2;
         sparks.push({ x: e.clientX, y: e.clientY, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1 });
       }
-      if (entered) playTone({ freq: 520, endFreq: 160, dur: 0.06, gain: 0.03, noise: 0.02 });
     });
 
-    // === ДОЖДЬ (DRIZZLE / NORM / HEAVY) ===
+    // === ДОЖДЬ ===
     const rainCanvas = document.getElementById("rain");
     const rctx = rainCanvas.getContext("2d");
     const puddleCanvas = document.getElementById("puddles");
@@ -1307,10 +1258,7 @@
       rainBtn.classList.toggle("is-on", rainLevel === 2);
       initRain();
     }
-    rainBtn.onclick = () => {
-      rainLevel = (rainLevel + 1) % 3;
-      updateRainBtn();
-    };
+    rainBtn.onclick = () => { rainLevel = (rainLevel + 1) % 3; updateRainBtn(); };
 
     function initRain() {
       w = innerWidth; h = innerHeight;
@@ -1335,14 +1283,9 @@
       if (ripples.length > 75) ripples.shift();
     }
 
-    puddleCanvas.addEventListener("pointerdown", (e) => {
-      addRipple(e.clientX, PUDDLE_H * 0.55, 1.4);
-    });
-
     initRain();
     addEventListener("resize", initRain);
 
-    // === ГЛАВНЫЙ ЦИКЛ ===
     (function loop() {
       currentY += (targetY - currentY) * 0.2;
       if (Math.abs(targetY - currentY) < 0.25) currentY = targetY;
@@ -1353,7 +1296,6 @@
       sections.forEach((sec, idx) => { if (sec && sec.offsetTop <= pos) curIdx = idx; });
       dockLinks.forEach((a, idx) => a.classList.toggle("active", idx === curIdx));
 
-      // Дождь
       rctx.clearRect(0, 0, w, h);
       rctx.lineCap = "round";
       for (const d of drops) {
@@ -1371,7 +1313,6 @@
         }
       }
 
-      // Лужи
       pctx.clearRect(0, 0, w, PUDDLE_H);
       const mist = pctx.createLinearGradient(0, 0, 0, PUDDLE_H);
       mist.addColorStop(0, "rgba(8, 11, 18, 0)");
@@ -1389,25 +1330,15 @@
         pctx.stroke();
       }
 
-      // FX
       fctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-      for (let i = ribbon.length - 1; i >= 0; i--) {
-        ribbon[i].age++;
-        if (ribbon[i].age > 24) ribbon.splice(i, 1);
-      }
-      if (ribbon.length > 1) {
-        fctx.lineCap = "round";
-        for (let i = 1; i < ribbon.length; i++) {
-          const p0 = ribbon[i - 1], p1 = ribbon[i];
-          const t = i / ribbon.length, fade = Math.max(0, 1 - p1.age / 24);
-          fctx.beginPath();
-          fctx.moveTo(p0.x, p0.y);
-          fctx.lineTo(p1.x, p1.y);
-          fctx.strokeStyle = `rgba(210, 228, 255, ${t * fade * 0.65})`;
-          fctx.lineWidth = (1.5 + t * 6) * fade;
-          fctx.stroke();
-        }
-      }
+      const halo = fctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 34);
+      halo.addColorStop(0, "rgba(180, 208, 255, 0.14)");
+      halo.addColorStop(1, "rgba(180, 208, 255, 0)");
+      fctx.fillStyle = halo;
+      fctx.beginPath();
+      fctx.arc(pointer.x, pointer.y, 34, 0, Math.PI * 2);
+      fctx.fill();
+
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
         s.x += s.vx; s.y += s.vy; s.vx *= 0.93; s.vy *= 0.93; s.life -= 0.045;
@@ -1419,8 +1350,11 @@
         const b = bursts[i];
         b.r += (b.maxR - b.r) * 0.14 + 1.2; b.alpha -= 0.035;
         if (b.alpha <= 0 || b.r >= b.maxR) { bursts.splice(i, 1); continue; }
-        fctx.beginPath(); fctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        fctx.strokeStyle = `rgba(218, 232, 252, ${b.alpha})`; fctx.lineWidth = 1.6; fctx.stroke();
+        fctx.beginPath();
+        fctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        fctx.strokeStyle = `rgba(218, 232, 252, ${b.alpha})`;
+        fctx.lineWidth = 1.6;
+        fctx.stroke();
       }
 
       requestAnimationFrame(loop);
