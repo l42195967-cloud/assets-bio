@@ -6,14 +6,18 @@
   <title>assets — index</title>
   <style>
     :root {
-      --bg: #06070a;
-      --panel: rgba(12, 15, 22, 0.86);
+      --bg: #06070c;
+      --panel: rgba(13, 16, 25, 0.88);
       --panel-soft: rgba(255, 255, 255, 0.045);
       --line: rgba(255, 255, 255, 0.11);
       --line-hi: rgba(255, 255, 255, 0.24);
       --text: #eef1f7;
-      --muted: #8b94a6;
+      --muted: #8e97aa;
       --accent: #a5c4ff;
+      --spotify: #1db954;
+      --dnd: #ed4245;
+      --online: #23a55a;
+      --idle: #f0b232;
       --red: #ff5f56;
       --yellow: #ffbd2e;
       --green: #27c93f;
@@ -38,13 +42,12 @@
       cursor: pointer;
       user-select: none;
       overflow: hidden;
-      transform: translate3d(0, 0, 0);
       transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
     }
 
     .gate.is-leaving {
       transform: translate3d(0, -104%, 0);
-      opacity: 0.9;
+      opacity: 0;
       pointer-events: none;
     }
 
@@ -69,7 +72,7 @@
       font-size: 11px;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: rgba(238, 241, 247, 0.62);
+      color: rgba(238, 241, 247, 0.65);
     }
 
     .gate-title {
@@ -78,8 +81,6 @@
       font-size: clamp(50px, 12vw, 92px);
       line-height: 0.92;
       letter-spacing: -0.03em;
-      color: rgba(244, 247, 255, 0.96);
-      text-shadow: 0 14px 48px rgba(0, 0, 0, 0.85);
     }
 
     .lang-switch {
@@ -88,41 +89,63 @@
       gap: 6px;
       padding: 5px;
       border-radius: 999px;
-      background: rgba(10, 13, 20, 0.68);
+      background: rgba(10, 13, 20, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(10px);
     }
 
     .lang-btn {
-      padding: 6px 14px;
+      padding: 7px 16px;
       border-radius: 999px;
       border: none;
       background: transparent;
-      color: rgba(238, 241, 247, 0.65);
+      color: rgba(238, 241, 247, 0.7);
       font: inherit;
-      font-size: 11.5px;
+      font-size: 12px;
       letter-spacing: 0.12em;
       cursor: pointer;
     }
 
-    .lang-btn.active {
+    .lang-btn.active, .lang-btn:hover {
       background: var(--text);
       color: var(--bg);
       font-weight: 700;
     }
 
+    .welcome-screen {
+      display: none;
+      gap: 10px;
+      animation: fadeWelcome 0.45s ease both;
+    }
+
+    .gate.is-welcome .lang-switch,
+    .gate.is-welcome .gate-cta { display: none; }
+    .gate.is-welcome .welcome-screen { display: grid; }
+
+    .welcome-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(36px, 8vw, 68px);
+      line-height: 1;
+    }
+
+    .welcome-sub {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @keyframes fadeWelcome {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .gate-cta {
-      margin-top: 2px;
       font-size: 12px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: rgba(215, 226, 244, 0.9);
-      animation: pulseCta 1.9s ease-in-out infinite;
-    }
-
-    @keyframes pulseCta {
-      0%, 100% { opacity: 0.48; transform: translateY(0); }
-      50% { opacity: 1; transform: translateY(-2px); }
     }
 
     .backdrop {
@@ -133,7 +156,6 @@
         radial-gradient(circle at 18% 15%, rgba(92, 134, 214, 0.16), transparent 45%),
         radial-gradient(circle at 82% 80%, rgba(72, 98, 168, 0.14), transparent 50%),
         linear-gradient(180deg, #07090e 0%, #050609 60%, #080b12 100%);
-      transition: transform 0.2s ease-out;
     }
 
     .dots {
@@ -143,33 +165,11 @@
       pointer-events: none;
       background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
       background-size: 20px 20px;
-      mask-image: linear-gradient(180deg, rgba(0,0,0,0.75), transparent 95%);
     }
 
-    canvas#rain {
-      position: fixed;
-      inset: 0;
-      z-index: 15;
-      pointer-events: none;
-    }
-
-    canvas#fx {
-      position: fixed;
-      inset: 0;
-      z-index: 45;
-      pointer-events: none;
-    }
-
-    canvas#puddles {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 140px;
-      width: 100%;
-      z-index: 26;
-      pointer-events: none;
-    }
+    canvas#rain { position: fixed; inset: 0; z-index: 15; pointer-events: none; }
+    canvas#fx { position: fixed; inset: 0; z-index: 45; pointer-events: none; }
+    canvas#puddles { position: fixed; left: 0; right: 0; bottom: 0; height: 140px; width: 100%; z-index: 26; pointer-events: none; }
 
     .scroll-root {
       position: fixed;
@@ -177,40 +177,20 @@
       z-index: 30;
       will-change: transform;
       opacity: 0;
-      transform: translate3d(0, 0, 0);
       transition: opacity 0.65s ease 0.08s;
     }
-
-    .scroll-root.is-ready {
-      opacity: 1;
-    }
+    .scroll-root.is-ready { opacity: 1; }
 
     .page {
-      max-width: 680px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 16px 16px 140px;
       display: grid;
       gap: 14px;
     }
 
-    .lights {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      flex-shrink: 0;
-    }
-
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-      transition: transform 0.15s, filter 0.15s;
-    }
-
-    .dot:hover { transform: scale(1.18); filter: brightness(1.15); }
+    .lights { display: inline-flex; align-items: center; gap: 7px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; border: none; cursor: pointer; }
     .dot.r { background: var(--red); }
     .dot.y { background: var(--yellow); }
     .dot.g { background: var(--green); }
@@ -232,146 +212,9 @@
       flex-wrap: wrap;
     }
 
-    .hud-left, .hud-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .hud-left, .hud-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .hud-meta { color: var(--muted); font-size: 11.5px; }
-
-    .pill-time {
-      padding: 4px 9px;
-      border-radius: 8px;
-      background: var(--panel-soft);
-      border: 1px solid var(--line);
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hero {
-      min-height: 280px;
-      padding: 22px 24px;
-      border-radius: 20px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(10px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-    }
-
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-    }
-
-    .kicker {
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .hero-sub {
-      margin-top: 6px;
-      font-size: 13px;
-      color: rgba(238, 241, 247, 0.85);
-    }
-
-    .links-col {
-      display: grid;
-      gap: 6px;
-      text-align: right;
-    }
-
-    .links-col a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 13.5px;
-      opacity: 0.85;
-      transition: opacity 0.2s, transform 0.2s, color 0.2s;
-    }
-
-    .links-col a:hover {
-      opacity: 1;
-      color: var(--accent);
-      transform: translateX(-3px);
-    }
-
-    .display {
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-size: clamp(64px, 15vw, 110px);
-      line-height: 0.88;
-      letter-spacing: -0.04em;
-      user-select: none;
-      cursor: pointer;
-    }
-
-    .block {
-      padding: 18px 20px;
-      border-radius: 18px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(10px);
-      display: grid;
-      gap: 14px;
-    }
-
-    .block-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-    }
-
-    .block-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-size: 25px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .mini-card {
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--panel-soft);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      display: grid;
-      gap: 4px;
-    }
-
-    .mini-card .val { font-size: 13.5px; color: var(--text); }
-
-    .rows { display: grid; gap: 8px; }
-
-    .row {
-      display: flex;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 9px 12px;
-      border-radius: 11px;
-      background: var(--panel-soft);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 12.8px;
-    }
-
-    .row span:first-child { color: var(--muted); }
-    .row span:last-child { text-align: right; }
-
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
-
-    .tag, .btn {
+    .btn {
       padding: 6px 11px;
       border-radius: 9px;
       border: 1px solid var(--line);
@@ -381,205 +224,233 @@
       font-size: 12px;
       text-decoration: none;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .btn:hover { border-color: var(--line-hi); background: rgba(255,255,255,0.1); }
+
+    .bento-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
     }
 
-    .tag:hover, .btn:hover {
-      border-color: var(--line-hi);
-      background: rgba(255, 255, 255, 0.1);
-      transform: translateY(-1px);
-    }
-
-    .btn.is-on {
-      border-color: rgba(165, 196, 255, 0.55);
-      background: rgba(165, 196, 255, 0.14);
-      color: #f4f8ff;
-    }
-
-    .code-win {
-      border-radius: 18px;
-      background: rgba(9, 11, 17, 0.94);
+    .card {
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--panel);
       border: 1px solid var(--line);
-      overflow: hidden;
       backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    .win-bar {
+    .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border-bottom: 1px solid var(--line);
+      gap: 8px;
       font-size: 12px;
       color: var(--muted);
     }
 
-    .win-body {
-      padding: 14px 16px;
-      font-size: 12.4px;
-      line-height: 1.55;
-      color: #d7e2f4;
-      overflow-x: auto;
-      min-height: 196px;
-      max-height: 290px;
-      white-space: pre;
-      transition: max-height 0.3s ease, padding 0.3s ease, min-height 0.3s ease;
-    }
-
-    .code-win.is-min .win-body {
-      min-height: 0;
-      max-height: 0;
-      padding-top: 0;
-      padding-bottom: 0;
-      overflow: hidden;
-    }
-
-    .code-win.is-max .win-body { max-height: 520px; }
-
-    .caret {
-      display: inline-block;
-      width: 7px;
-      height: 13px;
-      background: var(--accent);
-      vertical-align: middle;
-      margin-left: 2px;
-      animation: blink 0.85s step-end infinite;
-    }
-
-    @keyframes blink { 50% { opacity: 0; } }
-
-    .player {
-      display: grid;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--panel-soft);
-      border: 1px solid var(--line);
-    }
-
-    .player-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .player-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .live-pill {
+    .pill-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--panel-soft);
+      color: var(--text);
+      font-size: 11.5px;
+    }
+
+    .pill-badge.spotify {
+      border-color: rgba(29, 185, 84, 0.45);
+      color: #8bf0ad;
+    }
+
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+    .status-dot.online { background: var(--online); }
+    .status-dot.dnd { background: var(--dnd); }
+    .status-dot.idle { background: var(--idle); }
+
+    .showcase-box {
+      flex: 1;
+      min-height: 220px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: radial-gradient(circle at 50% 35%, rgba(165,196,255,0.14), rgba(8,10,16,0.9));
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .showcase-word {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(40px, 5vw, 62px);
+      line-height: 0.95;
+      cursor: pointer;
+    }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-link {
       padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--panel-soft);
       color: var(--text);
-      font: inherit;
-      font-size: 11.5px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
+      text-decoration: none;
+      font-size: 12px;
     }
+    .chip-link:hover { border-color: var(--line-hi); }
 
-    .live-pill.is-playing {
-      border-color: rgba(165, 196, 255, 0.65);
-      background: rgba(165, 196, 255, 0.14);
-      box-shadow: 0 0 18px rgba(165, 196, 255, 0.18);
-    }
-
-    .eq-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 12px;
-    }
-
-    .eq-bars i {
-      display: block;
-      width: 2.5px;
-      height: 4px;
-      border-radius: 2px;
-      background: var(--accent);
-    }
-
-    .live-pill.is-playing .eq-bars i:nth-child(1) { animation: bar 0.55s ease-in-out infinite alternate; }
-    .live-pill.is-playing .eq-bars i:nth-child(2) { animation: bar 0.42s ease-in-out 0.12s infinite alternate; }
-    .live-pill.is-playing .eq-bars i:nth-child(3) { animation: bar 0.68s ease-in-out 0.2s infinite alternate; }
-
-    @keyframes bar {
-      from { height: 3px; }
-      to { height: 12px; }
-    }
-
-    .playlist {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .track-chip {
-      padding: 4px 10px;
-      border-radius: 8px;
+    .cover {
+      width: 156px;
+      height: 156px;
+      margin: 0 auto;
+      border-radius: 18px;
       border: 1px solid var(--line);
-      background: transparent;
-      color: var(--muted);
-      font: inherit;
-      font-size: 11.5px;
-      cursor: pointer;
+      background: linear-gradient(145deg, rgba(165,196,255,0.22), rgba(20,24,36,0.95));
+      display: grid;
+      place-items: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 26px;
+      overflow: hidden;
     }
+    .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .track-chip.active {
-      color: var(--text);
-      border-color: rgba(165, 196, 255, 0.55);
-      background: rgba(165, 196, 255, 0.12);
-    }
+    .track-meta { text-align: center; display: grid; gap: 3px; }
+    .track-name { font-size: 15px; font-weight: 600; }
+    .track-sub { font-size: 12px; color: var(--muted); }
 
-    .vol-wrap {
-      display: inline-flex;
+    .transport {
+      display: flex;
       align-items: center;
-      gap: 7px;
-      font-size: 11.5px;
-      color: var(--muted);
+      justify-content: center;
+      gap: 14px;
     }
 
-    input[type="range"].vol {
-      width: 82px;
-      accent-color: var(--accent);
+    .play-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: none;
+      background: var(--text);
+      color: var(--bg);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
+      display: grid;
+      place-items: center;
     }
 
     .seek-bar {
-      position: relative;
-      height: 6px;
+      height: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255,255,255,0.14);
       overflow: hidden;
       cursor: pointer;
     }
+    .seek-bar i { display: block; width: 0%; height: 100%; background: var(--text); }
 
-    .seek-bar i {
-      display: block;
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, #8ab4ff, #eef3ff);
-    }
-
-    .player-meta {
+    .time-row {
       display: flex;
       justify-content: space-between;
       font-size: 11.5px;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
+
+    .dc-head { display: flex; align-items: center; gap: 12px; }
+    .dc-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid rgba(165,196,255,0.35);
+      background: #141926;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .dc-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dc-name { font-size: 16px; font-weight: 700; }
+    .dc-handle { font-size: 12px; color: var(--muted); }
+
+    .id-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel-soft);
+      font-size: 11.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .about-list { display: grid; gap: 6px; font-size: 12px; }
+    .about-list a { color: var(--accent); text-decoration: none; word-break: break-all; }
+
+    .activity-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+    }
+    .activity-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      background: rgba(165,196,255,0.16);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .activity-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .code-win {
+      border-radius: 18px;
+      background: rgba(9, 11, 17, 0.94);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .win-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .win-body {
+      padding: 14px 16px;
+      font-size: 12.4px;
+      line-height: 1.55;
+      color: #d7e2f4;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .code-win.is-min .win-body { display: none; }
+
+    .vol-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); }
+    input[type="range"].vol { width: 78px; accent-color: var(--accent); cursor: pointer; }
 
     .dock {
       position: fixed;
@@ -595,36 +466,32 @@
       border: 1px solid var(--line);
       backdrop-filter: blur(10px);
     }
+    .dock a { padding: 7px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: 12px; }
+    .dock a.active, .dock a:hover { color: var(--text); background: rgba(255,255,255,0.1); }
 
-    .dock a {
-      padding: 7px 14px;
-      border-radius: 999px;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 12px;
-    }
-
-    .dock a.active, .dock a:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    @media (max-width: 560px) {
-      .grid-2 { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .bento-3 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="gate" id="gate" role="button" tabindex="0" aria-label="Click anywhere to continue">
+  <div class="gate" id="gate" role="button" tabindex="0">
     <canvas id="shaderBg"></canvas>
     <div class="gate-ui">
-      <div class="gate-kicker" data-i18n="gateKicker">bio / профиль</div>
+      <div class="gate-kicker">bio / index</div>
       <div class="gate-title">assets</div>
+
       <div class="lang-switch" id="gateLang">
         <button class="lang-btn active" data-lang="ru" type="button">RU</button>
         <button class="lang-btn" data-lang="en" type="button">EN</button>
       </div>
-      <div class="gate-cta" data-i18n="gateCta">нажми в любом месте</div>
+
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-title" id="welcomeTitle">Добро пожаловать</div>
+        <div class="welcome-sub" id="welcomeSub">входим в профиль...</div>
+      </div>
+
+      <div class="gate-cta" id="gateCta">выбери язык или нажми для входа</div>
     </div>
   </div>
 
@@ -642,45 +509,94 @@
             <button class="dot y" id="hudYellow" type="button" title="toggle code"></button>
             <button class="dot g" id="hudGreen" type="button" title="toggle track"></button>
           </div>
-          <span class="hud-meta">assets</span>
+          <span style="color:var(--muted);">assets</span>
         </div>
         <div class="hud-right">
-          <button class="btn" id="hudLang" type="button" style="padding:4px 8px;">RU</button>
-          <button class="btn" id="rainMode" type="button" style="padding:4px 8px;">rain: norm</button>
-          <span class="pill-time" id="clock">--:--</span>
+          <button class="btn" id="hudLang" type="button">RU</button>
+          <button class="btn" id="rainMode" type="button">rain: norm</button>
+          <button class="btn" id="copyBtn" type="button">copy @</button>
+          <span class="pill-badge" id="clock">--:--</span>
         </div>
       </header>
 
-      <section class="hero" id="top">
-        <div class="hero-top">
+      <section class="bento-3" id="bio">
+        <div class="card">
+          <div class="card-top">
+            <span class="pill-badge">profile</span>
+            <span id="dcSyncLabel">syncing...</span>
+          </div>
+          <div class="showcase-box">
+            <div class="showcase-word" id="word">assets</div>
+          </div>
           <div>
-            <div class="kicker" data-i18n="heroKicker">профиль / @ExtraPython</div>
-            <div class="hero-sub" data-i18n="heroSub">код и тайминги</div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">LINKS</div>
+            <div class="chip-row">
+              <a class="chip-link" href="#code">calc.py</a>
+              <a class="chip-link" href="https://discord.com/users/1337034794852417586" target="_blank" rel="noopener noreferrer">discord</a>
+              <a class="chip-link" href="https://t.me/ExtraPython" target="_blank" rel="noopener noreferrer">telegram</a>
+            </div>
           </div>
-          <nav class="links-col">
-            <a href="#index">index</a>
-            <a href="#code">calc.py</a>
-            <a href="#stack">stack</a>
-            <a href="#signal">signal</a>
-            <a id="tgTopLink" href="https://t.me/ExtraPython" target="_blank" rel="noopener noreferrer">@ExtraPython</a>
-          </nav>
         </div>
-        <div class="display" id="word" title="hover / click">assets</div>
-      </section>
 
-      <section class="block" id="index">
-        <div class="block-head">
-          <h2 class="block-title">Index</h2>
-          <span class="kicker">01 / info</span>
-        </div>
-        <div class="grid-2">
-          <div class="mini-card">
-            <span class="kicker" data-i18n="lblTrack">track</span>
-            <span class="val" id="indexTrack">Baby Cute — Универ</span>
+        <div class="card">
+          <div class="card-top">
+            <span class="pill-badge" id="audioBadge">audio</span>
+            <label class="vol-wrap">
+              <span>vol</span>
+              <input class="vol" id="volSlider" type="range" min="0" max="0.5" step="0.01" value="0.13" />
+            </label>
           </div>
-          <div class="mini-card">
-            <span class="kicker" data-i18n="lblBind">shortcuts</span>
-            <span class="val">Space · R · C</span>
+          <div class="cover" id="coverBox"><span id="coverLabel">01</span></div>
+          <div class="track-meta">
+            <div class="track-name" id="trackTitle">Baby Cute — Универ</div>
+            <div class="track-sub" id="trackFile">./track.m4a</div>
+          </div>
+          <div class="transport">
+            <button class="btn" id="prevTrack" type="button">|&lt;</button>
+            <button class="play-circle" id="playBtn" type="button">play</button>
+            <button class="btn" id="nextTrack" type="button">&gt;|</button>
+          </div>
+          <div>
+            <div class="seek-bar" id="seekBar"><i id="bar"></i></div>
+            <div class="time-row">
+              <span id="timeNow">0:00</span>
+              <span id="timeTotal">0:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="discordCard">
+          <div class="card-top">
+            <span class="pill-badge">Discord</span>
+            <span class="pill-badge"><i class="status-dot" id="dcDot"></i><span id="dcStatus">offline</span></span>
+          </div>
+
+          <div class="dc-head">
+            <div class="dc-avatar" id="dcAvatar">EX</div>
+            <div>
+              <div class="dc-name" id="dcName">ExtraPython</div>
+              <div class="dc-handle" id="dcHandle">@extrapython</div>
+            </div>
+          </div>
+
+          <div class="id-box" id="dcIdBox" title="copy Discord ID">
+            <span id="dcIdText">1337034794852417586</span>
+            <span>copy</span>
+          </div>
+
+          <div class="about-list">
+            <div style="font-size:11px;color:var(--muted);">ABOUT</div>
+            <div>TG — <a href="https://t.me/ExtraPython" target="_blank" rel="noopener noreferrer">https://t.me/ExtraPython</a></div>
+            <div>REPO — <a href="https://github.com/l42195967-cloud/assets-bio" target="_blank" rel="noopener noreferrer">assets-bio</a></div>
+          </div>
+
+          <div class="activity-box">
+            <div class="activity-icon" id="actIcon">PY</div>
+            <div>
+              <div style="font-size:10.5px;color:var(--muted);letter-spacing:0.08em;" id="actKind">ACTIVITY</div>
+              <div style="font-size:13px;font-weight:700;" id="actTitle">Python / Bio</div>
+              <div style="font-size:11.5px;color:var(--muted);" id="actSub">idle</div>
+            </div>
           </div>
         </div>
       </section>
@@ -689,68 +605,15 @@
         <div class="win-bar">
           <div style="display:flex;align-items:center;gap:10px;">
             <div class="lights">
-              <button class="dot r" id="codeReplay" type="button" title="replay typing"></button>
-              <button class="dot y" id="codeMin" type="button" title="minimize"></button>
-              <button class="dot g" id="codeMax" type="button" title="expand"></button>
+              <button class="dot r" id="codeReplay" type="button"></button>
+              <button class="dot y" id="codeMin" type="button"></button>
+              <button class="dot g" id="codeMax" type="button"></button>
             </div>
             <span>calc.py — Python</span>
           </div>
-          <span id="codeState">running</span>
+          <span id="codeState">ready</span>
         </div>
         <div class="win-body" id="codeBody"></div>
-      </section>
-
-      <section class="block" id="stack">
-        <div class="block-head">
-          <h2 class="block-title">Stack</h2>
-          <span class="kicker">02 / focus</span>
-        </div>
-        <div class="rows">
-          <div class="row"><span data-i18n="rowCode">code</span><span>Python · HTML / CSS / JS</span></div>
-          <div class="row"><span data-i18n="rowSpeed">motorsport</span><span>Formula 1 / WEC</span></div>
-        </div>
-        <div class="tags">
-          <span class="tag">PyCharm</span>
-          <span class="tag">Firefox</span>
-          <span class="tag">WebGL</span>
-        </div>
-      </section>
-
-      <section class="block" id="signal">
-        <div class="block-head">
-          <h2 class="block-title">Signal</h2>
-          <span class="kicker">03 / audio & contact</span>
-        </div>
-
-        <div class="player">
-          <div class="player-top">
-            <div class="player-controls">
-              <button class="btn" id="prevTrack" type="button">prev</button>
-              <button class="live-pill" id="playPill" type="button">
-                <span class="eq-bars"><i></i><i></i><i></i></span>
-                <span id="playText">play</span>
-              </button>
-              <button class="btn" id="nextTrack" type="button">next</button>
-              <span id="trackTitle" style="font-size:12.5px;color:#dfe5f2;">Baby Cute — Универ</span>
-            </div>
-            <label class="vol-wrap">
-              <span>vol</span>
-              <input class="vol" id="volSlider" type="range" min="0" max="0.5" step="0.01" value="0.13" />
-              <span id="volPct">26%</span>
-            </label>
-          </div>
-          <div class="playlist" id="playlist"></div>
-          <div class="seek-bar" id="seekBar"><i id="bar"></i></div>
-          <div class="player-meta">
-            <span id="timeNow">0:00</span>
-            <span id="timeTotal">0:00</span>
-          </div>
-        </div>
-
-        <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
-          <a id="tgBtn" class="btn" href="https://t.me/ExtraPython" target="_blank" rel="noopener noreferrer">Telegram</a>
-          <button class="btn" id="copyBtn" type="button" data-i18n="copyBtn">скопировать @</button>
-        </div>
       </section>
     </div>
   </div>
@@ -758,605 +621,373 @@
   <canvas id="puddles"></canvas>
 
   <nav class="dock">
-    <a href="#index" class="active">Index</a>
+    <a href="#bio" class="active">Bio</a>
     <a href="#code">calc.py</a>
-    <a href="#stack">Stack</a>
-    <a href="#signal">Signal</a>
   </nav>
 
   <audio id="bgm" loop preload="auto"></audio>
 
   <script>
-    const HANDLE = "@ExtraPython";
-    const TG_URL = "https://t.me/ExtraPython";
-
-    // === ЛОКАЛИЗАЦИЯ ===
-    const i18n = {
-      ru: {
-        gateKicker: "bio / профиль",
-        gateCta: "нажми в любом месте",
-        heroKicker: "профиль / @ExtraPython",
-        heroSub: "код и тайминги",
-        lblTrack: "трек",
-        lblBind: "клавиши",
-        rowCode: "код",
-        rowSpeed: "автоспорт",
-        copyBtn: "скопировать @"
-      },
-      en: {
-        gateKicker: "bio / profile",
-        gateCta: "click anywhere to continue",
-        heroKicker: "profile / @ExtraPython",
-        heroSub: "code & timing",
-        lblTrack: "track",
-        lblBind: "shortcuts",
-        rowCode: "code",
-        rowSpeed: "motorsport",
-        copyBtn: "copy @"
-      }
+    const DISCORD_CFG = {
+      userId: "1337034794852417586",
+      useLanyard: true,
+      fallbackName: "ExtraPython",
+      fallbackHandle: "@extrapython",
+      fallbackStatus: "offline",
+      activityKind: "ACTIVITY",
+      activityTitle: "Python / Bio",
+      activitySub: "idle"
     };
 
-    let lang = "ru";
-    const hudLangBtn = document.getElementById("hudLang");
+    const HANDLE = "@ExtraPython";
 
-    function applyLang(next) {
+    const i18n = {
+      ru: { welcome: "Добро пожаловать", welcomeSub: "входим в профиль...", cta: "выбери язык или нажми для входа", copy: "скопировать @" },
+      en: { welcome: "Welcome", welcomeSub: "entering profile...", cta: "pick language or click to enter", copy: "copy @" }
+    };
+
+    let lang = "ru", entered = false, welcomeTimer = null;
+    const gate = document.getElementById("gate");
+    const welcomeTitle = document.getElementById("welcomeTitle");
+    const welcomeSub = document.getElementById("welcomeSub");
+    const gateCta = document.getElementById("gateCta");
+    const hudLang = document.getElementById("hudLang");
+    const copyBtn = document.getElementById("copyBtn");
+    const scrollRoot = document.getElementById("scrollRoot");
+
+    function setLang(next) {
       lang = next;
       document.documentElement.lang = next;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.dataset.i18n;
-        if (i18n[next][key]) el.textContent = i18n[next][key];
-      });
-      document.querySelectorAll("#gateLang .lang-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.lang === next);
-      });
-      hudLangBtn.textContent = next.toUpperCase();
+      welcomeTitle.textContent = i18n[next].welcome;
+      welcomeSub.textContent = i18n[next].welcomeSub;
+      gateCta.textContent = i18n[next].cta;
+      copyBtn.textContent = i18n[next].copy;
+      hudLang.textContent = next.toUpperCase();
+      document.querySelectorAll("#gateLang .lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === next));
+    }
+
+    function enterSite() {
+      if (entered) return;
+      entered = true;
+      clearTimeout(welcomeTimer);
+      gate.classList.add("is-leaving");
+      scrollRoot.classList.add("is-ready");
+      setBgm(true);
+      startTyping();
+      computeMaxScroll();
+      setTimeout(() => { gate.style.display = "none"; }, 850);
+    }
+
+    function showWelcomeThenEnter(nextLang) {
+      setLang(nextLang);
+      if (entered) return;
+      gate.classList.add("is-welcome");
+      clearTimeout(welcomeTimer);
+      welcomeTimer = setTimeout(enterSite, 1100);
     }
 
     document.querySelectorAll("#gateLang .lang-btn").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        applyLang(btn.dataset.lang);
-      });
+      btn.addEventListener("click", (e) => { e.stopPropagation(); showWelcomeThenEnter(btn.dataset.lang); });
     });
-    hudLangBtn.addEventListener("click", () => applyLang(lang === "ru" ? "en" : "ru"));
-    applyLang("ru");
+    gate.addEventListener("click", () => gate.classList.contains("is-welcome") ? enterSite() : showWelcomeThenEnter(lang));
+    hudLang.addEventListener("click", () => setLang(lang === "ru" ? "en" : "ru"));
+    setLang("ru");
 
-    // === TG ССЫЛКИ И КОПИРОВАНИЕ @ ===
-    function openTg(e) {
-      e.preventDefault();
-      const win = window.open(TG_URL, "_blank", "noopener,noreferrer");
-      if (!win) location.href = TG_URL;
-    }
-    document.getElementById("tgTopLink").addEventListener("click", openTg);
-    document.getElementById("tgBtn").addEventListener("click", openTg);
-
-    const copyBtn = document.getElementById("copyBtn");
-    async function copyHandle() {
+    async function copyText(text, el, okLabel = "copied") {
       let ok = false;
       if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(HANDLE);
-          ok = true;
-        } catch {}
+        try { await navigator.clipboard.writeText(text); ok = true; } catch {}
       }
       if (!ok) {
         try {
           const ta = document.createElement("textarea");
-          ta.value = HANDLE;
-          ta.setAttribute("readonly", "");
-          ta.style.position = "fixed";
-          ta.style.left = "-9999px";
-          document.body.appendChild(ta);
-          ta.select();
-          ok = document.execCommand("copy");
-          document.body.removeChild(ta);
+          ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px";
+          document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); document.body.removeChild(ta);
         } catch {}
       }
-      const prev = copyBtn.textContent;
-      copyBtn.textContent = ok ? "copied" : "failed";
-      setTimeout(() => { copyBtn.textContent = prev; }, 1200);
+      if (el) {
+        const prev = el.textContent;
+        el.textContent = ok ? okLabel : "failed";
+        setTimeout(() => { el.textContent = prev; }, 1100);
+      }
     }
-    copyBtn.addEventListener("click", copyHandle);
+    copyBtn.addEventListener("click", () => copyText(HANDLE, copyBtn, "copied"));
 
-    // === PYTHON КАЛЬКУЛЯТОР ===
-    const pyCode = [
-      'def calc(a: float, op: str, b: float):',
-      '    ops = {',
-      '        "+": a + b,',
-      '        "-": a - b,',
-      '        "*": a * b,',
-      '        "/": a / b if b != 0 else "div/0",',
-      '        "**": a ** b,',
-      '    }',
-      '    return ops.get(op, "unknown op")',
-      '',
-      'while True:',
-      '    raw = input("expr (e.g. 12 * 4): ").split()',
-      '    if not raw or raw[0] == "q":',
-      '        break',
-      '    x, op, y = float(raw[0]), raw[1], float(raw[2])',
-      '    print("=>", calc(x, op, y))'
-    ].join('\n');
-
-    const codeWin = document.getElementById("code");
-    const codeBody = document.getElementById("codeBody");
-    const codeState = document.getElementById("codeState");
-    let typeIdx = 0, typeTimer = null;
-
-    function startTyping() {
-      clearInterval(typeTimer);
-      typeIdx = 0;
-      codeState.textContent = "typing";
-      typeTimer = setInterval(() => {
-        typeIdx++;
-        codeBody.textContent = pyCode.slice(0, typeIdx);
-        const c = document.createElement("span");
-        c.className = "caret";
-        codeBody.appendChild(c);
-        if (typeIdx >= pyCode.length) {
-          clearInterval(typeTimer);
-          codeState.textContent = "ready";
-        }
-      }, 26);
-    }
-
-    document.getElementById("codeReplay").onclick = startTyping;
-    document.getElementById("codeMin").onclick = () => {
-      codeWin.classList.toggle("is-min");
-      codeWin.classList.remove("is-max");
-      setTimeout(computeMaxScroll, 320);
-    };
-    document.getElementById("codeMax").onclick = () => {
-      codeWin.classList.toggle("is-max");
-      codeWin.classList.remove("is-min");
-      setTimeout(computeMaxScroll, 320);
-    };
-
-    // === ПЛЕЙЛИСТ (ТОЛЬКО МУЗЫКА) ===
+    // === ПЛЕЕР + SPOTIFY OVERRIDE ===
     const tracks = [
       { title: "Baby Cute — Универ", src: "./track.m4a" },
       { title: "Track 02", src: "./track2.m4a" },
       { title: "Track 03", src: "./track3.m4a" }
     ];
     let trackIdx = 0;
+    let spotifyLive = null;
 
     const bgm = document.getElementById("bgm");
-    const playPill = document.getElementById("playPill");
-    const playText = document.getElementById("playText");
+    const playBtn = document.getElementById("playBtn");
+    const audioBadge = document.getElementById("audioBadge");
+    const coverBox = document.getElementById("coverBox");
     const trackTitle = document.getElementById("trackTitle");
-    const indexTrack = document.getElementById("indexTrack");
-    const playlistEl = document.getElementById("playlist");
+    const trackFile = document.getElementById("trackFile");
     const volSlider = document.getElementById("volSlider");
-    const volPct = document.getElementById("volPct");
     const seekBar = document.getElementById("seekBar");
     const bar = document.getElementById("bar");
     const timeNow = document.getElementById("timeNow");
     const timeTotal = document.getElementById("timeTotal");
-
     let targetVol = parseFloat(volSlider.value);
-    let fadeTimer = null;
 
-    function renderPlaylist() {
-      playlistEl.innerHTML = "";
-      tracks.forEach((t, i) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "track-chip" + (i === trackIdx ? " active" : "");
-        btn.textContent = t.title;
-        btn.onclick = () => loadTrack(i, true);
-        playlistEl.appendChild(btn);
-      });
-    }
+    const fmt = (s) => !isFinite(s) || s < 0 ? "0:00" : `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
 
-    function loadTrack(index, autoplay = false) {
-      trackIdx = (index + tracks.length) % tracks.length;
+    function renderAudioUI() {
+      if (spotifyLive) {
+        audioBadge.textContent = "spotify";
+        audioBadge.classList.add("spotify");
+        coverBox.innerHTML = spotifyLive.album_art_url
+          ? `<img src="${spotifyLive.album_art_url}" alt="cover" />`
+          : `<span>SP</span>`;
+        trackTitle.textContent = spotifyLive.song;
+        trackFile.textContent = spotifyLive.artist;
+        playBtn.disabled = true;
+        playBtn.textContent = "live";
+        document.title = `♫ ${spotifyLive.song} — assets`;
+        return;
+      }
+
+      audioBadge.textContent = "audio";
+      audioBadge.classList.remove("spotify");
+      playBtn.disabled = false;
       const t = tracks[trackIdx];
-      bgm.src = t.src;
+      coverBox.innerHTML = `<span>${String(trackIdx + 1).padStart(2, "0")}</span>`;
       trackTitle.textContent = t.title;
-      indexTrack.textContent = t.title;
-      renderPlaylist();
-      if (autoplay) setBgm(true);
+      trackFile.textContent = t.src;
+      playBtn.textContent = bgm.paused ? "play" : "hold";
+      document.title = bgm.paused ? `assets — ${t.title}` : `▶ ${t.title} — assets`;
     }
 
-    function fmt(sec) {
-      if (!isFinite(sec)) return "0:00";
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60).toString().padStart(2, "0");
-      return `${m}:${s}`;
-    }
-
-    function fadeBgm(to, ms = 700) {
-      clearInterval(fadeTimer);
-      const start = bgm.volume;
-      const diff = to - start;
-      const steps = 16;
-      let i = 0;
-      fadeTimer = setInterval(() => {
-        i++;
-        bgm.volume = Math.max(0, Math.min(1, start + (diff * i) / steps));
-        if (i >= steps) clearInterval(fadeTimer);
-      }, ms / steps);
+    function loadTrack(i, autoplay = false) {
+      trackIdx = (i + tracks.length) % tracks.length;
+      bgm.src = tracks[trackIdx].src;
+      renderAudioUI();
+      if (autoplay && !spotifyLive) setBgm(true);
     }
 
     async function setBgm(on) {
+      if (spotifyLive) return;
       if (on) {
-        try {
-          bgm.volume = 0;
-          await bgm.play();
-          fadeBgm(targetVol, 750);
-          playPill.classList.add("is-playing");
-          playText.textContent = "live";
-        } catch {
-          playPill.classList.remove("is-playing");
-          playText.textContent = "no file";
-        }
+        try { bgm.volume = targetVol; await bgm.play(); } catch {}
       } else {
-        fadeBgm(0, 220);
-        setTimeout(() => bgm.pause(), 240);
-        playPill.classList.remove("is-playing");
-        playText.textContent = "hold";
+        bgm.pause();
       }
+      renderAudioUI();
     }
 
-    playPill.onclick = () => setBgm(bgm.paused);
+    playBtn.onclick = () => setBgm(bgm.paused);
     document.getElementById("prevTrack").onclick = () => loadTrack(trackIdx - 1, !bgm.paused);
     document.getElementById("nextTrack").onclick = () => loadTrack(trackIdx + 1, !bgm.paused);
+    volSlider.addEventListener("input", () => { targetVol = parseFloat(volSlider.value); if (!bgm.paused) bgm.volume = targetVol; });
 
-    volSlider.addEventListener("input", () => {
-      targetVol = parseFloat(volSlider.value);
-      volPct.textContent = Math.round((targetVol / 0.5) * 100) + "%";
-      if (!bgm.paused) bgm.volume = targetVol;
-    });
-
-    bgm.addEventListener("loadedmetadata", () => { timeTotal.textContent = fmt(bgm.duration); });
+    bgm.addEventListener("loadedmetadata", () => { if (!spotifyLive) timeTotal.textContent = fmt(bgm.duration); });
     bgm.addEventListener("timeupdate", () => {
+      if (spotifyLive) return;
       timeNow.textContent = fmt(bgm.currentTime);
       if (bgm.duration) bar.style.width = ((bgm.currentTime / bgm.duration) * 100).toFixed(2) + "%";
     });
     seekBar.addEventListener("click", (e) => {
-      if (!bgm.duration) return;
+      if (spotifyLive || !bgm.duration) return;
       const r = seekBar.getBoundingClientRect();
       bgm.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * bgm.duration;
     });
 
+    setInterval(() => {
+      if (!spotifyLive || !spotifyLive.timestamps) return;
+      const { start, end } = spotifyLive.timestamps;
+      const now = Date.now();
+      const dur = Math.max(1, end - start);
+      const cur = Math.max(0, Math.min(dur, now - start));
+      timeNow.textContent = fmt(cur / 1000);
+      timeTotal.textContent = fmt(dur / 1000);
+      bar.style.width = ((cur / dur) * 100).toFixed(2) + "%";
+    }, 500);
+
     loadTrack(0, false);
 
-    // === HUD СВЕТОФОР ===
-    document.getElementById("hudRed").onclick = () => { rainLevel = 1; updateRainBtn(); };
-    document.getElementById("hudYellow").onclick = () => {
-      codeWin.classList.toggle("is-min");
-      setTimeout(computeMaxScroll, 320);
-    };
+    // === LANYARD SYNC ===
+    const dcDot = document.getElementById("dcDot");
+    const dcStatus = document.getElementById("dcStatus");
+    const dcName = document.getElementById("dcName");
+    const dcHandle = document.getElementById("dcHandle");
+    const dcAvatar = document.getElementById("dcAvatar");
+    const dcIdText = document.getElementById("dcIdText");
+    const dcSyncLabel = document.getElementById("dcSyncLabel");
+    const actKind = document.getElementById("actKind");
+    const actTitle = document.getElementById("actTitle");
+    const actSub = document.getElementById("actSub");
+    const actIcon = document.getElementById("actIcon");
+
+    document.getElementById("dcIdBox").addEventListener("click", (e) => {
+      copyText(DISCORD_CFG.userId, e.currentTarget.lastElementChild, "copied");
+    });
+
+    async function pollLanyard() {
+      if (!DISCORD_CFG.useLanyard || !DISCORD_CFG.userId) {
+        dcSyncLabel.textContent = "static";
+        return;
+      }
+      try {
+        const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_CFG.userId}`, { cache: "no-store" });
+        const json = await res.json();
+        const d = json && json.data;
+        if (!json.success || !d) {
+          dcSyncLabel.textContent = "not tracked";
+          return;
+        }
+        dcSyncLabel.textContent = "lanyard live";
+        const st = d.discord_status || "offline";
+        dcStatus.textContent = st;
+        dcDot.className = "status-dot " + st;
+
+        if (d.discord_user) {
+          const u = d.discord_user;
+          dcName.textContent = u.global_name || u.username;
+          dcHandle.textContent = "@" + u.username;
+          if (u.avatar) {
+            dcAvatar.innerHTML = `<img src="https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=128" alt="avatar" />`;
+          }
+        }
+
+        spotifyLive = d.listening_to_spotify && d.spotify ? d.spotify : null;
+        if (spotifyLive && !bgm.paused) bgm.pause();
+        renderAudioUI();
+
+        const game = (d.activities || []).find((a) => a.type === 0);
+        if (game) {
+          actKind.textContent = "PLAYING";
+          actTitle.textContent = game.name;
+          actSub.textContent = game.state || game.details || "";
+          if (game.application_id && game.assets && game.assets.large_image) {
+            const imgId = game.assets.large_image;
+            const url = imgId.startsWith("mp:") ? `https://media.discordapp.net/${imgId.slice(3)}` : `https://cdn.discordapp.com/app-assets/${game.application_id}/${imgId}.png`;
+            actIcon.innerHTML = `<img src="${url}" alt="game" />`;
+          }
+        } else if (spotifyLive) {
+          actKind.textContent = "SPOTIFY";
+          actTitle.textContent = spotifyLive.song;
+          actSub.textContent = spotifyLive.artist;
+          if (spotifyLive.album_art_url) actIcon.innerHTML = `<img src="${spotifyLive.album_art_url}" alt="sp" />`;
+        } else {
+          actKind.textContent = DISCORD_CFG.activityKind;
+          actTitle.textContent = DISCORD_CFG.activityTitle;
+          actSub.textContent = DISCORD_CFG.activitySub;
+        }
+      } catch {
+        dcSyncLabel.textContent = "offline api";
+      }
+    }
+
+    pollLanyard();
+    setInterval(pollLanyard, 15000);
+
+    // === КОД + ШЕЙДЕР + ЧАСЫ + СКРОЛЛ + ДОЖДЬ + FX ===
+    const pyCode = [
+      'def calc(a: float, op: str, b: float):',
+      '    ops = {"+": a + b, "-": a - b, "*": a * b, "/": a / b if b else "div/0"}',
+      '    return ops.get(op, "unknown op")',
+      'print(calc(12, "*", 4))'
+    ].join("\n");
+    const codeWin = document.getElementById("code"), codeBody = document.getElementById("codeBody"), codeState = document.getElementById("codeState");
+    let typeTimer = null;
+    function startTyping() {
+      clearInterval(typeTimer); let i = 0; codeState.textContent = "typing";
+      typeTimer = setInterval(() => { i++; codeBody.textContent = pyCode.slice(0, i); if (i >= pyCode.length) { clearInterval(typeTimer); codeState.textContent = "ready"; } }, 28);
+    }
+    document.getElementById("codeReplay").onclick = startTyping;
+    document.getElementById("codeMin").onclick = () => { codeWin.classList.toggle("is-min"); setTimeout(computeMaxScroll, 120); };
+    document.getElementById("codeMax").onclick = () => { codeBody.style.fontSize = codeBody.style.fontSize === "14px" ? "12.4px" : "14px"; };
+    document.getElementById("hudYellow").onclick = () => { codeWin.classList.toggle("is-min"); setTimeout(computeMaxScroll, 120); };
     document.getElementById("hudGreen").onclick = () => setBgm(bgm.paused);
 
-    // === WEBGL ШЕЙДЕР НА ЭКРАНЕ ВХОДА ===
-    const shaderCanvas = document.getElementById("shaderBg");
-    const gl = shaderCanvas.getContext("webgl") || shaderCanvas.getContext("experimental-webgl");
-    let shaderPointer = { x: 0.5, y: 0.5 };
-    let entered = false;
-
+    const shaderCanvas = document.getElementById("shaderBg"), gl = shaderCanvas.getContext("webgl") || shaderCanvas.getContext("experimental-webgl");
     if (gl) {
       const vs = `attribute vec2 a_pos; void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }`;
-      const fs = `
-        precision highp float;
-        uniform vec2 u_res;
-        uniform float u_time;
-        uniform vec2 u_mouse;
-        float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
-        float noise(vec2 p) {
-          vec2 i = floor(p); vec2 f = fract(p);
-          vec2 u = f * f * (3.0 - 2.0 * f);
-          return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
-                     mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
-        }
-        float fbm(vec2 p) {
-          float v = 0.0, a = 0.52;
-          mat2 rot = mat2(0.8, -0.6, 0.6, 0.8);
-          for (int i = 0; i < 6; i++) { v += a * noise(p); p = rot * p * 2.04 + vec2(11.3, 5.7); a *= 0.5; }
-          return v;
-        }
-        void main() {
-          vec2 uv = gl_FragCoord.xy / u_res.xy;
-          vec2 p = (uv - 0.5) * vec2(u_res.x / max(u_res.y, 1.0), 1.0);
-          vec2 m = (u_mouse - 0.5) * vec2(u_res.x / max(u_res.y, 1.0), 1.0);
-          float t = u_time * 0.16;
-          vec2 q = vec2(fbm(p * 1.9 + vec2(t, -t * 0.5)), fbm(p * 1.9 + vec2(5.2, 1.3 - t * 0.6)));
-          vec2 r = vec2(fbm(p * 2.8 + 2.4 * q + vec2(1.7, 9.2 + t * 0.4)), fbm(p * 2.8 + 2.4 * q + vec2(8.3, 2.8 - t * 0.3)));
-          float warp = fbm(p * 1.6 + 2.2 * r + t * 0.25);
-          float ridges = pow(1.0 - abs(sin(warp * 9.0 + u_time * 0.35)), 3.0);
-          float halo = exp(-length(p - m) * 2.7) * 0.34;
-          float vig = smoothstep(1.35, 0.22, length(uv - 0.5));
-          vec3 col = mix(vec3(0.015, 0.02, 0.035), vec3(0.18, 0.24, 0.38), clamp(warp * 1.15, 0.0, 1.0) * 0.65);
-          col += vec3(0.66, 0.78, 0.98) * (smoothstep(0.55, 0.98, ridges) * 0.22 + halo);
-          col *= (0.45 + 0.65 * vig);
-          float grain = (hash(gl_FragCoord.xy + fract(u_time) * 137.0) - 0.5) * 0.05;
-          gl_FragColor = vec4(col + grain, 1.0);
-        }
-      `;
+      const fs = `precision highp float; uniform vec2 u_res; uniform float u_time; void main() { vec2 uv = gl_FragCoord.xy / u_res.xy; float w = sin(uv.x*6.0+u_time*0.5)*cos(uv.y*5.0-u_time*0.35); gl_FragColor = vec4(mix(vec3(0.02,0.03,0.05), vec3(0.14,0.2,0.34), clamp(w*0.5+0.5,0.0,1.0)*0.6), 1.0); }`;
       const comp = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; };
-      const prog = gl.createProgram();
-      gl.attachShader(prog, comp(gl.VERTEX_SHADER, vs));
-      gl.attachShader(prog, comp(gl.FRAGMENT_SHADER, fs));
-      gl.linkProgram(prog);
-      gl.useProgram(prog);
-      const buf = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
-      const loc = gl.getAttribLocation(prog, "a_pos");
-      gl.enableVertexAttribArray(loc);
-      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      const uRes = gl.getUniformLocation(prog, "u_res");
-      const uTime = gl.getUniformLocation(prog, "u_time");
-      const uMouse = gl.getUniformLocation(prog, "u_mouse");
-      const rs = () => {
-        const dpr = Math.min(devicePixelRatio || 1, 1.75);
-        shaderCanvas.width = Math.floor(innerWidth * dpr);
-        shaderCanvas.height = Math.floor(innerHeight * dpr);
-        gl.viewport(0, 0, shaderCanvas.width, shaderCanvas.height);
-      };
+      const p = gl.createProgram(); gl.attachShader(p, comp(gl.VERTEX_SHADER, vs)); gl.attachShader(p, comp(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); gl.useProgram(p);
+      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
+      const l = gl.getAttribLocation(p, "a_pos"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+      const uRes = gl.getUniformLocation(p, "u_res"), uTime = gl.getUniformLocation(p, "u_time");
+      const rs = () => { shaderCanvas.width = innerWidth; shaderCanvas.height = innerHeight; gl.viewport(0,0,innerWidth,innerHeight); };
       rs(); addEventListener("resize", rs);
-      addEventListener("pointermove", (e) => {
-        shaderPointer.x = e.clientX / Math.max(innerWidth, 1);
-        shaderPointer.y = 1 - e.clientY / Math.max(innerHeight, 1);
-      }, { passive: true });
       const t0 = performance.now();
-      (function render(now) {
-        if (entered) return;
-        gl.uniform2f(uRes, shaderCanvas.width, shaderCanvas.height);
-        gl.uniform1f(uTime, (now - t0) * 0.001);
-        gl.uniform2f(uMouse, shaderPointer.x, shaderPointer.y);
-        gl.drawArrays(gl.TRIANGLES, 0, 6);
-        requestAnimationFrame(render);
-      })(t0);
+      (function r(now){ if (entered) return; gl.uniform2f(uRes, shaderCanvas.width, shaderCanvas.height); gl.uniform1f(uTime, (now-t0)*0.001); gl.drawArrays(gl.TRIANGLES,0,6); requestAnimationFrame(r); })(t0);
     }
 
-    const gate = document.getElementById("gate");
-    const scrollRoot = document.getElementById("scrollRoot");
-    const backdrop = document.getElementById("backdrop");
-
-    function openSite() {
-      if (entered) return;
-      entered = true;
-      setBgm(true);
-      startTyping();
-      gate.classList.add("is-leaving");
-      scrollRoot.classList.add("is-ready");
-      computeMaxScroll();
-      setTimeout(() => { gate.style.display = "none"; }, 900);
-    }
-
-    gate.addEventListener("click", openSite);
-    gate.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSite(); }
-    });
-
-    // === ЧАСЫ ===
     const clock = document.getElementById("clock");
-    const tickClock = () => {
-      clock.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    };
-    tickClock();
-    setInterval(tickClock, 15000);
+    const tickClock = () => { clock.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); };
+    tickClock(); setInterval(tickClock, 15000);
 
-    // === СКРАМБЛ ===
-    const word = document.getElementById("word");
-    const charset = "assets/#01_~";
-    let scrambleTimer = null;
-    const scramble = () => {
-      const target = "assets";
-      let i = 0;
-      clearInterval(scrambleTimer);
-      scrambleTimer = setInterval(() => {
-        word.textContent = target.split("").map((c, idx) =>
-          idx < i ? c : charset[Math.floor(Math.random() * charset.length)]
-        ).join("");
-        i += 0.5;
-        if (i >= target.length) { word.textContent = target; clearInterval(scrambleTimer); }
-      }, 40);
-    };
-    word.addEventListener("mouseenter", scramble);
-    word.addEventListener("click", scramble);
-
-    // === ШОРТКАТЫ ===
-    addEventListener("keydown", (e) => {
-      if (!entered) return;
-      if (e.code === "Space") { e.preventDefault(); setBgm(bgm.paused); }
-      if (e.key.toLowerCase() === "r") { rainLevel = (rainLevel + 1) % 3; updateRainBtn(); }
-      if (e.key.toLowerCase() === "c") { copyHandle(); }
-    });
-
-    // === СКРОЛЛ ===
-    const dockLinks = [...document.querySelectorAll(".dock a")];
-    const sections = dockLinks.map(a => document.querySelector(a.getAttribute("href")));
     let targetY = 0, currentY = 0, maxScroll = 0;
-
-    function computeMaxScroll() {
-      maxScroll = Math.max(0, scrollRoot.getBoundingClientRect().height - innerHeight);
-      targetY = Math.max(0, Math.min(maxScroll, targetY));
-      currentY = Math.max(0, Math.min(maxScroll, currentY));
-    }
-    computeMaxScroll();
+    function computeMaxScroll() { maxScroll = Math.max(0, scrollRoot.getBoundingClientRect().height - innerHeight); }
     addEventListener("resize", computeMaxScroll);
+    addEventListener("wheel", (e) => { if (!entered) return; e.preventDefault(); targetY = Math.max(0, Math.min(maxScroll, targetY + e.deltaY * 0.8)); }, { passive: false });
 
-    addEventListener("wheel", (e) => {
-      if (!entered) return;
-      e.preventDefault();
-      let dy = e.deltaY;
-      if (e.deltaMode === 1) dy *= 16;
-      else if (e.deltaMode === 2) dy *= innerHeight;
-      targetY = Math.max(0, Math.min(maxScroll, targetY + Math.sign(dy) * Math.min(96, Math.abs(dy) * 0.8)));
-    }, { passive: false });
-
-    let touchLastY = null;
-    addEventListener("touchstart", (e) => { if (e.touches.length) touchLastY = e.touches[0].clientY; }, { passive: true });
-    addEventListener("touchmove", (e) => {
-      if (!entered || touchLastY === null || !e.touches.length) return;
-      const y = e.touches[0].clientY;
-      targetY = Math.max(0, Math.min(maxScroll, targetY + (touchLastY - y) * 0.95));
-      touchLastY = y;
-    }, { passive: true });
-
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener("click", (e) => {
-        e.preventDefault();
-        const el = document.querySelector(a.getAttribute("href"));
-        if (el) targetY = Math.max(0, Math.min(maxScroll, el.offsetTop - 70));
-      });
-    });
-
-    // === ЭФФЕКТЫ ВОКРУГ МЫШКИ (БЕЗ ШЛЕЙФА) ===
-    const fxCanvas = document.getElementById("fx");
-    const fctx = fxCanvas.getContext("2d");
+    const fxCanvas = document.getElementById("fx"), fctx = fxCanvas.getContext("2d");
     const sparks = [], bursts = [];
-    let pointer = { x: innerWidth * 0.5, y: innerHeight * 0.35 };
-
+    let pointer = { x: innerWidth * 0.5, y: innerHeight * 0.4 };
     const rfx = () => { fxCanvas.width = innerWidth; fxCanvas.height = innerHeight; };
     rfx(); addEventListener("resize", rfx);
-
-    addEventListener("pointermove", (e) => {
-      pointer.x = e.clientX; pointer.y = e.clientY;
-      const px = (pointer.x / Math.max(innerWidth, 1) - 0.5) * -16;
-      const py = (pointer.y / Math.max(innerHeight, 1) - 0.5) * -12;
-      backdrop.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(1.03)`;
-      if (Math.random() < 0.35) {
-        const ang = Math.random() * Math.PI * 2;
-        const dist = 8 + Math.random() * 14;
-        sparks.push({
-          x: pointer.x + Math.cos(ang) * dist,
-          y: pointer.y + Math.sin(ang) * dist,
-          vx: Math.cos(ang) * 0.7,
-          vy: Math.sin(ang) * 0.7,
-          life: 0.75
-        });
-      }
-    }, { passive: true });
-
+    addEventListener("pointermove", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
     addEventListener("pointerdown", (e) => {
-      bursts.push({ x: e.clientX, y: e.clientY, r: 6, maxR: 60, alpha: 0.8 });
-      for (let i = 0; i < 14; i++) {
-        const ang = (Math.PI * 2 * i) / 14 + Math.random() * 0.2;
-        const spd = 1.6 + Math.random() * 4.2;
-        sparks.push({ x: e.clientX, y: e.clientY, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1 });
-      }
+      bursts.push({ x: e.clientX, y: e.clientY, r: 6, maxR: 52, alpha: 0.75 });
+      for (let i = 0; i < 10; i++) { const a = (Math.PI * 2 * i) / 10; sparks.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a)*2.8, vy: Math.sin(a)*2.8, life: 1 }); }
     });
 
-    // === ДОЖДЬ ===
-    const rainCanvas = document.getElementById("rain");
-    const rctx = rainCanvas.getContext("2d");
-    const puddleCanvas = document.getElementById("puddles");
-    const pctx = puddleCanvas.getContext("2d");
-    const rainBtn = document.getElementById("rainMode");
-
-    const PUDDLE_H = 140;
-    const rainLevels = ["drizzle", "norm", "heavy"];
-    let rainLevel = 1;
-    let drops = [], ripples = [];
-    let w = innerWidth, h = innerHeight;
-
-    function updateRainBtn() {
-      rainBtn.textContent = `rain: ${rainLevels[rainLevel]}`;
-      rainBtn.classList.toggle("is-on", rainLevel === 2);
-      initRain();
-    }
-    rainBtn.onclick = () => { rainLevel = (rainLevel + 1) % 3; updateRainBtn(); };
-
+    const rainCanvas = document.getElementById("rain"), rctx = rainCanvas.getContext("2d");
+    const puddleCanvas = document.getElementById("puddles"), pctx = puddleCanvas.getContext("2d");
+    const rainBtn = document.getElementById("rainMode"), modes = ["drizzle", "norm", "heavy"];
+    let rainLevel = 1, drops = [], ripples = [];
     function initRain() {
-      w = innerWidth; h = innerHeight;
-      rainCanvas.width = w; rainCanvas.height = h;
-      puddleCanvas.width = w; puddleCanvas.height = PUDDLE_H;
-      const counts = [90, 220, 460];
-      const speeds = [6, 10, 16];
-      const winds = [-1, -1.8, -3.4];
-      const lens = [8, 12, 20];
-      drops = Array.from({ length: counts[rainLevel] }, () => ({
-        x: Math.random() * (w + 180),
-        y: Math.random() * h,
-        len: lens[rainLevel] + Math.random() * 14,
-        speed: speeds[rainLevel] + Math.random() * 7,
-        wind: winds[rainLevel],
-        alpha: 0.14 + Math.random() * 0.28
-      }));
+      rainCanvas.width = innerWidth; rainCanvas.height = innerHeight; puddleCanvas.width = innerWidth; puddleCanvas.height = 140;
+      drops = Array.from({ length: [80,190,380][rainLevel] }, () => ({ x: Math.random()*innerWidth, y: Math.random()*innerHeight, len: 10+Math.random()*12, speed: 7+Math.random()*8, alpha: 0.14+Math.random()*0.25 }));
+      rainBtn.textContent = `rain: ${modes[rainLevel]}`;
     }
-
-    function addRipple(x, y = PUDDLE_H * 0.55, power = 1) {
-      ripples.push({ x, y, rx: 2, maxRx: (24 + Math.random() * 32) * power, alpha: 0.5 * power });
-      if (ripples.length > 75) ripples.shift();
-    }
-
-    initRain();
-    addEventListener("resize", initRain);
+    rainBtn.onclick = () => { rainLevel = (rainLevel + 1) % 3; initRain(); };
+    document.getElementById("hudRed").onclick = () => { rainLevel = 1; initRain(); };
+    initRain(); addEventListener("resize", initRain);
 
     (function loop() {
       currentY += (targetY - currentY) * 0.2;
-      if (Math.abs(targetY - currentY) < 0.25) currentY = targetY;
       if (entered) scrollRoot.style.transform = `translate3d(0, ${(-currentY).toFixed(1)}px, 0)`;
-
-      const pos = currentY + innerHeight * 0.4;
-      let curIdx = 0;
-      sections.forEach((sec, idx) => { if (sec && sec.offsetTop <= pos) curIdx = idx; });
-      dockLinks.forEach((a, idx) => a.classList.toggle("active", idx === curIdx));
-
-      rctx.clearRect(0, 0, w, h);
-      rctx.lineCap = "round";
+      rctx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
       for (const d of drops) {
-        d.x += d.wind; d.y += d.speed;
-        rctx.beginPath();
-        rctx.moveTo(d.x, d.y);
-        rctx.lineTo(d.x + d.wind * 2.2, d.y + d.len);
-        rctx.strokeStyle = `rgba(196, 214, 242, ${d.alpha})`;
-        rctx.lineWidth = rainLevel === 2 ? 1.3 : 1;
-        rctx.stroke();
-        if (d.y > h - 38) {
-          if (Math.random() < (rainLevel === 2 ? 0.22 : 0.1)) addRipple(d.x, PUDDLE_H * (0.3 + Math.random() * 0.6), 0.7);
-          d.y = -20 - Math.random() * 60;
-          d.x = Math.random() * (w + 180);
+        d.x -= 1.5; d.y += d.speed;
+        rctx.beginPath(); rctx.moveTo(d.x, d.y); rctx.lineTo(d.x - 3, d.y + d.len);
+        rctx.strokeStyle = `rgba(196,214,242,${d.alpha})`; rctx.stroke();
+        if (d.y > rainCanvas.height - 30) {
+          if (Math.random() < 0.08) ripples.push({ x: d.x, y: 80, rx: 2, maxRx: 34, alpha: 0.4 });
+          d.y = -20; d.x = Math.random() * (rainCanvas.width + 120);
         }
       }
-
-      pctx.clearRect(0, 0, w, PUDDLE_H);
-      const mist = pctx.createLinearGradient(0, 0, 0, PUDDLE_H);
-      mist.addColorStop(0, "rgba(8, 11, 18, 0)");
-      mist.addColorStop(1, "rgba(8, 11, 18, 0.75)");
-      pctx.fillStyle = mist;
-      pctx.fillRect(0, 0, w, PUDDLE_H);
+      pctx.clearRect(0, 0, puddleCanvas.width, 140);
       for (let i = ripples.length - 1; i >= 0; i--) {
-        const rp = ripples[i];
-        rp.rx += 0.9; rp.alpha -= 0.015;
-        if (rp.alpha <= 0 || rp.rx >= rp.maxRx) { ripples.splice(i, 1); continue; }
-        pctx.beginPath();
-        pctx.ellipse(rp.x, rp.y, rp.rx, rp.rx * 0.28, 0, 0, Math.PI * 2);
-        pctx.strokeStyle = `rgba(210, 226, 248, ${rp.alpha})`;
-        pctx.lineWidth = 1.1;
-        pctx.stroke();
+        const rp = ripples[i]; rp.rx += 0.8; rp.alpha -= 0.015;
+        if (rp.alpha <= 0) { ripples.splice(i, 1); continue; }
+        pctx.beginPath(); pctx.ellipse(rp.x, rp.y, rp.rx, rp.rx * 0.25, 0, 0, Math.PI * 2);
+        pctx.strokeStyle = `rgba(210,226,248,${rp.alpha})`; pctx.stroke();
       }
-
       fctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-      const halo = fctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 34);
-      halo.addColorStop(0, "rgba(180, 208, 255, 0.14)");
-      halo.addColorStop(1, "rgba(180, 208, 255, 0)");
-      fctx.fillStyle = halo;
-      fctx.beginPath();
-      fctx.arc(pointer.x, pointer.y, 34, 0, Math.PI * 2);
-      fctx.fill();
-
+      const g = fctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 34);
+      g.addColorStop(0, "rgba(180,208,255,0.14)"); g.addColorStop(1, "rgba(180,208,255,0)");
+      fctx.fillStyle = g; fctx.beginPath(); fctx.arc(pointer.x, pointer.y, 34, 0, Math.PI * 2); fctx.fill();
       for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i];
-        s.x += s.vx; s.y += s.vy; s.vx *= 0.93; s.vy *= 0.93; s.life -= 0.045;
+        const s = sparks[i]; s.x += s.vx; s.y += s.vy; s.life -= 0.045;
         if (s.life <= 0) { sparks.splice(i, 1); continue; }
-        fctx.fillStyle = `rgba(230, 240, 255, ${s.life})`;
-        fctx.beginPath(); fctx.arc(s.x, s.y, 2 * s.life, 0, Math.PI * 2); fctx.fill();
+        fctx.fillStyle = `rgba(230,240,255,${s.life})`; fctx.beginPath(); fctx.arc(s.x, s.y, 2 * s.life, 0, Math.PI * 2); fctx.fill();
       }
       for (let i = bursts.length - 1; i >= 0; i--) {
-        const b = bursts[i];
-        b.r += (b.maxR - b.r) * 0.14 + 1.2; b.alpha -= 0.035;
-        if (b.alpha <= 0 || b.r >= b.maxR) { bursts.splice(i, 1); continue; }
-        fctx.beginPath();
-        fctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        fctx.strokeStyle = `rgba(218, 232, 252, ${b.alpha})`;
-        fctx.lineWidth = 1.6;
-        fctx.stroke();
+        const b = bursts[i]; b.r += 2.2; b.alpha -= 0.035;
+        if (b.alpha <= 0) { bursts.splice(i, 1); continue; }
+        fctx.beginPath(); fctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        fctx.strokeStyle = `rgba(218,232,252,${b.alpha})`; fctx.stroke();
       }
-
       requestAnimationFrame(loop);
     })();
   </script>
