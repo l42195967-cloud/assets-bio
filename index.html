@@ -1,1 +1,1113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>assets — index // </title>
+  <style>
+    :root {
+      --bg: #050609;
+      --panel: rgba(11, 14, 21, 0.78);
+      --panel-soft: rgba(255, 255, 255, 0.04);
+      --line: rgba(255, 255, 255, 0.12);
+      --text: #eef1f7;
+      --muted: #8e96a8;
+      --glow: rgba(176, 194, 224, 0.16);
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      overflow: hidden;
+    }
+
+    /* Экран входа с шейдером и сдвигом вверх */
+    .gate {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      user-select: none;
+      overflow: hidden;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+
+    .gate.is-leaving {
+      transform: translate3d(0, -104%, 0);
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    canvas#shaderBg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .gate-ui {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      display: grid;
+      gap: 14px;
+      padding: 28px 24px;
+    }
+
+    .gate-kicker {
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(238, 241, 247, 0.62);
+    }
+
+    .gate-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(46px, 11vw, 84px);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: rgba(242, 246, 255, 0.94);
+      text-shadow: 0 12px 40px rgba(0, 0, 0, 0.75);
+    }
+
+    .gate-cta {
+      margin-top: 6px;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(215, 226, 244, 0.85);
+      animation: pulseCta 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseCta {
+      0%, 100% { opacity: 0.42; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    /* Основной фон */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -4;
+      background:
+        radial-gradient(circle at 50% 22%, var(--glow), transparent 52%),
+        linear-gradient(180deg, rgba(5, 6, 9, 0.45) 0%, rgba(5, 6, 9, 0.95) 100%),
+        url("moon.jpg") center / cover no-repeat;
+      filter: contrast(1.1) brightness(0.75);
+    }
+
+    .dots {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      background-size: 18px 18px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.65), transparent 92%);
+    }
+
+    canvas#snow {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    canvas#fx {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+    }
+
+    canvas#snowPile {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 190px;
+      width: 100%;
+      z-index: 26;
+      pointer-events: auto;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Без transition на transform — чтобы не было конфликтов с JS-скроллом */
+    .scroll-root {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 10;
+      will-change: transform;
+      opacity: 0;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.7s ease 0.08s;
+    }
+
+    .scroll-root.is-ready {
+      opacity: 1;
+    }
+
+    .page {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px 16px 132px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .hud {
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+    }
+
+    .hud-left, .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .hud-meta {
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pill-time {
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--panel-soft);
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .hero {
+      min-height: 330px;
+      padding: 24px;
+      border-radius: 20px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kicker {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--text);
+      opacity: 0.85;
+    }
+
+    .links-col {
+      display: grid;
+      gap: 6px;
+      text-align: right;
+    }
+
+    .links-col a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      opacity: 0.82;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .links-col a:hover {
+      opacity: 1;
+      transform: translateX(-3px);
+    }
+
+    .display {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(62px, 16vw, 112px);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .block {
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+      display: grid;
+      gap: 14px;
+    }
+
+    .block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .block-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 26px;
+    }
+
+    .lead {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: rgba(238, 241, 247, 0.88);
+    }
+
+    .rows { display: grid; gap: 8px; }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--panel-soft);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 13px;
+    }
+
+    .row span:first-child { color: var(--muted); }
+    .row span:last-child { text-align: right; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .tag, .btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel-soft);
+      color: var(--text);
+      font: inherit;
+      font-size: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+
+    .tag:hover, .btn:hover {
+      border-color: rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.09);
+      transform: translateY(-1px);
+    }
+
+    .btn.is-on {
+      border-color: rgba(215, 228, 250, 0.55);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .pulse-bar {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .pulse-bar i {
+      display: block;
+      width: 42%;
+      height: 100%;
+      background: var(--text);
+      transition: width 0.5s linear;
+    }
+
+    .dock {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(10, 13, 19, 0.9);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+
+    .dock a {
+      padding: 7px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .dock a.active, .dock a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="gate" id="gate" role="button" tabindex="0" aria-label="Click anywhere to continue">
+    <canvas id="shaderBg"></canvas>
+    <div class="gate-ui">
+      <div class="gate-kicker">what about me?</div>
+      <div class="gate-title">assets</div>
+      <div class="gate-cta">click anywhere to continue</div>
+    </div>
+  </div>
+
+  <div class="backdrop"></div>
+  <div class="dots"></div>
+  <canvas id="snow"></canvas>
+  <canvas id="fx"></canvas>
+
+  <div class="scroll-root" id="scrollRoot">
+    <div class="page">
+      <header class="hud">
+        <div class="hud-left">
+          <button class="btn" id="toggleLoop" type="button" style="padding:4px 9px;">▶</button>
+          <span class="hud-meta" id="hudStatus">assets / signal — idle</span>
+        </div>
+        <div class="hud-right">
+          <button class="btn is-on" id="toggleSfx" type="button" style="padding:4px 9px;">sfx: on</button>
+          <button class="btn" id="clearSnow" type="button" style="padding:4px 9px;">clear</button>
+          <span class="pill-time" id="clock">--:--</span>
+        </div>
+      </header>
+
+      <section class="hero" id="top">
+        <div class="hero-top">
+          <div>
+            <div class="kicker">what about me?</div>
+            <div class="hero-sub">меньше шума, больше дела</div>
+          </div>
+          <nav class="links-col">
+            <a href="#index">index</a>
+            <a href="#stack">stack</a>
+            <a href="#signal">signal</a>
+            <a href="https://t.me/ExtraPython" target="_blank" rel="noreferrer">@ExtraPython</a>
+          </nav>
+        </div>
+        <div class="display" id="word" title="наведи или кликни">assets</div>
+      </section>
+
+      <section class="block" id="index">
+        <div class="block-head">
+          <h2 class="block-title">Index</h2>
+          <span class="kicker">01 / who</span>
+        </div>
+        <p class="lead">
+          Собираю мелкие штуки в коде, режу эдиты и провожу вечера там, где решают тайминг и холодная голова.
+        </p>
+        <div class="rows">
+          <div class="row"><span>status</span><span>в сети, но без лишней суеты</span></div>
+          <div class="row"><span>vibe</span><span>туман, снег, тёмный минимализм</span></div>
+          <div class="row"><span>tz</span><span>UTC+5</span></div>
+        </div>
+      </section>
+
+      <section class="block" id="stack">
+        <div class="block-head">
+          <h2 class="block-title">Stack</h2>
+          <span class="kicker">02 / focus</span>
+        </div>
+        <div class="rows">
+          <div class="row"><span>code</span><span>Python · web-макеты</span></div>
+          <div class="row"><span>visual</span><span>короткие эдиты · минимализм</span></div>
+          <div class="row"><span>play</span><span>Minecraft · CS2 · Geometry Dash</span></div>
+          <div class="row"><span>speed</span><span>Formula 1 & автоспорт</span></div>
+        </div>
+        <div class="tags">
+          <span class="tag">no clutter</span>
+          <span class="tag">late sessions</span>
+          <span class="tag">clean hud</span>
+        </div>
+      </section>
+
+      <section class="block" id="signal">
+        <div class="block-head">
+          <h2 class="block-title">Signal</h2>
+          <span class="kicker">03 / contact</span>
+        </div>
+        <p class="lead">
+          Если по делу — пиши прямо, без «привет, можно вопрос». Отвечаю, когда освобожусь.
+        </p>
+        <div class="pulse-bar"><i id="bar"></i></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="kicker">заглядывай ещё</span>
+          <div style="display:flex;gap:8px;">
+            <a class="btn" href="https://t.me/ExtraPython" target="_blank" rel="noreferrer">telegram</a>
+            <button class="btn" id="copyBtn" type="button">copy handle</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <canvas id="snowPile" title="Поводи мышкой или пальцем, чтобы убрать снег"></canvas>
+
+  <nav class="dock">
+    <a href="#index" class="active">Index</a>
+    <a href="#stack">Stack</a>
+    <a href="#signal">Signal</a>
+  </nav>
+
+  <script>
+    // === ЗВУКОВОЙ ОТКЛИК (Web Audio API) ===
+    const sfxBtn = document.getElementById("toggleSfx");
+    let sfxEnabled = true;
+    let audioCtx = null;
+
+    function ensureAudio() {
+      if (!sfxEnabled) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone({ freq = 420, endFreq = 180, dur = 0.06, type = "triangle", gain = 0.045, noise = 0 }) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + dur);
+
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(gain, now + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      osc.connect(g).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.01);
+
+      if (noise > 0) {
+        const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+        const src = ctx.createBufferSource();
+        const ng = ctx.createGain();
+        src.buffer = buf;
+        ng.gain.setValueAtTime(noise, now);
+        ng.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        src.connect(ng).connect(ctx.destination);
+        src.start(now);
+      }
+    }
+
+    sfxBtn.onclick = () => {
+      sfxEnabled = !sfxEnabled;
+      sfxBtn.textContent = sfxEnabled ? "sfx: on" : "sfx: off";
+      sfxBtn.classList.toggle("is-on", sfxEnabled);
+      if (sfxEnabled) playTone({ freq: 560, endFreq: 780, dur: 0.07, gain: 0.04 });
+    };
+
+    // === ЗАЩИТА ОТ АВТОСКРОЛЛА КОЛЁСИКОМ ===
+    addEventListener("mousedown", (e) => {
+      if (e.button === 1) e.preventDefault();
+    });
+
+    // === WEBGL ШЕЙДЕР НА ЭКРАНЕ ВХОДА ===
+    const shaderCanvas = document.getElementById("shaderBg");
+    const gl = shaderCanvas.getContext("webgl") || shaderCanvas.getContext("experimental-webgl");
+    let shaderPointer = { x: 0.5, y: 0.5 };
+    let entered = false;
+
+    if (gl) {
+      const vsSource = `
+        attribute vec2 a_pos;
+        void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
+      `;
+      const fsSource = `
+        precision mediump float;
+        uniform vec2 u_res;
+        uniform float u_time;
+        uniform vec2 u_mouse;
+
+        float hash(vec2 p) {
+          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+        }
+
+        float noise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          vec2 u = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+            mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+            u.y
+          );
+        }
+
+        float fbm(vec2 p) {
+          float v = 0.0;
+          float a = 0.5;
+          for (int i = 0; i < 4; i++) {
+            v += a * noise(p);
+            p = p * 2.03 + vec2(13.1, 7.7);
+            a *= 0.5;
+          }
+          return v;
+        }
+
+        void main() {
+          vec2 uv = gl_FragCoord.xy / u_res.xy;
+          vec2 p = (uv - 0.5) * vec2(u_res.x / max(u_res.y, 1.0), 1.0);
+          vec2 m = (u_mouse - 0.5) * vec2(u_res.x / max(u_res.y, 1.0), 1.0);
+
+          float t = u_time * 0.14;
+          float n1 = fbm(p * 2.4 + vec2(t, -t * 0.7));
+          float n2 = fbm(p * 4.2 - vec2(t * 0.5, t * 0.9) + n1 * 1.4);
+          float distM = length(p - m);
+          float glow = exp(-distM * 3.2) * 0.24;
+
+          vec3 base = vec3(0.02, 0.026, 0.04);
+          vec3 mist = vec3(0.24, 0.30, 0.42) * smoothstep(0.28, 0.92, n2);
+          float grain = (hash(gl_FragCoord.xy + fract(u_time) * 100.0) - 0.5) * 0.06;
+
+          vec3 col = base + mist * 0.45 + vec3(0.65, 0.74, 0.9) * glow + grain;
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      const compile = (type, src) => {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        return sh;
+      };
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSource));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSource));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, "a_pos");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      const uRes = gl.getUniformLocation(prog, "u_res");
+      const uTime = gl.getUniformLocation(prog, "u_time");
+      const uMouse = gl.getUniformLocation(prog, "u_mouse");
+
+      const resizeShader = () => {
+        const dpr = Math.min(devicePixelRatio || 1, 1.5);
+        shaderCanvas.width = Math.floor(innerWidth * dpr);
+        shaderCanvas.height = Math.floor(innerHeight * dpr);
+        gl.viewport(0, 0, shaderCanvas.width, shaderCanvas.height);
+      };
+      resizeShader();
+      addEventListener("resize", resizeShader);
+
+      addEventListener("pointermove", (e) => {
+        shaderPointer.x = e.clientX / Math.max(innerWidth, 1);
+        shaderPointer.y = 1 - e.clientY / Math.max(innerHeight, 1);
+      }, { passive: true });
+
+      const t0 = performance.now();
+      (function renderShader(now) {
+        if (entered) return;
+        gl.uniform2f(uRes, shaderCanvas.width, shaderCanvas.height);
+        gl.uniform1f(uTime, (now - t0) * 0.001);
+        gl.uniform2f(uMouse, shaderPointer.x, shaderPointer.y);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        requestAnimationFrame(renderShader);
+      })(t0);
+    }
+
+    const gate = document.getElementById("gate");
+    const scrollRoot = document.getElementById("scrollRoot");
+
+    function openSite() {
+      if (entered) return;
+      entered = true;
+      ensureAudio();
+      playTone({ freq: 320, endFreq: 760, dur: 0.16, type: "sine", gain: 0.05 });
+      gate.classList.add("is-leaving");
+      scrollRoot.classList.add("is-ready");
+      computeMaxScroll();
+      setTimeout(() => { gate.style.display = "none"; }, 950);
+    }
+
+    gate.addEventListener("click", openSite);
+    gate.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSite(); }
+    });
+
+    // === ЧАСЫ ===
+    const clock = document.getElementById("clock");
+    const tickClock = () => {
+      const n = new Date();
+      clock.textContent = n.toLocaleString("ru-RU", {
+        weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"
+      });
+    };
+    tickClock();
+    setInterval(tickClock, 15000);
+
+    // === СКРАМБЛ ЗАГОЛОВКА ===
+    const word = document.getElementById("word");
+    const charset = "assets/#01_~";
+    let scrambleTimer = null;
+    const scramble = () => {
+      const target = "assets";
+      let i = 0;
+      clearInterval(scrambleTimer);
+      playTone({ freq: 260, endFreq: 520, dur: 0.08, type: "sawtooth", gain: 0.02, noise: 0.025 });
+      scrambleTimer = setInterval(() => {
+        word.textContent = target.split("").map((c, idx) =>
+          idx < i ? c : charset[Math.floor(Math.random() * charset.length)]
+        ).join("");
+        i += 0.5;
+        if (i >= target.length) {
+          word.textContent = target;
+          clearInterval(scrambleTimer);
+        }
+      }, 42);
+    };
+    word.addEventListener("mouseenter", scramble);
+    word.addEventListener("click", scramble);
+
+    // === ПУЛЬС / КОПИРОВАНИЕ ===
+    let active = false;
+    let pct = 42;
+    const toggleLoop = document.getElementById("toggleLoop");
+    const hudStatus = document.getElementById("hudStatus");
+    const bar = document.getElementById("bar");
+    toggleLoop.onclick = () => {
+      active = !active;
+      toggleLoop.textContent = active ? "❚❚" : "▶";
+      hudStatus.textContent = active ? "assets / signal — playing" : "assets / signal — idle";
+      playTone({ freq: active ? 440 : 310, endFreq: active ? 620 : 190, dur: 0.08, gain: 0.04 });
+    };
+    setInterval(() => {
+      if (!active) return;
+      pct = pct >= 100 ? 0 : pct + 2;
+      bar.style.width = pct + "%";
+    }, 500);
+
+    const copyBtn = document.getElementById("copyBtn");
+    copyBtn.onclick = async () => {
+      try { await navigator.clipboard.writeText("@ExtraPython"); } catch {}
+      copyBtn.textContent = "copied";
+      playTone({ freq: 680, endFreq: 960, dur: 0.09, type: "sine", gain: 0.05 });
+      setTimeout(() => (copyBtn.textContent = "copy handle"), 1300);
+    };
+
+    // === ОТЗЫВЧИВЫЙ ПЛАВНЫЙ СКРОЛЛ + БЕГУЩИЙ TITLE ===
+    const dockLinks = [...document.querySelectorAll(".dock a")];
+    const sections = dockLinks.map(a => document.querySelector(a.getAttribute("href")));
+
+    let targetY = 0;
+    let currentY = 0;
+    let maxScroll = 0;
+    let lastSlug = "index";
+    let marqueeFrame = `assets/${lastSlug} · what about me? · `;
+    let marqueeOffset = 0;
+
+    const MAX_WHEEL_STEP = 95;
+    const WHEEL_SCALE = 0.78;
+    const SCROLL_DAMP = 0.21;
+
+    function computeMaxScroll() {
+      const contentH = scrollRoot.getBoundingClientRect().height;
+      maxScroll = Math.max(0, contentH - innerHeight);
+      targetY = Math.max(0, Math.min(maxScroll, targetY));
+      currentY = Math.max(0, Math.min(maxScroll, currentY));
+    }
+    computeMaxScroll();
+    addEventListener("resize", computeMaxScroll);
+
+    function normalizeWheelDelta(e) {
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 16;
+      else if (e.deltaMode === 2) dy *= innerHeight;
+      const sign = Math.sign(dy);
+      return sign * Math.min(MAX_WHEEL_STEP, Math.abs(dy) * WHEEL_SCALE);
+    }
+
+    addEventListener("wheel", (e) => {
+      if (!entered) return;
+      e.preventDefault();
+      targetY = Math.max(0, Math.min(maxScroll, targetY + normalizeWheelDelta(e)));
+    }, { passive: false });
+
+    let touchLastY = null;
+    addEventListener("touchstart", (e) => {
+      if (e.touches.length) touchLastY = e.touches[0].clientY;
+    }, { passive: true });
+    addEventListener("touchmove", (e) => {
+      if (!entered || touchLastY === null || !e.touches.length) return;
+      const y = e.touches[0].clientY;
+      const rawDelta = touchLastY - y;
+      touchLastY = y;
+      const clamped = Math.sign(rawDelta) * Math.min(48, Math.abs(rawDelta) * 0.95);
+      targetY = Math.max(0, Math.min(maxScroll, targetY + clamped));
+    }, { passive: true });
+
+    function setSectionTitle(slug) {
+      marqueeFrame = `assets/${slug} · what about me? · `;
+      marqueeOffset = 0;
+    }
+
+    setInterval(() => {
+      const doubled = marqueeFrame + marqueeFrame;
+      document.title = doubled.slice(marqueeOffset, marqueeOffset + 28);
+      marqueeOffset = (marqueeOffset + 1) % marqueeFrame.length;
+    }, 240);
+
+    function navigateTo(selector) {
+      const el = document.querySelector(selector);
+      if (!el) return;
+      targetY = Math.max(0, Math.min(maxScroll, el.offsetTop - 72));
+      playTone({ freq: 340, endFreq: 210, dur: 0.06, gain: 0.03 });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        navigateTo(a.getAttribute("href"));
+      });
+    });
+
+    // === MOUSE TRAIL ===
+    const fxCanvas = document.getElementById("fx");
+    const fctx = fxCanvas.getContext("2d");
+    const ribbon = [];
+    const sparks = [];
+    const bursts = [];
+
+    let pointer = { x: innerWidth * 0.5, y: innerHeight * 0.35, vx: 0, vy: 0, speed: 0 };
+    let prevPointer = { x: pointer.x, y: pointer.y };
+
+    function resizeFx() {
+      fxCanvas.width = innerWidth;
+      fxCanvas.height = innerHeight;
+    }
+    resizeFx();
+    addEventListener("resize", resizeFx);
+
+    function spawnBurst(x, y) {
+      bursts.push({ x, y, r: 4, maxR: 72, alpha: 0.85, width: 2.2 });
+      bursts.push({ x, y, r: 2, maxR: 38, alpha: 0.6, width: 1.2 });
+      for (let i = 0; i < 18; i++) {
+        const ang = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.25;
+        const spd = 1.8 + Math.random() * 5.2;
+        sparks.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          life: 1,
+          size: 1.6 + Math.random() * 2.4,
+          hue: Math.random() < 0.22 ? "185, 212, 255" : "240, 245, 255"
+        });
+      }
+      if (entered) {
+        playTone({ freq: 520, endFreq: 140, dur: 0.07, type: "triangle", gain: 0.045, noise: 0.03 });
+      }
+    }
+
+    addEventListener("pointermove", (e) => {
+      prevPointer.x = pointer.x;
+      prevPointer.y = pointer.y;
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.vx = pointer.x - prevPointer.x;
+      pointer.vy = pointer.y - prevPointer.y;
+      pointer.speed = Math.hypot(pointer.vx, pointer.vy);
+
+      ribbon.push({ x: pointer.x, y: pointer.y, age: 0, speed: pointer.speed });
+      if (ribbon.length > 42) ribbon.shift();
+
+      const sparkCount = Math.min(4, Math.floor(pointer.speed / 12));
+      for (let i = 0; i < sparkCount; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 0.6 + Math.random() * 2.4;
+        sparks.push({
+          x: pointer.x + (Math.random() - 0.5) * 6,
+          y: pointer.y + (Math.random() - 0.5) * 6,
+          vx: Math.cos(ang) * spd - pointer.vx * 0.08,
+          vy: Math.sin(ang) * spd - pointer.vy * 0.08,
+          life: 0.75 + Math.random() * 0.25,
+          size: 1.1 + Math.random() * 1.8,
+          hue: Math.random() < 0.3 ? "170, 204, 255" : "238, 244, 255"
+        });
+      }
+    }, { passive: true });
+
+    addEventListener("pointerdown", (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      spawnBurst(e.clientX, e.clientY);
+    });
+
+    function drawFx() {
+      fctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+      for (let i = ribbon.length - 1; i >= 0; i--) {
+        ribbon[i].age += 1;
+        if (ribbon[i].age > 28) ribbon.splice(i, 1);
+      }
+
+      if (ribbon.length > 1) {
+        fctx.save();
+        fctx.lineCap = "round";
+        fctx.lineJoin = "round";
+
+        for (let i = 1; i < ribbon.length; i++) {
+          const p0 = ribbon[i - 1];
+          const p1 = ribbon[i];
+          const t = i / ribbon.length;
+          const fade = Math.max(0, 1 - p1.age / 28);
+          const width = (1.5 + t * 8.5) * fade;
+
+          fctx.beginPath();
+          fctx.moveTo(p0.x, p0.y);
+          fctx.lineTo(p1.x, p1.y);
+          fctx.strokeStyle = `rgba(155, 192, 245, ${t * fade * 0.22})`;
+          fctx.lineWidth = width * 2.4;
+          fctx.stroke();
+
+          fctx.beginPath();
+          fctx.moveTo(p0.x, p0.y);
+          fctx.lineTo(p1.x, p1.y);
+          fctx.strokeStyle = `rgba(238, 244, 255, ${t * fade * 0.85})`;
+          fctx.lineWidth = width;
+          fctx.stroke();
+        }
+
+        const tip = ribbon[ribbon.length - 1];
+        const glow = fctx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, 18);
+        glow.addColorStop(0, "rgba(240, 246, 255, 0.7)");
+        glow.addColorStop(1, "rgba(155, 192, 245, 0)");
+        fctx.fillStyle = glow;
+        fctx.beginPath();
+        fctx.arc(tip.x, tip.y, 18, 0, Math.PI * 2);
+        fctx.fill();
+        fctx.restore();
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.93;
+        s.vy *= 0.93;
+        s.life -= 0.04;
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        fctx.fillStyle = `rgba(${s.hue}, ${s.life})`;
+        fctx.beginPath();
+        fctx.arc(s.x, s.y, s.size * s.life, 0, Math.PI * 2);
+        fctx.fill();
+      }
+
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i];
+        b.r += (b.maxR - b.r) * 0.14 + 1.4;
+        b.alpha -= 0.032;
+        if (b.alpha <= 0 || b.r >= b.maxR) { bursts.splice(i, 1); continue; }
+        fctx.beginPath();
+        fctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        fctx.strokeStyle = `rgba(218, 232, 252, ${b.alpha})`;
+        fctx.lineWidth = b.width;
+        fctx.stroke();
+      }
+    }
+
+    // === СНЕГ + СУГРОБ ===
+    const snowCanvas = document.getElementById("snow");
+    const sctx = snowCanvas.getContext("2d");
+    const pileCanvas = document.getElementById("snowPile");
+    const pctx = pileCanvas.getContext("2d");
+
+    const PILE_HEIGHT = 190;
+    const BIN_SIZE = 4;
+    let bins = [];
+    let flakes = [];
+    let w = innerWidth;
+    let h = innerHeight;
+
+    function initSnow() {
+      w = innerWidth;
+      h = innerHeight;
+      snowCanvas.width = w;
+      snowCanvas.height = h;
+      pileCanvas.width = w;
+      pileCanvas.height = PILE_HEIGHT;
+
+      const countBins = Math.ceil(w / BIN_SIZE) + 1;
+      bins = new Float32Array(countBins);
+      for (let i = 0; i < countBins; i++) bins[i] = 18 + Math.sin(i * 0.08) * 5;
+
+      const flakeCount = Math.min(280, Math.floor((w * h) / 4200));
+      flakes = Array.from({ length: flakeCount }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1.5 + Math.random() * 3.1,
+        vy: 0.9 + Math.random() * 2.1,
+        vx: (Math.random() - 0.5) * 0.7,
+        alpha: 0.55 + Math.random() * 0.45,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function depositSnow(x, amount) {
+      const idx = Math.max(0, Math.min(bins.length - 1, Math.floor(x / BIN_SIZE)));
+      const maxH = PILE_HEIGHT - 20;
+      const spread = [[-2, 0.16], [-1, 0.3], [0, 0.5], [1, 0.3], [2, 0.16]];
+      for (const [offset, weight] of spread) {
+        const j = idx + offset;
+        if (j >= 0 && j < bins.length) bins[j] = Math.min(maxH, bins[j] + amount * weight);
+      }
+    }
+
+    function sweepSnow(clientX, radius = 40, power = 18) {
+      const center = Math.floor(clientX / BIN_SIZE);
+      const span = Math.ceil(radius / BIN_SIZE);
+      for (let i = center - span; i <= center + span; i++) {
+        if (i < 0 || i >= bins.length) continue;
+        const dist = Math.abs(i - center) / span;
+        bins[i] = Math.max(0, bins[i] - (1 - dist * dist) * power);
+      }
+    }
+
+    let sweeping = false;
+    pileCanvas.addEventListener("pointerdown", (e) => {
+      sweeping = true;
+      sweepSnow(e.clientX, 48, 26);
+      playTone({ freq: 220, endFreq: 110, dur: 0.08, noise: 0.04 });
+    });
+    addEventListener("pointerup", () => { sweeping = false; });
+    pileCanvas.addEventListener("pointermove", (e) => {
+      sweepSnow(e.clientX, sweeping ? 52 : 32, sweeping ? 24 : 10);
+    });
+
+    document.getElementById("clearSnow").onclick = () => {
+      bins.fill(0);
+      playTone({ freq: 720, endFreq: 240, dur: 0.12, gain: 0.04, noise: 0.05 });
+    };
+
+    function drawPile() {
+      pctx.clearRect(0, 0, w, PILE_HEIGHT);
+      pctx.beginPath();
+      pctx.moveTo(0, PILE_HEIGHT);
+      for (let i = 0; i < bins.length; i++) pctx.lineTo(i * BIN_SIZE, PILE_HEIGHT - bins[i]);
+      pctx.lineTo(w, PILE_HEIGHT);
+      pctx.closePath();
+
+      const grad = pctx.createLinearGradient(0, 0, 0, PILE_HEIGHT);
+      grad.addColorStop(0, "rgba(242, 247, 255, 0.96)");
+      grad.addColorStop(1, "rgba(182, 194, 214, 0.88)");
+      pctx.fillStyle = grad;
+      pctx.fill();
+    }
+
+    initSnow();
+    addEventListener("resize", initSnow);
+
+    // === ОСНОВНОЙ ЦИКЛ ===
+    (function loop() {
+      targetY = Math.max(0, Math.min(maxScroll, targetY));
+      currentY += (targetY - currentY) * SCROLL_DAMP;
+      currentY = Math.max(0, Math.min(maxScroll, currentY));
+      if (Math.abs(targetY - currentY) < 0.25) currentY = targetY;
+
+      if (entered) {
+        scrollRoot.style.transform = `translate3d(0, ${(-currentY).toFixed(1)}px, 0)`;
+      }
+
+      const pos = currentY + innerHeight * 0.42;
+      let current = 0;
+      sections.forEach((sec, idx) => { if (sec && sec.offsetTop <= pos) current = idx; });
+      dockLinks.forEach((a, idx) => a.classList.toggle("active", idx === current));
+      const slug = sections[current]?.id || "index";
+      if (slug !== lastSlug) {
+        lastSlug = slug;
+        setSectionTitle(slug);
+        try { history.replaceState(null, "", `#assets/${slug}`); } catch {}
+      }
+
+      sctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.phase += 0.016;
+        f.x += f.vx + Math.sin(f.phase) * 0.5;
+        f.y += f.vy;
+        if (f.x < -10) f.x = w + 10;
+        if (f.x > w + 10) f.x = -10;
+
+        const idx = Math.max(0, Math.min(bins.length - 1, Math.floor(f.x / BIN_SIZE)));
+        if (f.y >= h - bins[idx]) {
+          depositSnow(f.x, f.r * 0.55);
+          f.y = -8 - Math.random() * 20;
+          f.x = Math.random() * w;
+        }
+        sctx.beginPath();
+        sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        sctx.fillStyle = `rgba(236, 242, 255, ${f.alpha})`;
+        sctx.fill();
+      }
+
+      for (let i = 1; i < bins.length - 1; i++) {
+        const dL = bins[i] - bins[i - 1];
+        if (dL > 10) { const s = (dL - 10) * 0.12; bins[i] -= s; bins[i - 1] += s; }
+        const dR = bins[i] - bins[i + 1];
+        if (dR > 10) { const s = (dR - 10) * 0.12; bins[i] -= s; bins[i + 1] += s; }
+      }
+      drawPile();
+
+      drawFx();
+      pointer.speed *= 0.85;
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
