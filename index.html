@@ -1,488 +1,369 @@
-<!doctype html>
-<html lang="ru">
+<!DOCTYPE html>
+<html lang="en" data-theme="crimson">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07060a" />
+  <meta name="description" content="assets — dark minimalist bio, live presence, audio engine & interactive shell." />
   <title>assets — bio</title>
-  <meta name="theme-color" content="#06070c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEMES
+       ========================================================================== */
     :root {
-      --bg: #05060a;
-      --bg-elev: #0a0d15;
-      --panel: rgba(11, 14, 23, 0.88);
-      --panel-strong: rgba(8, 10, 17, 0.96);
-      --panel-soft: rgba(255, 255, 255, 0.045);
-      --panel-hover: rgba(255, 255, 255, 0.095);
-      --line: rgba(255, 255, 255, 0.11);
-      --line-hi: rgba(255, 255, 255, 0.25);
-      --line-accent: rgba(165, 196, 255, 0.38);
-      --text: #eef1f7;
-      --text-dim: rgba(238, 241, 247, 0.78);
-      --muted: #8e97aa;
-      --accent: #a5c4ff;
-      --accent-2: #7c9cff;
-      --accent-soft: rgba(165, 196, 255, 0.14);
-      --spotify: #1db954;
-      --spotify-soft: rgba(29, 185, 84, 0.16);
-      --tg: #38bdf8;
-      --dnd: #ed4245;
-      --online: #23a55a;
-      --idle: #f0b232;
-      --offline: #6b7280;
-      --red: #ff5f56;
-      --yellow: #ffbd2e;
-      --green: #27c93f;
-      --radius-xl: 22px;
-      --radius-lg: 18px;
+      --bg: #07060a;
+      --bg-elevated: #0d0b12;
+      --surface: rgba(14, 12, 18, 0.78);
+      --surface-hover: rgba(20, 17, 26, 0.88);
+      --surface-strong: rgba(16, 13, 22, 0.94);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.22);
+      --text: #f3f1f7;
+      --text-soft: #d2cddb;
+      --muted: #9b95a8;
+      --accent: #e11d48;
+      --accent-2: #fb7185;
+      --accent-glow: rgba(225, 29, 72, 0.34);
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --radius-xl: 26px;
+      --radius-lg: 22px;
       --radius-md: 14px;
       --radius-sm: 10px;
+      --radius-pill: 999px;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-serif: "Instrument Serif", Georgia, serif;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      --font-serif: Georgia, "Times New Roman", serif;
+      --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.48);
     }
 
-    body[data-theme="violet"] {
-      --accent: #c4a5ff;
-      --accent-2: #8b5cf6;
-      --accent-soft: rgba(196, 165, 255, 0.16);
-      --line-accent: rgba(196, 165, 255, 0.42);
+    html[data-theme="violet"] {
+      --accent: #a855f7;
+      --accent-2: #d8b4fe;
+      --accent-glow: rgba(168, 85, 247, 0.34);
     }
 
-    body[data-theme="emerald"] {
-      --accent: #6ee7b7;
-      --accent-2: #10b981;
-      --accent-soft: rgba(110, 231, 183, 0.15);
-      --line-accent: rgba(110, 231, 183, 0.4);
+    html[data-theme="cyan"] {
+      --accent: #06b6d4;
+      --accent-2: #67e8f9;
+      --accent-glow: rgba(6, 182, 212, 0.32);
     }
 
-    body[data-theme="crimson"] {
-      --accent: #fda4af;
-      --accent-2: #f43f5e;
-      --accent-soft: rgba(253, 164, 175, 0.15);
-      --line-accent: rgba(253, 164, 175, 0.4);
+    html[data-theme="emerald"] {
+      --accent: #10b981;
+      --accent-2: #6ee7b7;
+      --accent-glow: rgba(16, 185, 129, 0.32);
     }
 
-    *,
-    *::before,
-    *::after {
+    html[data-theme="amber"] {
+      --accent: #f59e0b;
+      --accent-2: #fcd34d;
+      --accent-glow: rgba(245, 158, 11, 0.32);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
     html {
-      color-scheme: dark;
       scroll-behavior: smooth;
+      color-scheme: dark;
     }
 
-    html,
-    body {
+    html, body {
       min-height: 100%;
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-mono);
-      overflow: hidden;
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
     }
 
     ::selection {
-      background: var(--accent-soft);
-      color: var(--text);
+      background: var(--accent);
+      color: #fff;
     }
 
-    /* =========================================================================
-       GATE & HARD GLSL SHADER
-       ========================================================================= */
-    .gate {
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* ==========================================================================
+       3. BACKGROUND LAYERS (WEBGL, RAIN, MATRIX, VIGNETTE)
+       ========================================================================== */
+    #shaderBg,
+    #ambientRain,
+    #matrixCanvas {
       position: fixed;
       inset: 0;
-      z-index: 60;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      user-select: none;
-      overflow: hidden;
-      background: #040509;
-      transition:
-        transform 0.85s var(--ease-out),
-        opacity 0.65s ease,
-        filter 0.7s ease;
-    }
-
-    .gate.is-leaving {
-      transform: translate3d(0, -104%, 0);
-      opacity: 0;
-      filter: blur(10px);
+      width: 100vw;
+      height: 100vh;
       pointer-events: none;
     }
 
-    .gate::after {
-      content: "";
-      position: absolute;
+    #shaderBg { z-index: 0; }
+    #ambientRain { z-index: 1; opacity: 0.72; transition: opacity 0.35s ease; }
+    #matrixCanvas { z-index: 2; opacity: 0; transition: opacity 0.4s ease; }
+    #matrixCanvas.is-active { opacity: 0.42; }
+
+    .vignette {
+      position: fixed;
       inset: 0;
-      z-index: 1;
       pointer-events: none;
+      z-index: 3;
       background:
-        radial-gradient(circle at 50% 45%, transparent 26%, rgba(3, 4, 8, 0.84) 100%),
+        radial-gradient(circle at 50% 22%, transparent 0%, rgba(5, 4, 8, 0.48) 68%, rgba(3, 2, 5, 0.9) 100%),
         repeating-linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.022) 0px,
-          rgba(255, 255, 255, 0.022) 1px,
+          to bottom,
+          rgba(255, 255, 255, 0.012) 0px,
+          rgba(255, 255, 255, 0.012) 1px,
           transparent 1px,
           transparent 3px
         );
     }
 
-    canvas#shaderBg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-    }
-
-    .gate-ui {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      display: grid;
-      gap: 18px;
-      padding: 32px 24px;
-      max-width: 720px;
-      width: 100%;
-    }
-
-    .gate-kicker {
-      font-size: 11px;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      color: rgba(238, 241, 247, 0.68);
-    }
-
-    .gate-title {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: clamp(56px, 12vw, 104px);
-      line-height: 0.9;
-      letter-spacing: -0.035em;
-      text-shadow: 0 14px 48px rgba(0, 0, 0, 0.75);
-    }
-
-    .gate-meta {
-      display: inline-flex;
-      justify-self: center;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      flex-wrap: wrap;
-    }
-
-    .gate-meta span {
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(8, 11, 18, 0.72);
-    }
-
-    .lang-switch {
-      display: inline-flex;
-      justify-self: center;
-      gap: 6px;
-      padding: 5px;
-      border-radius: 999px;
-      background: rgba(10, 13, 20, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(12px);
-    }
-
-    .lang-btn {
-      padding: 7px 18px;
-      border-radius: 999px;
-      border: none;
-      background: transparent;
-      color: rgba(238, 241, 247, 0.72);
-      font: inherit;
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      cursor: pointer;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    .lang-btn.active,
-    .lang-btn:hover {
-      background: var(--text);
-      color: var(--bg);
-      font-weight: 700;
-    }
-
-    .welcome-screen {
-      display: none;
-      gap: 10px;
-      animation: fadeWelcome 0.45s var(--ease-out) both;
-    }
-
-    .gate.is-welcome .lang-switch,
-    .gate.is-welcome .gate-cta,
-    .gate.is-welcome .gate-meta {
-      display: none;
-    }
-
-    .gate.is-welcome .welcome-screen {
-      display: grid;
-    }
-
-    .welcome-title {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: clamp(40px, 8vw, 74px);
-      line-height: 1;
-    }
-
-    .welcome-sub {
-      font-size: 12px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    @keyframes fadeWelcome {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .gate-cta {
-      font-size: 12px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(215, 226, 244, 0.92);
-      animation: pulseCta 2.6s ease-in-out infinite;
-    }
-
-    @keyframes pulseCta {
-      0%, 100% { opacity: 0.6; }
-      50% { opacity: 1; }
-    }
-
-    /* =========================================================================
-       ATMOSPHERE LAYERS
-       ========================================================================= */
-    .backdrop {
+    /* ==========================================================================
+       4. ENTRY GATE
+       ========================================================================== */
+    .gate {
       position: fixed;
-      inset: -24px;
-      z-index: -4;
+      inset: 0;
+      z-index: 80;
+      display: grid;
+      place-items: center;
+      padding: 20px;
       background:
-        radial-gradient(circle at 16% 14%, rgba(92, 134, 214, 0.16), transparent 46%),
-        radial-gradient(circle at 84% 78%, rgba(72, 98, 168, 0.15), transparent 52%),
-        linear-gradient(180deg, #06080f 0%, #040509 58%, #070a12 100%);
+        radial-gradient(circle at 50% 45%, var(--accent-glow) 0%, transparent 45%),
+        rgba(6, 5, 9, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      transition: opacity 0.6s var(--ease-out), visibility 0.6s var(--ease-out);
     }
 
-    .dots {
-      position: fixed;
-      inset: 0;
-      z-index: -3;
-      pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 20px 20px;
-      mask-image: radial-gradient(circle at 50% 35%, black 35%, transparent 92%);
-    }
-
-    canvas#ambientShader {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 4;
-      pointer-events: none;
-      opacity: 0.48;
-      mix-blend-mode: screen;
-    }
-
-    canvas#rain {
-      position: fixed;
-      inset: 0;
-      z-index: 15;
-      pointer-events: none;
-    }
-
-    canvas#fx {
-      position: fixed;
-      inset: 0;
-      z-index: 45;
-      pointer-events: none;
-    }
-
-    canvas#puddles {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 152px;
-      width: 100%;
-      z-index: 26;
-      pointer-events: none;
-    }
-
-    /* =========================================================================
-       SCROLL ROOT & PAGE
-       ========================================================================= */
-    .scroll-root {
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 30;
-      will-change: transform;
+    .gate.is-hidden {
       opacity: 0;
-      transition: opacity 0.65s ease 0.08s;
-      touch-action: none;
+      visibility: hidden;
+      pointer-events: none;
     }
 
-    .scroll-root.is-ready {
-      opacity: 1;
+    .gate-inner {
+      display: grid;
+      justify-items: center;
+      gap: 16px;
+      text-align: center;
     }
 
-    .page {
-      max-width: 1100px;
+    .gate-brand {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(46px, 9vw, 76px);
+      line-height: 0.95;
+      letter-spacing: 0.01em;
+      text-shadow: 0 0 38px var(--accent-glow);
+    }
+
+    .gate-btn {
+      padding: 16px 36px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-size: 12px;
+      box-shadow: 0 0 42px var(--accent-glow), inset 0 0 20px rgba(255, 255, 255, 0.04);
+      transition: transform 0.22s var(--ease-out), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .gate-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      border-color: var(--accent);
+      box-shadow: 0 0 60px var(--accent-glow), inset 0 0 26px rgba(255, 255, 255, 0.08);
+    }
+
+    .gate-hint {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* ==========================================================================
+       5. LAYOUT & HUD
+       ========================================================================== */
+    .shell-wrap {
+      position: relative;
+      z-index: 10;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 16px 16px 160px;
+      padding: 20px 18px 72px;
       display: grid;
       gap: 16px;
     }
 
-    .lights {
-      display: inline-flex;
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 15px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .hud-left, .hud-right {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 7px;
     }
 
-    .dot {
-      width: 11px;
-      height: 11px;
+    .brand-dot {
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.2s ease, filter 0.2s ease;
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent);
+      animation: pulseDot 2.4s ease-in-out infinite;
     }
 
-    .dot:hover {
-      transform: scale(1.18);
-      filter: brightness(1.15);
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.78); opacity: 0.65; }
     }
 
-    .dot.r { background: var(--red); }
-    .dot.y { background: var(--yellow); }
-    .dot.g { background: var(--green); }
-
-    /* =========================================================================
-       HUD
-       ========================================================================= */
-    .hud {
-      position: sticky;
-      top: 12px;
-      z-index: 35;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      background: var(--panel);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(14px);
+    .brand-title {
+      font-weight: 700;
+      letter-spacing: 0.14em;
       font-size: 12px;
-      flex-wrap: wrap;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+      text-transform: uppercase;
+      margin-right: 4px;
     }
 
-    .hud-left,
-    .hud-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .hud-tag {
-      color: var(--muted);
+    .pill-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
-
-    .hud-tag b {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .btn {
-      padding: 6px 11px;
-      border-radius: 9px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
       border: 1px solid var(--line);
-      background: var(--panel-soft);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 11px;
+      letter-spacing: 0.05em;
       color: var(--text);
-      font: inherit;
-      font-size: 12px;
-      text-decoration: none;
-      cursor: pointer;
-      transition:
-        border-color 0.2s ease,
-        background 0.2s ease,
-        transform 0.18s var(--ease-spring);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease, color 0.2s ease;
     }
 
-    .btn:hover:not(:disabled) {
-      border-color: var(--line-hi);
-      background: var(--panel-hover);
-      transform: translateY(-1px);
+    .pill-badge.interactive:hover,
+    .pill-badge.is-active {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.08);
     }
 
-    .btn:active:not(:disabled) {
-      transform: translateY(0) scale(0.98);
+    .pill-badge.accent {
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      color: var(--accent-2);
     }
 
-    .btn.is-active {
-      border-color: var(--line-accent);
-      background: var(--accent-soft);
-      color: var(--text);
+    .pill-badge.spotify {
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #86efac;
     }
 
-    .btn:disabled {
-      opacity: 0.65;
-      cursor: default;
+    .kbd {
+      display: inline-grid;
+      place-items: center;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 10px;
+      color: var(--muted);
     }
 
-    /* =========================================================================
-       BENTO GRID
-       ========================================================================= */
+    /* ==========================================================================
+       6. BENTO GRID & TILT CARDS
+       ========================================================================== */
     .bento-3 {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: 1.06fr 1fr 1.04fr;
+      gap: 16px;
       align-items: stretch;
     }
 
     .card {
       position: relative;
-      padding: 18px;
-      border-radius: var(--radius-xl);
-      background: var(--panel);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(14px);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 14px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-card);
       overflow: hidden;
-      transition: border-color 0.25s ease, transform 0.35s var(--ease-spring);
+      transform-style: preserve-3d;
+      transition: border-color 0.25s ease, transform 0.2s var(--ease-out);
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    .card:hover {
+      border-color: color-mix(in srgb, var(--accent) 38%, var(--line-strong));
     }
 
     .card::before {
@@ -490,21 +371,15 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(
-        440px circle at var(--mx, 50%) var(--my, 0%),
-        var(--accent-soft),
-        transparent 62%
-      );
-      opacity: 0;
-      transition: opacity 0.25s ease;
+      background:
+        radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0%, transparent 45%);
+      opacity: 0.9;
     }
 
-    .card:hover {
-      border-color: var(--line-hi);
-    }
-
-    .card:hover::before {
-      opacity: 1;
+    .card > * {
+      position: relative;
+      z-index: 1;
     }
 
     .card-top {
@@ -512,95 +387,61 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 12px;
-      color: var(--muted);
-      flex-wrap: wrap;
+      font-size: 11px;
     }
 
-    .pill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--panel-soft);
-      color: var(--text);
-      font-size: 11.5px;
-    }
-
-    .pill-badge.spotify {
-      border-color: rgba(29, 185, 84, 0.45);
-      background: var(--spotify-soft);
-      color: #8bf0ad;
-    }
-
-    .pill-badge.live {
-      border-color: rgba(35, 165, 90, 0.45);
-      color: #8cf2b3;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--offline);
-      transition: background 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .status-dot.online {
-      background: var(--online);
-      box-shadow: 0 0 10px rgba(35, 165, 90, 0.65);
-    }
-
-    .status-dot.dnd {
-      background: var(--dnd);
-      box-shadow: 0 0 10px rgba(237, 66, 69, 0.65);
-    }
-
-    .status-dot.idle {
-      background: var(--idle);
-      box-shadow: 0 0 10px rgba(240, 178, 50, 0.65);
-    }
-
-    .showcase-box {
+    /* ==========================================================================
+       7. PROFILE CARD
+       ========================================================================== */
+    .profile-box {
       flex: 1;
-      min-height: 224px;
-      border-radius: var(--radius-lg);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      background: radial-gradient(circle at 50% 35%, var(--accent-soft), rgba(8, 10, 16, 0.94));
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 50% 0%, var(--accent-glow) 0%, transparent 65%),
+        rgba(8, 7, 12, 0.68);
     }
 
-    .showcase-word {
+    .profile-hero {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+    }
+
+    .profile-name {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: clamp(42px, 5.2vw, 66px);
-      line-height: 0.94;
-      cursor: pointer;
-      transition: transform 0.35s var(--ease-spring), letter-spacing 0.35s var(--ease-out);
+      font-size: 44px;
+      line-height: 0.96;
+      letter-spacing: 0.01em;
     }
 
-    .showcase-word:hover {
-      transform: scale(1.05) translateY(-2px);
-      letter-spacing: 0.02em;
+    .profile-age {
+      font-size: 12px;
+      color: var(--accent-2);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.03);
     }
 
-    .showcase-sub {
-      position: absolute;
-      bottom: 12px;
-      left: 14px;
-      right: 14px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 10.5px;
+    .meta-group {
+      display: grid;
+      gap: 6px;
+    }
+
+    .meta-label {
+      font-size: 10px;
       color: var(--muted);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
@@ -610,1683 +451,2136 @@
       gap: 6px;
     }
 
-    .chip-link {
-      padding: 6px 12px;
-      border-radius: 999px;
+    .chip {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
       border: 1px solid var(--line);
-      background: var(--panel-soft);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 11px;
       color: var(--text);
-      text-decoration: none;
-      font-size: 12px;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease-spring);
+      transition: border-color 0.2s ease, transform 0.15s ease;
     }
 
-    .chip-link:hover {
-      border-color: var(--line-hi);
-      background: var(--panel-hover);
+    .chip:hover {
+      border-color: var(--line-strong);
       transform: translateY(-1px);
     }
 
-    /* =========================================================================
-       AUDIO, WAVEFORM & SPOTIFY EMBED
-       ========================================================================= */
-    .cover {
-      width: 154px;
-      height: 154px;
-      margin: 0 auto;
-      border-radius: var(--radius-lg);
+    .chip.ai {
+      border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+      color: var(--accent-2);
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .stat-cell {
+      padding: 8px 9px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--line);
-      background: linear-gradient(145deg, var(--accent-soft), rgba(20, 24, 36, 0.96));
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .stat-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stat-key {
+      font-size: 9px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .profile-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .link-pill {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 11px;
+      transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+    }
+
+    .link-pill:hover {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       8. DISCORD / LANYARD CARD
+       ========================================================================== */
+    .discord-head {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .status-ring {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .avatar-wrap {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.04);
       display: grid;
       place-items: center;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 28px;
       overflow: hidden;
-      transition: transform 0.45s var(--ease-spring), box-shadow 0.45s ease;
+      font-weight: 700;
+      color: var(--accent-2);
     }
 
-    .cover.is-playing {
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
-    }
-
-    .cover img {
+    .avatar-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
     }
 
-    canvas#waveCanvas {
-      width: 100%;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      background: rgba(6, 8, 13, 0.72);
-      display: block;
+    .status-dot {
+      position: absolute;
+      right: 1px;
+      bottom: 1px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #0b090f;
+      background: #71717a;
+      z-index: 2;
     }
 
-    .track-meta {
-      text-align: center;
-      display: grid;
-      gap: 3px;
+    .status-dot.online { background: var(--ok); box-shadow: 0 0 10px rgba(34, 197, 94, 0.6); }
+    .status-dot.idle { background: var(--warn); box-shadow: 0 0 10px rgba(245, 158, 11, 0.6); }
+    .status-dot.dnd { background: var(--err); box-shadow: 0 0 10px rgba(239, 68, 68, 0.6); }
+
+    .discord-names {
+      min-width: 0;
+      flex: 1;
     }
 
-    .track-name {
-      font-size: 15px;
+    .discord-global {
+      font-size: 16px;
       font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .track-sub {
-      font-size: 12px;
+    .discord-user {
+      font-size: 11px;
       color: var(--muted);
     }
 
-    .transport {
+    .custom-status {
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--line-strong);
+      background: rgba(255, 255, 255, 0.02);
+      font-size: 11px;
+      color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .activity-box {
+      padding: 12px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.025);
+      display: grid;
+      gap: 4px;
+      min-height: 76px;
+      align-content: center;
+    }
+
+    .activity-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .activity-sub {
+      font-size: 11px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .activity-elapsed {
+      font-size: 10px;
+      color: var(--accent-2);
+      margin-top: 2px;
+    }
+
+    .copy-grid {
+      margin-top: auto;
+      display: grid;
+      gap: 8px;
+    }
+
+    .copy-row {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.025);
+      font-size: 11px;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
     }
 
-    .play-circle {
+    .copy-row:hover {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateX(2px);
+    }
+
+    .copy-key {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+    }
+
+    .copy-val {
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       9. AUDIO PLAYER + VISUALIZER + PLAYLIST
+       ========================================================================== */
+    .player-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cover-box {
       width: 56px;
       height: 56px;
-      border-radius: 50%;
-      border: none;
-      background: var(--text);
-      color: var(--bg);
-      font: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      border-radius: 14px;
+      border: 1px solid var(--line-strong);
+      background:
+        radial-gradient(circle at 30% 30%, var(--accent-glow), transparent 70%),
+        rgba(255, 255, 255, 0.03);
       display: grid;
       place-items: center;
-      transition: transform 0.22s var(--ease-spring), opacity 0.2s ease;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-2);
+      flex-shrink: 0;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
     }
 
-    .play-circle:hover:not(:disabled) {
-      transform: scale(1.06);
+    .cover-box.is-playing {
+      border-color: var(--accent);
+      box-shadow: 0 0 26px var(--accent-glow);
     }
 
-    .play-circle:disabled {
-      opacity: 0.72;
-      cursor: default;
+    .cover-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .track-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .track-title {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .viz-wrap {
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: rgba(6, 5, 10, 0.65);
+      overflow: hidden;
+      padding: 4px 6px;
+    }
+
+    #vizCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .seek-wrap {
+      display: grid;
+      gap: 5px;
     }
 
     .seek-bar {
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      overflow: hidden;
+      width: 100%;
+      accent-color: var(--accent);
       cursor: pointer;
-    }
-
-    .seek-bar i {
-      display: block;
-      width: 0%;
-      height: 100%;
-      background: var(--text);
-      transition: width 0.16s linear;
     }
 
     .time-row {
       display: flex;
       justify-content: space-between;
-      font-size: 11.5px;
+      font-size: 10px;
       color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      margin-top: 6px;
     }
 
-    .spotify-embed {
-      margin-top: 4px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: rgba(9, 11, 17, 0.92);
-    }
-
-    .spotify-embed iframe {
-      display: block;
-      width: 100%;
-      height: 152px;
-      border: 0;
-    }
-
-    .vol-wrap {
-      display: inline-flex;
+    .player-controls {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    .ctrl-btn {
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 11px;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .ctrl-btn.is-active {
+      border-color: var(--accent);
+      color: var(--accent-2);
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+
+    .vol-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
       color: var(--muted);
     }
 
-    input[type="range"].vol {
-      width: 74px;
+    .vol-row input {
+      flex: 1;
       accent-color: var(--accent);
       cursor: pointer;
     }
 
-    /* =========================================================================
-       DISCORD CARD
-       ========================================================================= */
-    .dc-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .dc-avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: 2px solid var(--line-accent);
-      background: #141926;
+    .playlist-drawer {
       display: grid;
-      place-items: center;
-      font-weight: 700;
-      flex-shrink: 0;
-      overflow: hidden;
+      gap: 4px;
+      max-height: 148px;
+      overflow-y: auto;
+      padding-right: 3px;
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
     }
 
-    .dc-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .dc-name {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .dc-handle {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .dc-custom {
-      font-size: 11.5px;
-      color: var(--accent);
-      margin-top: 3px;
-      min-height: 14px;
-    }
-
-    .id-box {
+    .pl-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
-      padding: 8px 11px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--line);
-      background: var(--panel-soft);
-      font-size: 11.5px;
-      color: var(--muted);
-      cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .id-box:hover {
-      border-color: var(--line-hi);
-      background: var(--panel-hover);
-    }
-
-    .about-list {
-      display: grid;
-      gap: 6px;
-      font-size: 12px;
-    }
-
-    .about-list a {
-      color: var(--accent);
-      text-decoration: none;
-      word-break: break-all;
-    }
-
-    .about-list a:hover {
-      text-decoration: underline;
-    }
-
-    .activity-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .activity-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 9px;
-      background: var(--accent-soft);
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .activity-icon img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      text-align: left;
+      padding: 6px 9px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.02);
+      font-size: 11px;
+      color: var(--muted);
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
 
-    /* =========================================================================
-       BRANCH (NODES + SHELL ONLY, NO TIMELINE, NO EXTRA TEXT)
-       ========================================================================= */
-    .branch-section {
-      border-radius: var(--radius-xl);
-      background: var(--panel);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(14px);
+    .pl-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    .pl-item.is-active {
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      color: var(--text);
+    }
+
+    .pl-idx {
+      font-size: 10px;
+      color: var(--accent-2);
+      width: 18px;
+      flex-shrink: 0;
+    }
+
+    .pl-name {
+      flex: 1;
+      white-space: nowrap;
       overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .branch-head {
+    /* ==========================================================================
+       10. BRANCH SECTION (NODES / PLAYLIST / SHELL / SETTINGS)
+       ========================================================================== */
+    .branch-card {
+      gap: 16px;
+    }
+
+    .tab-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--line);
-      flex-wrap: wrap;
-    }
-
-    .branch-tabs {
-      display: inline-flex;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 7px;
     }
 
     .tab-btn {
-      padding: 6px 12px;
-      border-radius: 999px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
       border: 1px solid var(--line);
-      background: var(--panel-soft);
-      color: var(--muted);
-      font: inherit;
-      font-size: 11.5px;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.025);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
 
-    .tab-btn.is-active,
-    .tab-btn:hover {
+    .tab-btn.is-active {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
       color: var(--text);
-      border-color: var(--line-accent);
-      background: var(--accent-soft);
     }
 
-    .branch-body {
-      padding: 18px;
-      display: grid;
-      gap: 14px;
+    .branch-panel {
+      display: none;
+      animation: fadePanel 0.25s var(--ease-out);
     }
 
-    .branch-grid {
+    .branch-panel.is-active {
+      display: block;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nodes-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
     }
 
-    .branch-node {
-      padding: 14px;
+    .node-item {
+      padding: 15px;
       border-radius: var(--radius-md);
       border: 1px solid var(--line);
       background: rgba(255, 255, 255, 0.025);
       display: grid;
       gap: 6px;
-      transition: border-color 0.25s ease, transform 0.25s var(--ease-spring);
+      transition: border-color 0.2s ease, transform 0.18s var(--ease-out);
     }
 
-    .branch-node:hover {
-      border-color: var(--line-hi);
+    .node-item:hover {
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
       transform: translateY(-2px);
     }
 
-    .branch-node-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .node-id {
+      font-size: 10px;
+      color: var(--accent-2);
+      letter-spacing: 0.14em;
+    }
+
+    .node-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .node-desc {
       font-size: 11px;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .branch-node-title {
-      font-size: 13.5px;
-      font-weight: 700;
-    }
-
-    .branch-node-text {
-      font-size: 12px;
       color: var(--muted);
-      line-height: 1.5;
     }
 
-    .term-box {
+    .spotify-embed {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
       border-radius: var(--radius-md);
       border: 1px solid var(--line);
-      background: var(--panel-strong);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .setting-title {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .setting-desc {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* Terminal Shell */
+    .shell-box {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: rgba(5, 4, 9, 0.88);
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .shell-log {
+      min-height: 190px;
+      max-height: 300px;
+      overflow-y: auto;
+      font-size: 12px;
+      display: grid;
+      gap: 4px;
+      align-content: start;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .shell-line.dim { color: var(--muted); }
+    .shell-line.acc { color: var(--accent-2); }
+    .shell-line.ok { color: #86efac; }
+    .shell-line.err { color: #fca5a5; }
+
+    .shell-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+
+    .shell-prompt {
+      color: var(--accent-2);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .shell-input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      outline: 0;
+      font-size: 12px;
+    }
+
+    /* ==========================================================================
+       11. COMMAND PALETTE (CTRL+K)
+       ========================================================================== */
+    .palette-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: grid;
+      place-items: start center;
+      padding: 12vh 16px 20px;
+      background: rgba(4, 3, 7, 0.76);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .palette-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .palette {
+      width: min(560px, 100%);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line-strong);
+      background: var(--surface-strong);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75), 0 0 40px var(--accent-glow);
       overflow: hidden;
     }
 
-    .term-log {
-      padding: 12px 14px;
-      max-height: 200px;
+    .palette-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .palette-input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      outline: 0;
+      font-size: 13px;
+    }
+
+    .palette-list {
+      max-height: 310px;
       overflow-y: auto;
-      font-size: 12px;
-      line-height: 1.55;
-      color: var(--text-dim);
+      padding: 8px;
       display: grid;
       gap: 4px;
     }
 
-    .term-form {
+    .pal-item {
       display: flex;
-      gap: 8px;
-      padding: 10px 12px;
-      border-top: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .term-input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font: inherit;
-      font-size: 12px;
-      outline: none;
-    }
-
-    /* =========================================================================
-       CODE WINDOW
-       ========================================================================= */
-    .code-win {
-      border-radius: var(--radius-lg);
-      background: var(--panel-strong);
-      border: 1px solid var(--line);
-      overflow: hidden;
-    }
-
-    .win-bar {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--line);
-      font-size: 12px;
-      color: var(--muted);
+      justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      text-align: left;
+      font-size: 12px;
+      color: var(--text-soft);
+      transition: background 0.14s ease, color 0.14s ease;
     }
 
-    .win-body {
-      padding: 14px 16px;
-      font-size: 12.4px;
-      line-height: 1.55;
-      color: #d7e2f4;
-      white-space: pre;
-      overflow-x: auto;
+    .pal-item:hover,
+    .pal-item.is-selected {
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
+      color: var(--text);
     }
 
-    .code-win.is-min .win-body {
-      display: none;
+    .pal-cat {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
 
-    /* =========================================================================
-       BOTTOM DOCK
-       ========================================================================= */
-    .dock {
+    /* ==========================================================================
+       12. TOAST & RESPONSIVE
+       ========================================================================== */
+    .toast {
       position: fixed;
       left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%);
-      z-index: 40;
-      display: flex;
-      gap: 4px;
-      padding: 6px;
-      border-radius: 999px;
-      background: rgba(10, 13, 19, 0.92);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-    }
-
-    .dock a {
-      padding: 7px 14px;
-      border-radius: 999px;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 12px;
-      transition: color 0.2s ease, background 0.2s ease;
-    }
-
-    .dock a.active,
-    .dock a:hover {
+      bottom: 26px;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 95;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--accent);
+      background: var(--surface-strong);
       color: var(--text);
-      background: rgba(255, 255, 255, 0.11);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), 0 0 22px var(--accent-glow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
     }
 
-    @media (max-width: 900px) {
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .site-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 6px 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1024px) {
+      .bento-3 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .bento-3 .card:last-child {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 720px) {
       .bento-3,
-      .branch-grid {
+      .nodes-grid,
+      .settings-grid {
         grid-template-columns: 1fr;
+      }
+      .bento-3 .card:last-child {
+        grid-column: auto;
       }
     }
   </style>
 </head>
-<body data-theme="ice">
-  <!-- GATE -->
-  <div class="gate" id="gate" role="button" tabindex="0" aria-label="Enter bio profile">
-    <canvas id="shaderBg"></canvas>
-    <div class="gate-ui">
-      <div class="gate-kicker">assets-bio</div>
-      <div class="gate-title">assets</div>
+<body>
+  <canvas id="shaderBg" aria-hidden="true"></canvas>
+  <canvas id="ambientRain" aria-hidden="true"></canvas>
+  <canvas id="matrixCanvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
 
-      <div class="gate-meta">
-        <span>@extrapython</span>
-        <span>lanyard ws</span>
-        <span>glsl fbm</span>
-      </div>
-
-      <div class="lang-switch" id="gateLang">
-        <button class="lang-btn active" data-lang="ru" type="button">RU</button>
-        <button class="lang-btn" data-lang="en" type="button">EN</button>
-      </div>
-
-      <div class="welcome-screen" id="welcomeScreen">
-        <div class="welcome-title" id="welcomeTitle">Добро пожаловать</div>
-        <div class="welcome-sub" id="welcomeSub">входим в профиль...</div>
-      </div>
-
-      <div class="gate-cta" id="gateCta">выбери язык или нажми для входа</div>
+  <!-- Entry Gate -->
+  <div class="gate" id="gate">
+    <div class="gate-inner">
+      <div class="gate-brand">assets</div>
+      <button class="gate-btn" id="enterBtn" type="button">click to enter</button>
+      <div class="gate-hint">audio engine · webgl domain-warp · ctrl+k palette</div>
     </div>
   </div>
 
-  <!-- ATMOSPHERE -->
-  <div class="backdrop" id="backdrop"></div>
-  <div class="dots"></div>
-  <canvas id="ambientShader"></canvas>
-  <canvas id="rain"></canvas>
-  <canvas id="fx"></canvas>
+  <!-- Main Content -->
+  <main class="shell-wrap">
+    <header class="hud">
+      <div class="hud-left">
+        <span class="brand-dot"></span>
+        <span class="brand-title">assets</span>
+        <span class="pill-badge" id="fpsBadge">60 FPS</span>
+        <span class="pill-badge" id="clockBadge">--:--:--</span>
+        <span class="pill-badge" id="glBadge">webgl</span>
+      </div>
+      <div class="hud-right">
+        <button class="pill-badge interactive" id="paletteBtn" type="button">cmd <span class="kbd">Ctrl+K</span></button>
+        <button class="pill-badge interactive" id="rainToggle" type="button">rain: on</button>
+        <button class="pill-badge interactive is-active" data-theme-btn="crimson" type="button">crimson</button>
+        <button class="pill-badge interactive" data-theme-btn="violet" type="button">violet</button>
+        <button class="pill-badge interactive" data-theme-btn="cyan" type="button">cyan</button>
+        <button class="pill-badge interactive" data-theme-btn="emerald" type="button">emerald</button>
+        <button class="pill-badge interactive" data-theme-btn="amber" type="button">amber</button>
+      </div>
+    </header>
 
-  <!-- CONTENT -->
-  <div class="scroll-root" id="scrollRoot">
-    <div class="page">
-      <header class="hud">
-        <div class="hud-left">
-          <div class="lights">
-            <button class="dot r" id="hudRed" type="button" title="reset rain"></button>
-            <button class="dot y" id="hudYellow" type="button" title="toggle code"></button>
-            <button class="dot g" id="hudGreen" type="button" title="toggle track"></button>
-          </div>
-          <span class="hud-tag"><b>assets</b> / bio</span>
+    <section class="bento-3" id="bio">
+      <!-- Card 1: Profile -->
+      <article class="card tilt-card">
+        <div class="card-top">
+          <span class="pill-badge">profile</span>
+          <span class="pill-badge accent" id="lanyardBadge">lanyard init</span>
         </div>
-        <div class="hud-right">
-          <button class="btn" id="hudLang" type="button">RU</button>
-          <button class="btn" id="themeBtn" type="button">theme: ice</button>
-          <button class="btn" id="rainMode" type="button">rain: norm</button>
-          <button class="btn is-active" id="shaderToggle" type="button">shader: on</button>
-          <button class="btn" id="copyBtn" type="button">copy @</button>
-          <span class="pill-badge" id="clock">--:--</span>
-        </div>
-      </header>
 
-      <section class="bento-3" id="bio">
-        <!-- PROFILE CARD -->
-        <div class="card">
-          <div class="card-top">
-            <span class="pill-badge">profile</span>
-            <span class="pill-badge" id="dcSyncLabel">syncing...</span>
+        <div class="profile-box">
+          <div class="profile-hero">
+            <div class="profile-name">assets</div>
+            <div class="profile-age">14 y.o.</div>
           </div>
-          <div class="showcase-box">
-            <div class="showcase-word" id="word" title="cycle word">assets</div>
-            <div class="showcase-sub">
-              <span id="wordIndex">01 / 04</span>
-              <span id="fpsBadge">60 fps</span>
-            </div>
-          </div>
-          <div>
-            <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">LINKS</div>
+
+          <div class="meta-group">
+            <div class="meta-label">stack</div>
             <div class="chip-row">
-              <a class="chip-link" href="#branch">branch</a>
-              <a class="chip-link" href="#code">calc.py</a>
-              <a class="chip-link" href="https://discord.com/users/1337034794852417586" target="_blank" rel="noopener noreferrer">discord</a>
-              <a class="chip-link" href="https://t.me/ExtraPython" target="_blank" rel="noopener noreferrer">telegram</a>
+              <span class="chip">HTML</span>
+              <span class="chip">Python</span>
+              <span class="chip">JS</span>
+              <span class="chip">Java</span>
+              <span class="chip">CSS</span>
             </div>
+          </div>
+
+          <div class="meta-group">
+            <div class="meta-label">ai tools</div>
+            <div class="chip-row">
+              <span class="chip ai">Gemini</span>
+              <span class="chip ai">ChatGPT</span>
+              <span class="chip ai">DeepSeek</span>
+            </div>
+          </div>
+
+          <div class="meta-group">
+            <div class="meta-label">interests</div>
+            <div class="chip-row">
+              <span class="chip">motorsport</span>
+              <span class="chip">formula 1</span>
+              <span class="chip">coding</span>
+              <span class="chip">video edits</span>
+            </div>
+          </div>
+
+          <div class="profile-stats">
+            <div class="stat-cell">
+              <div class="stat-val" id="statTracks">07</div>
+              <div class="stat-key">tracks</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-val">05</div>
+              <div class="stat-key">themes</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-val" id="statVisits">01</div>
+              <div class="stat-key">visits</div>
+            </div>
+          </div>
+
+          <div class="profile-foot">
+            <span id="browserTimeLabel">local time</span>
+            <span id="themeLabel">theme: crimson</span>
           </div>
         </div>
 
-        <!-- AUDIO + SPOTIFY CARD -->
-        <div class="card">
-          <div class="card-top">
-            <span class="pill-badge" id="audioBadge">audio</span>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <button class="btn" id="toggleSpotifyEmbed" type="button">embed</button>
-              <label class="vol-wrap">
-                <span>vol</span>
-                <input class="vol" id="volSlider" type="range" min="0" max="0.5" step="0.01" value="0.13" />
-              </label>
+        <div class="links-row">
+          <a class="link-pill" href="#branch">branch</a>
+          <button class="link-pill" id="jumpShellBtn" type="button">shell</button>
+          <a class="link-pill" href="https://discord.com/users/1337034794852417586" target="_blank" rel="noreferrer">discord</a>
+          <a class="link-pill" href="https://t.me/ExtraPython" target="_blank" rel="noreferrer">telegram</a>
+        </div>
+      </article>
+
+      <!-- Card 2: Discord Presence -->
+      <article class="card tilt-card">
+        <div class="card-top">
+          <span class="pill-badge">discord</span>
+          <span class="pill-badge" id="presenceState">offline</span>
+        </div>
+
+        <div class="discord-head">
+          <div class="status-ring">
+            <div class="avatar-wrap" id="avatarWrap">
+              <span>DC</span>
             </div>
+            <span class="status-dot" id="statusDot"></span>
           </div>
-          <div class="cover" id="coverBox"><span id="coverLabel">01</span></div>
-          <canvas id="waveCanvas" width="320" height="36"></canvas>
+          <div class="discord-names">
+            <div class="discord-global" id="discordGlobal">ExtraPython</div>
+            <div class="discord-user" id="discordUser">@1337034794852417586</div>
+          </div>
+        </div>
+
+        <div class="custom-status" id="customStatus">no custom status</div>
+
+        <div class="activity-box">
+          <div class="activity-title" id="activityTitle">no active session</div>
+          <div class="activity-sub" id="activitySub">waiting for lanyard presence...</div>
+          <div class="activity-elapsed" id="activityElapsed"></div>
+        </div>
+
+        <div class="copy-grid">
+          <button class="copy-row" type="button" data-copy="1337034794852417586">
+            <span class="copy-key">DISCORD ID</span>
+            <span class="copy-val">1337034794852417586</span>
+          </button>
+          <button class="copy-row" type="button" data-copy="@ExtraPython">
+            <span class="copy-key">TELEGRAM</span>
+            <span class="copy-val">@ExtraPython</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 3: Audio Player + Visualizer + Playlist -->
+      <article class="card tilt-card">
+        <div class="card-top">
+          <span class="pill-badge" id="audioBadge">audio</span>
+          <span class="pill-badge" id="trackCounter">01 / 07</span>
+        </div>
+
+        <div class="player-top">
+          <div class="cover-box" id="coverBox">
+            <span>01</span>
+          </div>
           <div class="track-meta">
-            <div class="track-name" id="trackTitle">Baby Cute — Универ</div>
-            <div class="track-sub" id="trackFile">./track.m4a</div>
-          </div>
-          <div class="transport">
-            <button class="btn" id="prevTrack" type="button">|&lt;</button>
-            <button class="play-circle" id="playBtn" type="button">play</button>
-            <button class="btn" id="nextTrack" type="button">&gt;|</button>
-          </div>
-          <div>
-            <div class="seek-bar" id="seekBar"><i id="bar"></i></div>
-            <div class="time-row">
-              <span id="timeNow">0:00</span>
-              <span id="timeTotal">0:00</span>
-            </div>
-          </div>
-          <div class="spotify-embed" id="spotifyEmbedBox" hidden>
-            <iframe
-              id="spotifyEmbedFrame"
-              src="https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT?theme=0"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy">
-            </iframe>
+            <div class="track-title" id="trackTitle">Baby Cute — Универ</div>
+            <div class="track-sub" id="trackSub">local rotation · ready</div>
           </div>
         </div>
 
-        <!-- DISCORD CARD -->
-        <div class="card" id="discordCard">
-          <div class="card-top">
-            <span class="pill-badge">Discord</span>
-            <span class="pill-badge"><i class="status-dot" id="dcDot"></i><span id="dcStatus">offline</span></span>
-          </div>
+        <div class="viz-wrap">
+          <canvas id="vizCanvas" aria-hidden="true"></canvas>
+        </div>
 
-          <div class="dc-head">
-            <div class="dc-avatar" id="dcAvatar">EX</div>
+        <div class="seek-wrap">
+          <input class="seek-bar" id="seekBar" type="range" min="0" max="100" value="0" step="0.1" />
+          <div class="time-row">
+            <span id="curTime">0:00</span>
+            <span id="durTime">0:00</span>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <button class="ctrl-btn" id="prevBtn" type="button">prev</button>
+          <button class="ctrl-btn is-active" id="playBtn" type="button">play</button>
+          <button class="ctrl-btn" id="nextBtn" type="button">next</button>
+          <button class="ctrl-btn" id="shuffleBtn" type="button" title="shuffle">shfl</button>
+          <button class="ctrl-btn" id="repeatBtn" type="button" title="repeat mode">rep: all</button>
+        </div>
+
+        <div class="vol-row">
+          <span>VOL</span>
+          <input id="volSlider" type="range" min="0" max="1" step="0.01" value="0.45" />
+          <span id="volPct">45%</span>
+        </div>
+
+        <div class="playlist-drawer" id="playlistDrawer" aria-label="track list"></div>
+      </article>
+    </section>
+
+    <!-- Branch Section -->
+    <section class="card branch-card" id="branch">
+      <div class="card-top">
+        <div class="tab-row">
+          <button class="tab-btn is-active" data-tab="nodes" type="button">nodes</button>
+          <button class="tab-btn" data-tab="shell" type="button">shell</button>
+          <button class="tab-btn" data-tab="spotify" type="button">spotify</button>
+          <button class="tab-btn" data-tab="settings" type="button">settings</button>
+        </div>
+        <span class="pill-badge">space · ← · → · m mute · ctrl+k</span>
+      </div>
+
+      <!-- Nodes -->
+      <div class="branch-panel is-active" id="panel-nodes">
+        <div class="nodes-grid">
+          <div class="node-item">
+            <div class="node-id">NODE 01</div>
+            <div class="node-title">webgl + rain + matrix</div>
+            <div class="node-desc">domain-warped GLSL shader with recovery, dynamic rain puddles & optional matrix rain.</div>
+          </div>
+          <div class="node-item">
+            <div class="node-id">NODE 02</div>
+            <div class="node-title">lanyard live stream</div>
+            <div class="node-desc">websocket presence with heartbeat, custom status, elapsed timer & REST fallback.</div>
+          </div>
+          <div class="node-item">
+            <div class="node-id">NODE 03</div>
+            <div class="node-title">audio engine v3</div>
+            <div class="node-desc">7 local tracks, Web Audio spectrum visualizer, shuffle, repeat modes & spotify override.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shell -->
+      <div class="branch-panel" id="panel-shell">
+        <div class="shell-box">
+          <div class="shell-log" id="shellLog">
+            <div class="shell-line dim">assets-shell v3.0 — type "help", "neofetch", "ls" or "calc.py 2+2*5"</div>
+          </div>
+          <form class="shell-form" id="shellForm" autocomplete="off">
+            <span class="shell-prompt">extra@assets:~$</span>
+            <input
+              class="shell-input"
+              id="shellInput"
+              type="text"
+              placeholder="help | neofetch | ls | play | next | theme violet | matrix | calc.py 12*8"
+            />
+          </form>
+        </div>
+      </div>
+
+      <!-- Spotify Embed -->
+      <div class="branch-panel" id="panel-spotify">
+        <div class="spotify-embed">
+          <iframe
+            style="border-radius:12px"
+            src="https://open.spotify.com/embed/playlist/37i9dQZF1DX0XUsuxWHRQd?utm_source=generator&theme=0"
+            width="100%"
+            height="152"
+            frameborder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div class="branch-panel" id="panel-settings">
+        <div class="settings-grid">
+          <div class="setting-row">
             <div>
-              <div class="dc-name" id="dcName">ExtraPython</div>
-              <div class="dc-handle" id="dcHandle">@extrapython</div>
-              <div class="dc-custom" id="dcCustom"></div>
+              <div class="setting-title">Ambient Rain</div>
+              <div class="setting-desc">Diagonal drops & floor ripples</div>
             </div>
+            <button class="ctrl-btn" id="setRainBtn" type="button">on</button>
           </div>
-
-          <div class="id-box" id="dcIdBox" title="copy Discord ID">
-            <span id="dcIdText">1337034794852417586</span>
-            <span>copy</span>
-          </div>
-
-          <div class="about-list">
-            <div style="font-size:11px;color:var(--muted);">ABOUT</div>
-            <div>TG — <a href="https://t.me/ExtraPython" target="_blank" rel="noopener noreferrer">https://t.me/ExtraPython</a></div>
-            <div>REPO — <a href="https://github.com/l42195967-cloud/assets-bio" target="_blank" rel="noopener noreferrer">assets-bio</a></div>
-          </div>
-
-          <div class="activity-box">
-            <div class="activity-icon" id="actIcon">PY</div>
+          <div class="setting-row">
             <div>
-              <div style="font-size:10.5px;color:var(--muted);letter-spacing:0.08em;" id="actKind">ACTIVITY</div>
-              <div style="font-size:13px;font-weight:700;" id="actTitle">Python / Bio</div>
-              <div style="font-size:11.5px;color:var(--muted);" id="actSub">idle</div>
+              <div class="setting-title">Matrix Overlay</div>
+              <div class="setting-desc">Green/accent falling glyphs</div>
             </div>
+            <button class="ctrl-btn" id="setMatrixBtn" type="button">off</button>
           </div>
-        </div>
-      </section>
-
-      <!-- BRANCH (NODES + SHELL) -->
-      <section class="branch-section" id="branch">
-        <div class="branch-head">
-          <span class="pill-badge live">branch / alt</span>
-          <div class="branch-tabs" role="tablist">
-            <button class="tab-btn is-active" data-tab="nodes" type="button">nodes</button>
-            <button class="tab-btn" data-tab="terminal" type="button">shell</button>
-          </div>
-        </div>
-        <div class="branch-body" id="branchBody"></div>
-      </section>
-
-      <!-- CODE WINDOW -->
-      <section class="code-win" id="code">
-        <div class="win-bar">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <div class="lights">
-              <button class="dot r" id="codeReplay" type="button"></button>
-              <button class="dot y" id="codeMin" type="button"></button>
-              <button class="dot g" id="codeMax" type="button"></button>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">3D Card Tilt</div>
+              <div class="setting-desc">Subtle perspective on hover</div>
             </div>
-            <span>calc.py — Python</span>
+            <button class="ctrl-btn is-active" id="setTiltBtn" type="button">on</button>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <button class="btn" id="copyCodeBtn" type="button">copy</button>
-            <span id="codeState">ready</span>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Reset Preferences</div>
+              <div class="setting-desc">Clear saved theme & audio state</div>
+            </div>
+            <button class="ctrl-btn" id="resetPrefsBtn" type="button">reset</button>
           </div>
         </div>
-        <div class="win-body" id="codeBody"></div>
-      </section>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <span>assets-bio v3.0 · built with HTML / CSS / JS / WebGL</span>
+      <span>@ExtraPython · local time synced</span>
+    </footer>
+  </main>
+
+  <!-- Command Palette -->
+  <div class="palette-backdrop" id="paletteBackdrop" aria-hidden="true">
+    <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-head">
+        <span style="color:var(--accent-2)">›</span>
+        <input class="palette-input" id="paletteInput" type="text" placeholder="Type a command or track name..." />
+        <button class="kbd" id="paletteClose" type="button">ESC</button>
+      </div>
+      <div class="palette-list" id="paletteList"></div>
     </div>
   </div>
 
-  <canvas id="puddles"></canvas>
-
-  <nav class="dock">
-    <a href="#bio" class="active">Bio</a>
-    <a href="#branch">Branch</a>
-    <a href="#code">calc.py</a>
-  </nav>
-
-  <audio id="bgm" loop preload="auto" crossorigin="anonymous"></audio>
+  <div class="toast" id="toast" role="status" aria-live="polite">copied!</div>
+  <audio id="bgm" preload="metadata"></audio>
 
   <script>
     (() => {
       "use strict";
 
-      const DISCORD_CFG = {
-        userId: "1337034794852417586",
-        useLanyard: true,
-        fallbackName: "ExtraPython",
-        fallbackHandle: "@extrapython",
-        fallbackStatus: "offline",
-        activityKind: "ACTIVITY",
-        activityTitle: "Python / Bio",
-        activitySub: "idle"
-      };
+      /* ========================================================================
+         1. CONFIG & PLAYLIST
+         ======================================================================== */
+      const DISCORD_ID = "1337034794852417586";
+      const DEFAULT_TITLE = "assets — bio";
 
-      const HANDLE = "@ExtraPython";
-      const SPOTIFY_EMBED_URL = "https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT?theme=0";
-      const SHOWCASE_WORDS = ["assets", "bio", "lanyard", "shader"];
-      const THEMES = [
-        { id: "ice", label: "ice", rgb: [0.35, 0.56, 0.96] },
-        { id: "violet", label: "violet", rgb: [0.68, 0.42, 0.98] },
-        { id: "emerald", label: "emerald", rgb: [0.16, 0.82, 0.58] },
-        { id: "crimson", label: "crimson", rgb: [0.94, 0.28, 0.42] }
-      ];
-
-      const i18n = {
-        ru: {
-          welcome: "Добро пожаловать",
-          welcomeSub: "входим в профиль...",
-          cta: "выбери язык или нажми для входа",
-          copy: "скопировать @"
-        },
-        en: {
-          welcome: "Welcome",
-          welcomeSub: "entering profile...",
-          cta: "pick language or click to enter",
-          copy: "copy @"
-        }
-      };
-
-      let lang = "ru";
-      let entered = false;
-      let welcomeTimer = null;
-      let wordIdx = 0;
-      let themeIdx = 0;
-      let activeBranchTab = "nodes";
-
-      const gate = document.getElementById("gate");
-      const welcomeTitle = document.getElementById("welcomeTitle");
-      const welcomeSub = document.getElementById("welcomeSub");
-      const gateCta = document.getElementById("gateCta");
-      const hudLang = document.getElementById("hudLang");
-      const themeBtn = document.getElementById("themeBtn");
-      const copyBtn = document.getElementById("copyBtn");
-      const scrollRoot = document.getElementById("scrollRoot");
-      const wordEl = document.getElementById("word");
-      const wordIndexEl = document.getElementById("wordIndex");
-
-      function setLang(next) {
-        lang = next;
-        document.documentElement.lang = next;
-        welcomeTitle.textContent = i18n[next].welcome;
-        welcomeSub.textContent = i18n[next].welcomeSub;
-        gateCta.textContent = i18n[next].cta;
-        copyBtn.textContent = i18n[next].copy;
-        hudLang.textContent = next.toUpperCase();
-        document.querySelectorAll("#gateLang .lang-btn").forEach((b) => {
-          b.classList.toggle("active", b.dataset.lang === next);
-        });
-      }
-
-      function enterSite() {
-        if (entered) return;
-        entered = true;
-        clearTimeout(welcomeTimer);
-        gate.classList.add("is-leaving");
-        scrollRoot.classList.add("is-ready");
-        ensureAudioAnalyser();
-        setBgm(true);
-        startTyping();
-        computeMaxScroll();
-        setTimeout(() => {
-          gate.style.display = "none";
-        }, 860);
-      }
-
-      function showWelcomeThenEnter(nextLang) {
-        setLang(nextLang);
-        if (entered) return;
-        gate.classList.add("is-welcome");
-        clearTimeout(welcomeTimer);
-        welcomeTimer = setTimeout(enterSite, 1050);
-      }
-
-      document.querySelectorAll("#gateLang .lang-btn").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          showWelcomeThenEnter(btn.dataset.lang);
-        });
-      });
-
-      gate.addEventListener("click", () => {
-        if (gate.classList.contains("is-welcome")) enterSite();
-        else showWelcomeThenEnter(lang);
-      });
-
-      gate.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          enterSite();
-        }
-      });
-
-      hudLang.addEventListener("click", () => setLang(lang === "ru" ? "en" : "ru"));
-      setLang("ru");
-
-      themeBtn.addEventListener("click", () => {
-        themeIdx = (themeIdx + 1) % THEMES.length;
-        const t = THEMES[themeIdx];
-        document.body.dataset.theme = t.id;
-        themeBtn.textContent = `theme: ${t.label}`;
-      });
-
-      wordEl.addEventListener("click", () => {
-        wordIdx = (wordIdx + 1) % SHOWCASE_WORDS.length;
-        wordEl.textContent = SHOWCASE_WORDS[wordIdx];
-        wordIndexEl.textContent = `${String(wordIdx + 1).padStart(2, "0")} / ${String(SHOWCASE_WORDS.length).padStart(2, "0")}`;
-      });
-
-      async function copyText(text, el, okLabel = "copied") {
-        let ok = false;
-        if (navigator.clipboard && window.isSecureContext) {
-          try {
-            await navigator.clipboard.writeText(text);
-            ok = true;
-          } catch {}
-        }
-        if (!ok) {
-          try {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.position = "fixed";
-            ta.style.left = "-9999px";
-            document.body.appendChild(ta);
-            ta.select();
-            ok = document.execCommand("copy");
-            document.body.removeChild(ta);
-          } catch {}
-        }
-        if (el) {
-          const prev = el.textContent;
-          el.textContent = ok ? okLabel : "failed";
-          setTimeout(() => {
-            el.textContent = prev;
-          }, 1100);
-        }
-      }
-
-      copyBtn.addEventListener("click", () => copyText(HANDLE, copyBtn, "copied"));
-
-      document.querySelectorAll(".card").forEach((card) => {
-        card.addEventListener("pointermove", (e) => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-          card.style.setProperty("--my", `${e.clientY - r.top}px`);
-        }, { passive: true });
-      });
-
-      // =====================================================================
-      // AUDIO + WEBAUDIO ANALYSER + SPOTIFY OVERRIDE + EMBED
-      // =====================================================================
       const tracks = [
         { title: "Baby Cute — Универ", src: "./track.m4a" },
-        { title: "Track 02", src: "./track2.m4a" },
-        { title: "Track 03", src: "./track3.m4a" }
+        { title: "Edo Hunnidz — Мен Қазақпын", src: "track2.m4a" },
+        { title: "дора — Втюрилась", src: "track3.m4a" },
+        { title: "дора — Дорадура", src: "track4.m4a" },
+        { title: "Наутилус Помпилиус — Я хочу быть с тобой [Slowed & Reverb]", src: "track5.m4a" },
+        { title: "42Spinna · Edo Hunnidz — VIP QazaQ", src: "track6.m4a" },
+        { title: "WOKAWÓNA - Он гениален (Official Video)", src: "track7.m4a" }
       ];
-      let trackIdx = 0;
+
+      const THEME_RGB = {
+        crimson: [0.88, 0.11, 0.28],
+        violet: [0.66, 0.33, 0.97],
+        cyan: [0.02, 0.71, 0.83],
+        emerald: [0.06, 0.73, 0.51],
+        amber: [0.96, 0.62, 0.04]
+      };
+
+      const STORE = {
+        get(k, fallback) {
+          try {
+            const v = localStorage.getItem(k);
+            return v === null ? fallback : v;
+          } catch {
+            return fallback;
+          }
+        },
+        set(k, v) {
+          try { localStorage.setItem(k, String(v)); } catch {}
+        },
+        clearAll() {
+          try {
+            ["assets_theme", "assets_rain", "assets_matrix", "assets_tilt", "assets_vol", "assets_track", "assets_shuffle", "assets_repeat"].forEach((k) => localStorage.removeItem(k));
+          } catch {}
+        }
+      };
+
+      /* ========================================================================
+         2. STATE & HELPERS
+         ======================================================================== */
+      let currentTheme = STORE.get("assets_theme", "crimson");
+      if (!THEME_RGB[currentTheme]) currentTheme = "crimson";
+      let rainEnabled = STORE.get("assets_rain", "on") !== "off";
+      let matrixEnabled = STORE.get("assets_matrix", "off") === "on";
+      let tiltEnabled = STORE.get("assets_tilt", "on") !== "off";
+
+      const visits = Math.max(1, parseInt(STORE.get("assets_visits", "0"), 10) + 1);
+      STORE.set("assets_visits", visits);
+      document.getElementById("statVisits").textContent = String(visits).padStart(2, "0");
+      document.getElementById("statTracks").textContent = String(tracks.length).padStart(2, "0");
+
+      const htmlEl = document.documentElement;
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(msg = "copied!") {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("is-show"), 1600);
+      }
+
+      function applyTheme(name) {
+        currentTheme = THEME_RGB[name] ? name : "crimson";
+        htmlEl.setAttribute("data-theme", currentTheme);
+        STORE.set("assets_theme", currentTheme);
+        document.getElementById("themeLabel").textContent = `theme: ${currentTheme}`;
+        document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.dataset.themeBtn === currentTheme);
+        });
+      }
+
+      function applyRain(on) {
+        rainEnabled = !!on;
+        STORE.set("assets_rain", rainEnabled ? "on" : "off");
+        const hudBtn = document.getElementById("rainToggle");
+        const setBtn = document.getElementById("setRainBtn");
+        hudBtn.textContent = rainEnabled ? "rain: on" : "rain: off";
+        hudBtn.classList.toggle("is-active", rainEnabled);
+        setBtn.textContent = rainEnabled ? "on" : "off";
+        setBtn.classList.toggle("is-active", rainEnabled);
+        document.getElementById("ambientRain").style.opacity = rainEnabled ? "0.72" : "0";
+      }
+
+      function applyMatrix(on) {
+        matrixEnabled = !!on;
+        STORE.set("assets_matrix", matrixEnabled ? "on" : "off");
+        document.getElementById("matrixCanvas").classList.toggle("is-active", matrixEnabled);
+        const btn = document.getElementById("setMatrixBtn");
+        btn.textContent = matrixEnabled ? "on" : "off";
+        btn.classList.toggle("is-active", matrixEnabled);
+      }
+
+      function applyTilt(on) {
+        tiltEnabled = !!on;
+        STORE.set("assets_tilt", tiltEnabled ? "on" : "off");
+        const btn = document.getElementById("setTiltBtn");
+        btn.textContent = tiltEnabled ? "on" : "off";
+        btn.classList.toggle("is-active", tiltEnabled);
+        if (!tiltEnabled) {
+          document.querySelectorAll(".tilt-card").forEach((c) => {
+            c.style.transform = "";
+          });
+        }
+      }
+
+      applyTheme(currentTheme);
+      applyRain(rainEnabled);
+      applyMatrix(matrixEnabled);
+      applyTilt(tiltEnabled);
+
+      document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => applyTheme(btn.dataset.themeBtn));
+      });
+      document.getElementById("rainToggle").addEventListener("click", () => applyRain(!rainEnabled));
+      document.getElementById("setRainBtn").addEventListener("click", () => applyRain(!rainEnabled));
+      document.getElementById("setMatrixBtn").addEventListener("click", () => applyMatrix(!matrixEnabled));
+      document.getElementById("setTiltBtn").addEventListener("click", () => applyTilt(!tiltEnabled));
+      document.getElementById("resetPrefsBtn").addEventListener("click", () => {
+        STORE.clearAll();
+        applyTheme("crimson");
+        applyRain(true);
+        applyMatrix(false);
+        applyTilt(true);
+        showToast("preferences reset");
+      });
+
+      /* ========================================================================
+         3. COPY & CLOCK & TILT
+         ======================================================================== */
+      document.querySelectorAll("[data-copy]").forEach((el) => {
+        el.addEventListener("click", async () => {
+          const val = el.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(val);
+            showToast("copied!");
+          } catch {
+            showToast(val);
+          }
+        });
+      });
+
+      const clockBadge = document.getElementById("clockBadge");
+      const browserTimeLabel = document.getElementById("browserTimeLabel");
+      function tickClock() {
+        const now = new Date();
+        const t = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        clockBadge.textContent = t;
+        browserTimeLabel.textContent = `local · ${t}`;
+      }
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      document.querySelectorAll(".tilt-card").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty("--mx", `${x}px`);
+          card.style.setProperty("--my", `${y}px`);
+          if (!tiltEnabled) return;
+          const rx = ((y / rect.height) - 0.5) * -5.5;
+          const ry = ((x / rect.width) - 0.5) * 5.5;
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        });
+        card.addEventListener("pointerleave", () => {
+          card.style.transform = "";
+        });
+      });
+
+      /* ========================================================================
+         4. TABS
+         ======================================================================== */
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const panels = {
+        nodes: document.getElementById("panel-nodes"),
+        shell: document.getElementById("panel-shell"),
+        spotify: document.getElementById("panel-spotify"),
+        settings: document.getElementById("panel-settings")
+      };
+
+      function switchTab(name) {
+        if (!panels[name]) return;
+        tabBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.tab === name));
+        Object.entries(panels).forEach(([k, p]) => p.classList.toggle("is-active", k === name));
+      }
+
+      tabBtns.forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+      document.getElementById("jumpShellBtn").addEventListener("click", () => {
+        switchTab("shell");
+        document.getElementById("branch").scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => document.getElementById("shellInput").focus(), 320);
+      });
+
+      /* ========================================================================
+         5. AUDIO ENGINE + WEB AUDIO VISUALIZER + PLAYLIST
+         ======================================================================== */
+      const bgm = document.getElementById("bgm");
+      const audioBadge = document.getElementById("audioBadge");
+      const trackCounter = document.getElementById("trackCounter");
+      const coverBox = document.getElementById("coverBox");
+      const trackTitle = document.getElementById("trackTitle");
+      const trackSub = document.getElementById("trackSub");
+      const seekBar = document.getElementById("seekBar");
+      const curTime = document.getElementById("curTime");
+      const durTime = document.getElementById("durTime");
+      const prevBtn = document.getElementById("prevBtn");
+      const playBtn = document.getElementById("playBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const shuffleBtn = document.getElementById("shuffleBtn");
+      const repeatBtn = document.getElementById("repeatBtn");
+      const volSlider = document.getElementById("volSlider");
+      const volPct = document.getElementById("volPct");
+      const playlistDrawer = document.getElementById("playlistDrawer");
+
+      let trackIdx = Math.min(tracks.length - 1, Math.max(0, parseInt(STORE.get("assets_track", "0"), 10) || 0));
+      let shuffleOn = STORE.get("assets_shuffle", "off") === "on";
+      let repeatMode = STORE.get("assets_repeat", "all"); // off | all | one
+      if (!["off", "all", "one"].includes(repeatMode)) repeatMode = "all";
       let spotifyLive = null;
-      let wasSpotify = false;
+      let lastNonZeroVol = 0.45;
+
       let audioCtx = null;
       let analyser = null;
       let freqData = null;
 
-      const bgm = document.getElementById("bgm");
-      const playBtn = document.getElementById("playBtn");
-      const audioBadge = document.getElementById("audioBadge");
-      const coverBox = document.getElementById("coverBox");
-      const trackTitle = document.getElementById("trackTitle");
-      const trackFile = document.getElementById("trackFile");
-      const volSlider = document.getElementById("volSlider");
-      const seekBar = document.getElementById("seekBar");
-      const bar = document.getElementById("bar");
-      const timeNow = document.getElementById("timeNow");
-      const timeTotal = document.getElementById("timeTotal");
-      const spotifyEmbedBox = document.getElementById("spotifyEmbedBox");
-      const spotifyEmbedFrame = document.getElementById("spotifyEmbedFrame");
-      const toggleSpotifyEmbed = document.getElementById("toggleSpotifyEmbed");
-      const waveCanvas = document.getElementById("waveCanvas");
-      const wctx = waveCanvas.getContext("2d");
-      let targetVol = parseFloat(volSlider.value);
-
-      spotifyEmbedFrame.src = SPOTIFY_EMBED_URL;
-
-      function ensureAudioAnalyser() {
-        if (audioCtx) return;
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
+      function ensureAudioGraph() {
+        if (audioCtx) {
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+          return;
+        }
         try {
-          audioCtx = new Ctx();
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = new AC();
           const src = audioCtx.createMediaElementSource(bgm);
           analyser = audioCtx.createAnalyser();
-          analyser.fftSize = 128;
+          analyser.fftSize = 64;
           freqData = new Uint8Array(analyser.frequencyBinCount);
           src.connect(analyser);
           analyser.connect(audioCtx.destination);
-        } catch {}
+        } catch {
+          analyser = null;
+        }
       }
 
-      const fmt = (s) => {
-        if (!isFinite(s) || s < 0) return "0:00";
-        return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-      };
+      function renderPlaylist() {
+        playlistDrawer.innerHTML = "";
+        tracks.forEach((t, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `pl-item ${i === trackIdx && !spotifyLive ? "is-active" : ""}`.trim();
+          btn.innerHTML = `<span class="pl-idx">${String(i + 1).padStart(2, "0")}</span><span class="pl-name">${t.title}</span>`;
+          btn.addEventListener("click", () => loadTrack(i, true));
+          playlistDrawer.appendChild(btn);
+        });
+      }
+
+      function fmtTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return "0:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${String(s).padStart(2, "0")}`;
+      }
+
+      function updateRepeatUI() {
+        repeatBtn.textContent = `rep: ${repeatMode}`;
+        repeatBtn.classList.toggle("is-active", repeatMode !== "off");
+      }
+
+      function updateShuffleUI() {
+        shuffleBtn.classList.toggle("is-active", shuffleOn);
+      }
 
       function renderAudioUI() {
         if (spotifyLive) {
-          wasSpotify = true;
           audioBadge.textContent = "spotify";
           audioBadge.classList.add("spotify");
           coverBox.classList.add("is-playing");
           coverBox.innerHTML = spotifyLive.album_art_url
             ? `<img src="${spotifyLive.album_art_url}" alt="cover" />`
             : "<span>SP</span>";
-          trackTitle.textContent = spotifyLive.song;
-          trackFile.textContent = spotifyLive.artist;
+          trackTitle.textContent = spotifyLive.song || "Spotify";
+          trackSub.textContent = spotifyLive.artist || "listening live";
           playBtn.disabled = true;
           playBtn.textContent = "live";
-          document.title = `♫ ${spotifyLive.song} — assets`;
+          trackCounter.textContent = "LIVE";
+          document.title = `♫ ${spotifyLive.song || "Spotify"} — assets`;
+          renderPlaylist();
           return;
         }
 
         audioBadge.textContent = "audio";
         audioBadge.classList.remove("spotify");
         playBtn.disabled = false;
+        playBtn.textContent = bgm.paused ? "play" : "pause";
         const t = tracks[trackIdx];
         coverBox.classList.toggle("is-playing", !bgm.paused);
         coverBox.innerHTML = `<span>${String(trackIdx + 1).padStart(2, "0")}</span>`;
         trackTitle.textContent = t.title;
-        trackFile.textContent = t.src;
-        playBtn.textContent = bgm.paused ? "play" : "hold";
-        document.title = bgm.paused ? `assets — ${t.title}` : `▶ ${t.title} — assets`;
-
-        if (wasSpotify) {
-          wasSpotify = false;
-          timeNow.textContent = fmt(bgm.currentTime);
-          timeTotal.textContent = fmt(bgm.duration);
-          bar.style.width = bgm.duration ? `${((bgm.currentTime / bgm.duration) * 100).toFixed(2)}%` : "0%";
-        }
+        trackSub.textContent = bgm.paused ? "paused · local rotation" : "playing · local rotation";
+        trackCounter.textContent = `${String(trackIdx + 1).padStart(2, "0")} / ${String(tracks.length).padStart(2, "0")}`;
+        document.title = bgm.paused ? DEFAULT_TITLE : `♫ ${t.title} — assets`;
+        renderPlaylist();
       }
 
-      function loadTrack(i, autoplay = false) {
-        trackIdx = (i + tracks.length) % tracks.length;
+      function loadTrack(idx, autoplay = false) {
+        trackIdx = (idx + tracks.length) % tracks.length;
+        STORE.set("assets_track", trackIdx);
         bgm.src = tracks[trackIdx].src;
-        bar.style.width = "0%";
-        timeNow.textContent = "0:00";
+        seekBar.value = "0";
+        curTime.textContent = "0:00";
+        durTime.textContent = "0:00";
         renderAudioUI();
-        if (autoplay && !spotifyLive) setBgm(true);
+        if (autoplay && !spotifyLive) {
+          ensureAudioGraph();
+          bgm.play().catch(() => {});
+        }
       }
 
-      async function setBgm(on) {
-        if (spotifyLive) return;
-        ensureAudioAnalyser();
-        if (audioCtx && audioCtx.state === "suspended") {
-          try { await audioCtx.resume(); } catch {}
+      function pickNextIndex(dir = 1) {
+        if (shuffleOn && tracks.length > 1) {
+          let next = trackIdx;
+          while (next === trackIdx) next = Math.floor(Math.random() * tracks.length);
+          return next;
         }
-        if (on) {
-          try {
-            bgm.volume = targetVol;
-            await bgm.play();
-          } catch {}
-        } else {
-          bgm.pause();
-        }
-        renderAudioUI();
+        return (trackIdx + dir + tracks.length) % tracks.length;
       }
 
-      playBtn.onclick = () => setBgm(bgm.paused);
-      document.getElementById("prevTrack").onclick = () => loadTrack(trackIdx - 1, !bgm.paused);
-      document.getElementById("nextTrack").onclick = () => loadTrack(trackIdx + 1, !bgm.paused);
+      const savedVol = Math.min(1, Math.max(0, parseFloat(STORE.get("assets_vol", "0.45"))));
+      volSlider.value = String(Number.isFinite(savedVol) ? savedVol : 0.45);
+      bgm.volume = Number(volSlider.value);
+      volPct.textContent = `${Math.round(bgm.volume * 100)}%`;
+
+      updateShuffleUI();
+      updateRepeatUI();
+      loadTrack(trackIdx, false);
+
       volSlider.addEventListener("input", () => {
-        targetVol = parseFloat(volSlider.value);
-        if (!bgm.paused) bgm.volume = targetVol;
+        bgm.volume = Number(volSlider.value);
+        if (bgm.volume > 0) lastNonZeroVol = bgm.volume;
+        volPct.textContent = `${Math.round(bgm.volume * 100)}%`;
+        STORE.set("assets_vol", bgm.volume.toFixed(2));
       });
 
-      toggleSpotifyEmbed.addEventListener("click", () => {
-        const nextHidden = !spotifyEmbedBox.hidden;
-        spotifyEmbedBox.hidden = nextHidden;
-        toggleSpotifyEmbed.classList.toggle("is-active", !nextHidden);
-        toggleSpotifyEmbed.textContent = nextHidden ? "embed" : "hide";
-        if (!nextHidden && !bgm.paused) setBgm(false);
-        setTimeout(computeMaxScroll, 120);
+      function toggleMute() {
+        if (bgm.volume > 0) {
+          lastNonZeroVol = bgm.volume;
+          bgm.volume = 0;
+          volSlider.value = "0";
+        } else {
+          bgm.volume = lastNonZeroVol || 0.45;
+          volSlider.value = String(bgm.volume);
+        }
+        volPct.textContent = `${Math.round(bgm.volume * 100)}%`;
+        STORE.set("assets_vol", bgm.volume.toFixed(2));
+        showToast(bgm.volume === 0 ? "muted" : `vol: ${volPct.textContent}`);
+      }
+
+      playBtn.addEventListener("click", () => {
+        if (spotifyLive) return;
+        ensureAudioGraph();
+        if (bgm.paused) bgm.play().catch(() => {});
+        else bgm.pause();
+        renderAudioUI();
       });
 
-      bgm.addEventListener("loadedmetadata", () => {
-        if (!spotifyLive) timeTotal.textContent = fmt(bgm.duration);
+      prevBtn.addEventListener("click", () => loadTrack(pickNextIndex(-1), true));
+      nextBtn.addEventListener("click", () => loadTrack(pickNextIndex(1), true));
+      shuffleBtn.addEventListener("click", () => {
+        shuffleOn = !shuffleOn;
+        STORE.set("assets_shuffle", shuffleOn ? "on" : "off");
+        updateShuffleUI();
+        showToast(shuffleOn ? "shuffle: on" : "shuffle: off");
+      });
+      repeatBtn.addEventListener("click", () => {
+        const order = ["all", "one", "off"];
+        repeatMode = order[(order.indexOf(repeatMode) + 1) % order.length];
+        STORE.set("assets_repeat", repeatMode);
+        updateRepeatUI();
+        showToast(`repeat: ${repeatMode}`);
+      });
+
+      bgm.addEventListener("play", renderAudioUI);
+      bgm.addEventListener("pause", renderAudioUI);
+      bgm.addEventListener("ended", () => {
+        if (repeatMode === "one") {
+          bgm.currentTime = 0;
+          bgm.play().catch(() => {});
+        } else if (repeatMode === "all" || trackIdx < tracks.length - 1 || shuffleOn) {
+          loadTrack(pickNextIndex(1), true);
+        } else {
+          renderAudioUI();
+        }
       });
       bgm.addEventListener("timeupdate", () => {
-        if (spotifyLive) return;
-        timeNow.textContent = fmt(bgm.currentTime);
-        if (bgm.duration) {
-          bar.style.width = `${((bgm.currentTime / bgm.duration) * 100).toFixed(2)}%`;
-        }
+        if (!Number.isFinite(bgm.duration) || bgm.duration <= 0) return;
+        seekBar.value = String((bgm.currentTime / bgm.duration) * 100);
+        curTime.textContent = fmtTime(bgm.currentTime);
+        durTime.textContent = fmtTime(bgm.duration);
       });
-      seekBar.addEventListener("click", (e) => {
-        if (spotifyLive || !bgm.duration) return;
-        const r = seekBar.getBoundingClientRect();
-        bgm.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * bgm.duration;
+      seekBar.addEventListener("input", () => {
+        if (!Number.isFinite(bgm.duration) || bgm.duration <= 0) return;
+        bgm.currentTime = (Number(seekBar.value) / 100) * bgm.duration;
       });
 
-      setInterval(() => {
-        if (!spotifyLive || !spotifyLive.timestamps) return;
-        const { start, end } = spotifyLive.timestamps;
-        const now = Date.now();
-        const dur = Math.max(1, end - start);
-        const cur = Math.max(0, Math.min(dur, now - start));
-        timeNow.textContent = fmt(cur / 1000);
-        timeTotal.textContent = fmt(dur / 1000);
-        bar.style.width = `${((cur / dur) * 100).toFixed(2)}%`;
-      }, 500);
+      // Visualizer Render
+      const vizCanvas = document.getElementById("vizCanvas");
+      const vctx = vizCanvas.getContext("2d");
+      function resizeViz() {
+        const rect = vizCanvas.getBoundingClientRect();
+        vizCanvas.width = Math.max(200, Math.floor(rect.width * (window.devicePixelRatio || 1)));
+        vizCanvas.height = Math.max(36, Math.floor(rect.height * (window.devicePixelRatio || 1)));
+      }
+      window.addEventListener("resize", resizeViz);
+      resizeViz();
 
-      loadTrack(0, false);
+      function renderViz(now) {
+        const w = vizCanvas.width;
+        const h = vizCanvas.height;
+        vctx.clearRect(0, 0, w, h);
 
-      // =====================================================================
-      // LANYARD SYNC (WEBSOCKET + REST FALLBACK)
-      // =====================================================================
-      const dcDot = document.getElementById("dcDot");
-      const dcStatus = document.getElementById("dcStatus");
-      const dcName = document.getElementById("dcName");
-      const dcHandle = document.getElementById("dcHandle");
-      const dcCustom = document.getElementById("dcCustom");
-      const dcAvatar = document.getElementById("dcAvatar");
-      const dcIdText = document.getElementById("dcIdText");
-      const dcSyncLabel = document.getElementById("dcSyncLabel");
-      const actKind = document.getElementById("actKind");
-      const actTitle = document.getElementById("actTitle");
-      const actSub = document.getElementById("actSub");
-      const actIcon = document.getElementById("actIcon");
+        const bars = 28;
+        const gap = w * 0.01;
+        const bw = (w - gap * (bars - 1)) / bars;
+        const rgb = THEME_RGB[currentTheme] || THEME_RGB.crimson;
+        const c = `rgb(${Math.round(rgb[0] * 255)}, ${Math.round(rgb[1] * 255)}, ${Math.round(rgb[2] * 255)})`;
 
-      dcIdText.textContent = DISCORD_CFG.userId;
-      document.getElementById("dcIdBox").addEventListener("click", (e) => {
-        copyText(DISCORD_CFG.userId, e.currentTarget.lastElementChild, "copied");
-      });
-
-      function applyLanyardData(d, label = "lanyard live") {
-        if (!d) {
-          dcSyncLabel.textContent = "not tracked";
-          return;
+        if (analyser && freqData && !bgm.paused && !spotifyLive) {
+          analyser.getByteFrequencyData(freqData);
         }
 
-        dcSyncLabel.textContent = label;
-        const st = d.discord_status || DISCORD_CFG.fallbackStatus;
-        dcStatus.textContent = st;
-        dcDot.className = `status-dot ${st}`;
-
-        if (d.discord_user) {
-          const u = d.discord_user;
-          dcName.textContent = u.global_name || u.username || DISCORD_CFG.fallbackName;
-          dcHandle.textContent = u.username ? `@${u.username}` : DISCORD_CFG.fallbackHandle;
-          if (u.avatar) {
-            const ext = u.avatar.startsWith("a_") ? "gif" : "png";
-            dcAvatar.innerHTML = `<img src="https://cdn.discordapp.com/avatars/${u.id || DISCORD_CFG.userId}/${u.avatar}.${ext}?size=128" alt="avatar" />`;
+        for (let i = 0; i < bars; i++) {
+          let amp = 0.08;
+          if (analyser && freqData && !bgm.paused && !spotifyLive) {
+            amp = Math.max(0.08, freqData[i % freqData.length] / 255);
+          } else if (!bgm.paused || spotifyLive) {
+            amp = 0.16 + 0.55 * Math.abs(Math.sin(now * 0.004 + i * 0.45));
           } else {
-            dcAvatar.textContent = "EX";
+            amp = 0.08 + 0.06 * Math.abs(Math.sin(now * 0.0015 + i * 0.35));
           }
+          const bh = Math.max(3, amp * (h - 4));
+          vctx.fillStyle = c;
+          vctx.globalAlpha = 0.35 + amp * 0.65;
+          vctx.fillRect(i * (bw + gap), h - bh, bw, bh);
         }
+        vctx.globalAlpha = 1;
+        requestAnimationFrame(renderViz);
+      }
+      requestAnimationFrame(renderViz);
 
-        const activities = d.activities || [];
-        const custom = activities.find((a) => a.type === 4);
-        dcCustom.textContent = custom?.state || "";
-
-        spotifyLive = d.listening_to_spotify && d.spotify ? d.spotify : null;
-        if (spotifyLive && !bgm.paused) bgm.pause();
-        renderAudioUI();
-
-        const game = activities.find((a) => a.type === 0);
-        if (game) {
-          actKind.textContent = "PLAYING";
-          actTitle.textContent = game.name;
-          actSub.textContent = game.state || game.details || "";
-          if (game.application_id && game.assets && game.assets.large_image) {
-            const imgId = game.assets.large_image;
-            const url = imgId.startsWith("mp:")
-              ? `https://media.discordapp.net/${imgId.slice(3)}`
-              : `https://cdn.discordapp.com/app-assets/${game.application_id}/${imgId}.png`;
-            actIcon.innerHTML = `<img src="${url}" alt="game" />`;
-          } else {
-            actIcon.textContent = "GM";
-          }
-        } else if (spotifyLive) {
-          actKind.textContent = "SPOTIFY";
-          actTitle.textContent = spotifyLive.song;
-          actSub.textContent = spotifyLive.artist;
-          actIcon.innerHTML = spotifyLive.album_art_url
-            ? `<img src="${spotifyLive.album_art_url}" alt="sp" />`
-            : "SP";
-        } else {
-          actKind.textContent = DISCORD_CFG.activityKind;
-          actTitle.textContent = DISCORD_CFG.activityTitle;
-          actSub.textContent = DISCORD_CFG.activitySub;
-          actIcon.textContent = "PY";
+      /* ========================================================================
+         6. GATE & GLOBAL HOTKEYS
+         ======================================================================== */
+      const gate = document.getElementById("gate");
+      function dismissGate() {
+        if (gate.classList.contains("is-hidden")) return;
+        gate.classList.add("is-hidden");
+        if (!spotifyLive) {
+          ensureAudioGraph();
+          bgm.play().catch(() => {});
         }
       }
+      document.getElementById("enterBtn").addEventListener("click", dismissGate);
 
-      async function pollLanyard() {
-        if (!DISCORD_CFG.useLanyard || !DISCORD_CFG.userId) {
-          dcSyncLabel.textContent = "static";
-          return;
-        }
-        try {
-          const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_CFG.userId}`, { cache: "no-store" });
-          const json = await res.json();
-          applyLanyardData(json && json.success ? json.data : null, "lanyard rest");
-        } catch {
-          dcSyncLabel.textContent = "offline api";
-        }
-      }
+      /* ========================================================================
+         7. TERMINAL SHELL v3.0 (HISTORY + AUTOCOMPLETE + COMMANDS)
+         ======================================================================== */
+      const shellLog = document.getElementById("shellLog");
+      const shellForm = document.getElementById("shellForm");
+      const shellInput = document.getElementById("shellInput");
+      const shellHistory = [];
+      let histPos = 0;
 
-      function connectLanyardSocket() {
-        if (!DISCORD_CFG.useLanyard || !DISCORD_CFG.userId) return;
-        let ws, heartbeat, reconnect;
-        const open = () => {
-          ws = new WebSocket("wss://api.lanyard.rest/socket");
-          ws.onmessage = (ev) => {
-            const msg = JSON.parse(ev.data);
-            if (msg.op === 1 && msg.d?.heartbeat_interval) {
-              clearInterval(heartbeat);
-              heartbeat = setInterval(() => {
-                if (ws.readyState === WebSocket.OPEN) {
-                  ws.send(JSON.stringify({ op: 3 }));
-                }
-              }, msg.d.heartbeat_interval);
-              ws.send(JSON.stringify({ op: 2, d: { subscribe_to_id: DISCORD_CFG.userId } }));
-            }
-            if (msg.t === "INIT_STATE" || msg.t === "PRESENCE_UPDATE") {
-              applyLanyardData(msg.d, "lanyard ws");
-            }
-          };
-          ws.onclose = () => {
-            clearInterval(heartbeat);
-            reconnect = setTimeout(open, 4000);
-          };
-        };
-        open();
-      }
-
-      pollLanyard();
-      connectLanyardSocket();
-      setInterval(pollLanyard, 30000);
-
-      // =====================================================================
-      // BRANCH (NODES + SHELL)
-      // =====================================================================
-      const branchBody = document.getElementById("branchBody");
-      const termHistory = [
-        "[boot] assets-bio ready",
-        "[discord] 1337034794852417586",
-        "[tg] @ExtraPython",
-        "help | status | tg | discord | theme | rain | clear"
+      const SHELL_COMMANDS = [
+        "help", "whoami", "neofetch", "ls", "stack", "ai", "interests",
+        "tracks", "play", "pause", "next", "prev", "mute", "theme",
+        "rain", "matrix", "calc.py", "clear"
       ];
 
-      function renderBranch(tab) {
-        activeBranchTab = tab;
-        if (tab === "nodes") {
-          branchBody.innerHTML = `
-            <div class="branch-grid">
-              <div class="branch-node">
-                <div class="branch-node-head"><span>node 01</span><span>discord</span></div>
-                <div class="branch-node-title">Lanyard Presence</div>
-                <div class="branch-node-text">WS + REST, .gif-аватар, type 4 статус и Spotify override.</div>
-              </div>
-              <div class="branch-node">
-                <div class="branch-node-head"><span>node 02</span><span>telegram</span></div>
-                <div class="branch-node-title">@ExtraPython</div>
-                <div class="branch-node-text">Прямой контакт и ссылки на профиль.</div>
-              </div>
-              <div class="branch-node">
-                <div class="branch-node-head"><span>node 03</span><span>glsl</span></div>
-                <div class="branch-node-title">FBM Shader + Rain</div>
-                <div class="branch-node-text">Domain warping, хроматический сдвиг, капли и лужи.</div>
-              </div>
-            </div>
-          `;
-          return;
-        }
-
-        branchBody.innerHTML = `
-          <div class="term-box">
-            <div class="term-log" id="termLog">${termHistory.map((l) => `<div>${l}</div>`).join("")}</div>
-            <form class="term-form" id="termForm">
-              <span style="color:var(--accent);">$</span>
-              <input class="term-input" id="termInput" type="text" placeholder="help / status / tg / theme / rain" autocomplete="off" />
-              <button class="btn" type="submit">run</button>
-            </form>
-          </div>
-        `;
-
-        const termLog = document.getElementById("termLog");
-        const termForm = document.getElementById("termForm");
-        const termInput = document.getElementById("termInput");
-        termLog.scrollTop = termLog.scrollHeight;
-        termInput.focus();
-
-        termForm.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const cmd = termInput.value.trim().toLowerCase();
-          if (!cmd) return;
-          termHistory.push(`$ ${cmd}`);
-          if (cmd === "help") {
-            termHistory.push("help, status, tg, discord, theme, rain, clear");
-          } else if (cmd === "status") {
-            termHistory.push(`dc=${dcStatus.textContent} | sync=${dcSyncLabel.textContent} | sp=${spotifyLive ? spotifyLive.song : "off"}`);
-          } else if (cmd === "tg") {
-            termHistory.push("https://t.me/ExtraPython");
-          } else if (cmd === "discord") {
-            termHistory.push(DISCORD_CFG.userId);
-          } else if (cmd === "theme") {
-            themeIdx = (themeIdx + 1) % THEMES.length;
-            const t = THEMES[themeIdx];
-            document.body.dataset.theme = t.id;
-            themeBtn.textContent = `theme: ${t.label}`;
-            termHistory.push(`theme -> ${t.label}`);
-          } else if (cmd === "rain") {
-            rainLevel = (rainLevel + 1) % 3;
-            initRain();
-            termHistory.push(`rain -> ${modes[rainLevel]}`);
-          } else if (cmd === "clear") {
-            termHistory.length = 0;
-          } else {
-            termHistory.push(`unknown: ${cmd}`);
-          }
-          termInput.value = "";
-          renderBranch("terminal");
-        });
+      function pushLog(text, cls = "") {
+        const line = document.createElement("div");
+        line.className = `shell-line ${cls}`.trim();
+        line.textContent = text;
+        shellLog.appendChild(line);
+        shellLog.scrollTop = shellLog.scrollHeight;
       }
 
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("is-active"));
-          btn.classList.add("is-active");
-          renderBranch(btn.dataset.tab);
-          setTimeout(computeMaxScroll, 80);
-        });
+      function safeCalc(expr) {
+        const trimmed = expr.trim();
+        if (!trimmed) return "usage: calc.py <expr>";
+        if (!/^[0-9+\-*/().%\s]+$/.test(trimmed)) return "invalid characters";
+        if (/\.\.|\/\s*0(?![0-9.])/.test(trimmed)) return "math error";
+        try {
+          const val = Function(`"use strict"; return (${trimmed});`)();
+          return typeof val === "number" && Number.isFinite(val) ? `= ${val}` : "math error";
+        } catch {
+          return "syntax error";
+        }
+      }
+
+      shellInput.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowUp") {
+          if (!shellHistory.length) return;
+          e.preventDefault();
+          histPos = Math.max(0, histPos - 1);
+          shellInput.value = shellHistory[histPos] || "";
+        } else if (e.key === "ArrowDown") {
+          if (!shellHistory.length) return;
+          e.preventDefault();
+          histPos = Math.min(shellHistory.length, histPos + 1);
+          shellInput.value = shellHistory[histPos] || "";
+        } else if (e.key === "Tab") {
+          e.preventDefault();
+          const cur = shellInput.value.trim().toLowerCase();
+          if (!cur) return;
+          const match = SHELL_COMMANDS.find((c) => c.startsWith(cur));
+          if (match) shellInput.value = match;
+        }
       });
 
-      renderBranch("nodes");
+      shellForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const raw = shellInput.value.trim();
+        if (!raw) return;
+        shellHistory.push(raw);
+        histPos = shellHistory.length;
+        shellInput.value = "";
+        pushLog(`extra@assets:~$ ${raw}`, "acc");
 
-      // =====================================================================
-      // CODE WINDOW
-      // =====================================================================
-      const pyCode = [
-        "def calc(a: float, op: str, b: float):",
-        '    ops = {"+": a + b, "-": a - b, "*": a * b, "/": a / b if b else "div/0"}',
-        '    return ops.get(op, "unknown op")',
-        'print(calc(12, "*", 4))'
-      ].join("\n");
+        const [cmd, ...rest] = raw.split(/\s+/);
+        const arg = rest.join(" ");
+        switch (cmd.toLowerCase()) {
+          case "help":
+            pushLog("commands: help, neofetch, whoami, ls, tracks, stack, ai, interests, play, pause, next, prev, mute, theme <name>, rain, matrix, calc.py <expr>, clear", "dim");
+            break;
+          case "neofetch":
+            pushLog(`user    : assets (@ExtraPython)\nos      : browser-webgl\ntheme   : ${currentTheme}\nrain    : ${rainEnabled ? "on" : "off"}\nmatrix  : ${matrixEnabled ? "on" : "off"}\ntracks  : ${tracks.length}\nstack   : HTML / Python / JS / Java / CSS`, "ok");
+            break;
+          case "whoami":
+            pushLog("assets · 14 y.o. · tg @ExtraPython · discord 1337034794852417586", "ok");
+            break;
+          case "ls":
+            pushLog("index.html  " + tracks.map((t) => t.src.replace(/^\.\//, "")).join("  "), "ok");
+            break;
+          case "tracks":
+            tracks.forEach((t, i) => pushLog(`${String(i + 1).padStart(2, "0")}. ${t.title}`, i === trackIdx ? "acc" : "dim"));
+            break;
+          case "stack":
+            pushLog("HTML · Python · JS · Java · CSS", "ok");
+            break;
+          case "ai":
+            pushLog("Gemini · ChatGPT · DeepSeek", "ok");
+            break;
+          case "interests":
+            pushLog("motorsport · formula 1 · coding · video edits", "ok");
+            break;
+          case "play":
+            if (!spotifyLive) { ensureAudioGraph(); bgm.play().catch(() => {}); }
+            pushLog(`playing: ${tracks[trackIdx].title}`, "ok");
+            break;
+          case "pause":
+            bgm.pause();
+            pushLog("paused", "dim");
+            break;
+          case "next":
+            loadTrack(pickNextIndex(1), true);
+            pushLog(`next: ${tracks[trackIdx].title}`, "ok");
+            break;
+          case "prev":
+            loadTrack(pickNextIndex(-1), true);
+            pushLog(`prev: ${tracks[trackIdx].title}`, "ok");
+            break;
+          case "mute":
+            toggleMute();
+            pushLog(bgm.volume === 0 ? "muted" : "unmuted", "dim");
+            break;
+          case "theme":
+            if (THEME_RGB[arg.toLowerCase()]) {
+              applyTheme(arg.toLowerCase());
+              pushLog(`theme set -> ${arg.toLowerCase()}`, "ok");
+            } else {
+              pushLog(`usage: theme <${Object.keys(THEME_RGB).join("|")}>`, "err");
+            }
+            break;
+          case "rain":
+            applyRain(!rainEnabled);
+            pushLog(`rain -> ${rainEnabled ? "on" : "off"}`, "ok");
+            break;
+          case "matrix":
+            applyMatrix(!matrixEnabled);
+            pushLog(`matrix -> ${matrixEnabled ? "on" : "off"}`, "ok");
+            break;
+          case "calc.py":
+          case "calc":
+            pushLog(safeCalc(arg), "ok");
+            break;
+          case "clear":
+            shellLog.innerHTML = "";
+            break;
+          default:
+            pushLog(`command not found: ${cmd} (try "help")`, "err");
+        }
+      });
 
-      const codeWin = document.getElementById("code");
-      const codeBody = document.getElementById("codeBody");
-      const codeState = document.getElementById("codeState");
-      const copyCodeBtn = document.getElementById("copyCodeBtn");
-      let typeTimer = null;
+      /* ========================================================================
+         8. COMMAND PALETTE (CTRL+K)
+         ======================================================================== */
+      const paletteBackdrop = document.getElementById("paletteBackdrop");
+      const paletteInput = document.getElementById("paletteInput");
+      const paletteList = document.getElementById("paletteList");
+      let palSelected = 0;
 
-      function startTyping() {
-        clearInterval(typeTimer);
-        let i = 0;
-        codeState.textContent = "typing";
-        typeTimer = setInterval(() => {
-          i += 1;
-          codeBody.textContent = pyCode.slice(0, i);
-          if (i >= pyCode.length) {
-            clearInterval(typeTimer);
-            codeState.textContent = "ready";
-          }
-        }, 22);
+      function getPaletteActions() {
+        const items = [
+          { label: "Toggle Play / Pause", cat: "audio", run: () => playBtn.click() },
+          { label: "Next Track", cat: "audio", run: () => loadTrack(pickNextIndex(1), true) },
+          { label: "Previous Track", cat: "audio", run: () => loadTrack(pickNextIndex(-1), true) },
+          { label: "Toggle Mute", cat: "audio", run: () => toggleMute() },
+          { label: "Toggle Ambient Rain", cat: "fx", run: () => applyRain(!rainEnabled) },
+          { label: "Toggle Matrix Overlay", cat: "fx", run: () => applyMatrix(!matrixEnabled) },
+          { label: "Toggle 3D Card Tilt", cat: "fx", run: () => applyTilt(!tiltEnabled) },
+          { label: "Open Shell Tab", cat: "nav", run: () => { switchTab("shell"); document.getElementById("branch").scrollIntoView({ behavior: "smooth" }); } },
+          { label: "Open Spotify Tab", cat: "nav", run: () => { switchTab("spotify"); document.getElementById("branch").scrollIntoView({ behavior: "smooth" }); } },
+          { label: "Open Settings Tab", cat: "nav", run: () => { switchTab("settings"); document.getElementById("branch").scrollIntoView({ behavior: "smooth" }); } },
+          { label: "Copy Discord ID", cat: "copy", run: () => navigator.clipboard?.writeText(DISCORD_ID).then(() => showToast("copied!")) },
+          { label: "Copy @ExtraPython", cat: "copy", run: () => navigator.clipboard?.writeText("@ExtraPython").then(() => showToast("copied!")) }
+        ];
+        Object.keys(THEME_RGB).forEach((t) => {
+          items.push({ label: `Theme: ${t}`, cat: "theme", run: () => applyTheme(t) });
+        });
+        tracks.forEach((tr, i) => {
+          items.push({ label: `Play ${i + 1}: ${tr.title}`, cat: "track", run: () => loadTrack(i, true) });
+        });
+        return items;
       }
 
-      copyCodeBtn.onclick = () => copyText(pyCode, copyCodeBtn, "copied");
-      document.getElementById("codeReplay").onclick = startTyping;
-      document.getElementById("codeMin").onclick = () => {
-        codeWin.classList.toggle("is-min");
-        setTimeout(computeMaxScroll, 120);
-      };
-      document.getElementById("codeMax").onclick = () => {
-        codeBody.style.fontSize = codeBody.style.fontSize === "14px" ? "12.4px" : "14px";
-      };
-      document.getElementById("hudYellow").onclick = () => {
-        codeWin.classList.toggle("is-min");
-        setTimeout(computeMaxScroll, 120);
-      };
-      document.getElementById("hudGreen").onclick = () => setBgm(bgm.paused);
+      function renderPalette(query = "") {
+        const q = query.trim().toLowerCase();
+        const filtered = getPaletteActions().filter((it) => !q || it.label.toLowerCase().includes(q) || it.cat.includes(q));
+        palSelected = Math.min(palSelected, Math.max(0, filtered.length - 1));
+        paletteList.innerHTML = "";
+        filtered.forEach((it, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `pal-item ${idx === palSelected ? "is-selected" : ""}`.trim();
+          btn.innerHTML = `<span>${it.label}</span><span class="pal-cat">${it.cat}</span>`;
+          btn.addEventListener("click", () => {
+            it.run();
+            closePalette();
+          });
+          paletteList.appendChild(btn);
+        });
+        paletteList._items = filtered;
+      }
 
-      // =====================================================================
-      // HARD GLSL FBM SHADERS (GATE + AMBIENT)
-      // =====================================================================
-      function initShader(canvas, speedMul, isGate) {
-        const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
-        if (!gl) return null;
+      function openPalette() {
+        paletteBackdrop.classList.add("is-open");
+        paletteBackdrop.setAttribute("aria-hidden", "false");
+        paletteInput.value = "";
+        palSelected = 0;
+        renderPalette("");
+        setTimeout(() => paletteInput.focus(), 40);
+      }
 
-        const vs = "attribute vec2 a_pos; void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }";
-        const fs = `
-          precision highp float;
-          uniform vec2 u_res;
-          uniform float u_time;
-          uniform vec2 u_mouse;
-          uniform vec3 u_tint;
-          uniform float u_audio;
+      function closePalette() {
+        paletteBackdrop.classList.remove("is-open");
+        paletteBackdrop.setAttribute("aria-hidden", "true");
+      }
 
-          float hash(vec2 p) {
-            return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      document.getElementById("paletteBtn").addEventListener("click", openPalette);
+      document.getElementById("paletteClose").addEventListener("click", closePalette);
+      paletteBackdrop.addEventListener("click", (e) => {
+        if (e.target === paletteBackdrop) closePalette();
+      });
+      paletteInput.addEventListener("input", () => {
+        palSelected = 0;
+        renderPalette(paletteInput.value);
+      });
+      paletteInput.addEventListener("keydown", (e) => {
+        const list = paletteList._items || [];
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          palSelected = (palSelected + 1) % Math.max(1, list.length);
+          renderPalette(paletteInput.value);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          palSelected = (palSelected - 1 + Math.max(1, list.length)) % Math.max(1, list.length);
+          renderPalette(paletteInput.value);
+        } else if (e.key === "Enter" && list[palSelected]) {
+          e.preventDefault();
+          list[palSelected].run();
+          closePalette();
+        }
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          if (paletteBackdrop.classList.contains("is-open")) closePalette();
+          else openPalette();
+          return;
+        }
+        if (e.key === "Escape" && paletteBackdrop.classList.contains("is-open")) {
+          closePalette();
+          return;
+        }
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          if (!gate.classList.contains("is-hidden")) {
+            dismissGate();
+            return;
           }
-
-          float noise(vec2 p) {
-            vec2 i = floor(p);
-            vec2 f = fract(p);
-            vec2 u = f * f * (3.0 - 2.0 * f);
-            return mix(
-              mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
-              mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
-              u.y
-            );
+          if (!spotifyLive) {
+            ensureAudioGraph();
+            if (bgm.paused) bgm.play().catch(() => {});
+            else bgm.pause();
+            renderAudioUI();
           }
+        } else if (e.code === "ArrowRight") {
+          loadTrack(pickNextIndex(1), true);
+        } else if (e.code === "ArrowLeft") {
+          loadTrack(pickNextIndex(-1), true);
+        } else if (e.key.toLowerCase() === "m") {
+          toggleMute();
+        }
+      });
 
-          float fbm(vec2 p) {
-            float v = 0.0;
-            float a = 0.5;
-            mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
-            for (int i = 0; i < 5; i++) {
-              v += a * noise(p);
-              p = rot * p * 2.04 + vec2(13.1, 7.7);
-              a *= 0.5;
+      /* ========================================================================
+         9. LANYARD (WS + REST + ELAPSED TIMER)
+         ======================================================================== */
+      const lanyardBadge = document.getElementById("lanyardBadge");
+      const presenceState = document.getElementById("presenceState");
+      const statusDot = document.getElementById("statusDot");
+      const avatarWrap = document.getElementById("avatarWrap");
+      const discordGlobal = document.getElementById("discordGlobal");
+      const discordUser = document.getElementById("discordUser");
+      const customStatus = document.getElementById("customStatus");
+      const activityTitle = document.getElementById("activityTitle");
+      const activitySub = document.getElementById("activitySub");
+      const activityElapsed = document.getElementById("activityElapsed");
+      let activeStartMs = null;
+
+      function updateElapsed() {
+        if (!activeStartMs) {
+          activityElapsed.textContent = "";
+          return;
+        }
+        const diff = Math.max(0, Math.floor((Date.now() - activeStartMs) / 1000));
+        const h = Math.floor(diff / 3600);
+        const m = Math.floor((diff % 3600) / 60);
+        const s = diff % 60;
+        activityElapsed.textContent = h > 0
+          ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")} elapsed`
+          : `${m}:${String(s).padStart(2, "0")} elapsed`;
+      }
+      setInterval(updateElapsed, 1000);
+
+      function applyPresence(d, source) {
+        if (!d || !d.discord_user) return;
+        lanyardBadge.textContent = `lanyard ${source}`;
+        const u = d.discord_user;
+        discordGlobal.textContent = u.global_name || u.username || "ExtraPython";
+        discordUser.textContent = `@${u.username || DISCORD_ID}`;
+        if (u.avatar) {
+          avatarWrap.innerHTML = `<img src="https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=128" alt="avatar" />`;
+        }
+
+        const st = d.discord_status || "offline";
+        presenceState.textContent = st;
+        statusDot.className = `status-dot ${st}`;
+
+        const cs = (d.activities || []).find((a) => a.type === 4);
+        customStatus.textContent = cs && cs.state ? cs.state : "no custom status";
+
+        spotifyLive = d.listening_to_spotify ? d.spotify : null;
+        renderAudioUI();
+
+        const act = (d.activities || []).find((a) => a.type !== 4 && a.name !== "Spotify");
+        if (spotifyLive) {
+          activityTitle.textContent = `Spotify · ${spotifyLive.song}`;
+          activitySub.textContent = spotifyLive.artist || "";
+          activeStartMs = spotifyLive.timestamps ? spotifyLive.timestamps.start : null;
+        } else if (act) {
+          activityTitle.textContent = act.name;
+          activitySub.textContent = [act.details, act.state].filter(Boolean).join(" — ") || "active";
+          activeStartMs = act.timestamps ? act.timestamps.start : null;
+        } else {
+          activityTitle.textContent = st === "offline" ? "no active session" : "chilling";
+          activitySub.textContent = `status: ${st}`;
+          activeStartMs = null;
+        }
+        updateElapsed();
+      }
+
+      async function fetchLanyardREST() {
+        try {
+          const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`);
+          const json = await res.json();
+          if (json && json.success) applyPresence(json.data, "rest");
+        } catch {
+          lanyardBadge.textContent = "lanyard offline";
+        }
+      }
+
+      function connectLanyardWS() {
+        let ws;
+        let hb = null;
+        try {
+          ws = new WebSocket("wss://api.lanyard.rest/socket");
+          ws.addEventListener("message", (ev) => {
+            const msg = JSON.parse(ev.data);
+            if (msg.op === 1) {
+              clearInterval(hb);
+              hb = setInterval(() => {
+                if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ op: 3 }));
+              }, msg.d.heartbeat_interval);
+              ws.send(JSON.stringify({ op: 2, d: { subscribe_to_id: DISCORD_ID } }));
+            } else if (msg.t === "INIT_STATE" || msg.t === "PRESENCE_UPDATE") {
+              applyPresence(msg.d, "ws");
             }
-            return v;
+          });
+          ws.addEventListener("close", () => {
+            clearInterval(hb);
+            fetchLanyardREST();
+          });
+          ws.addEventListener("error", () => fetchLanyardREST());
+        } catch {
+          fetchLanyardREST();
+        }
+      }
+      fetchLanyardREST();
+      connectLanyardWS();
+
+      /* ========================================================================
+         10. WEBGL DOMAIN-WARPING SHADER
+         ======================================================================== */
+      const bgCanvas = document.getElementById("shaderBg");
+      const gl = bgCanvas.getContext("webgl", { alpha: false, antialias: false });
+      const fpsBadge = document.getElementById("fpsBadge");
+      const glBadge = document.getElementById("glBadge");
+      const mouse = { x: 0.5, y: 0.5 };
+      let glRafId = null;
+
+      const vsSrc = `
+        attribute vec2 p;
+        void main() { gl_Position = vec4(p, 0.0, 1.0); }
+      `;
+      const fsSrc = `
+        precision mediump float;
+        uniform vec2 u_res;
+        uniform float u_time;
+        uniform vec3 u_accent;
+        uniform vec2 u_mouse;
+
+        float hash(vec2 p) {
+          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+        }
+        float noise(vec2 p) {
+          vec2 i = floor(p), f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+            mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x),
+            f.y
+          );
+        }
+        float fbm(vec2 p) {
+          float v = 0.0, a = 0.5;
+          mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+          for (int i = 0; i < 4; i++) {
+            v += a * noise(p);
+            p = rot * p * 2.05;
+            a *= 0.5;
           }
+          return v;
+        }
+        void main() {
+          vec2 uv = gl_FragCoord.xy / u_res.xy;
+          vec2 p = (uv - 0.5) * vec2(u_res.x / max(u_res.y, 1.0), 1.0) * 2.2;
+          p += (u_mouse - 0.5) * 0.28;
+          float t = u_time * 0.16;
 
-          void main() {
-            vec2 uv = (gl_FragCoord.xy - 0.5 * u_res.xy) / min(u_res.x, u_res.y);
-            vec2 m = (u_mouse - 0.5 * u_res.xy) / min(u_res.x, u_res.y);
-            float t = u_time * ${speedMul.toFixed(2)};
+          vec2 q = vec2(fbm(p + t), fbm(p + vec2(5.2, 1.3) - t * 0.8));
+          vec2 r = vec2(
+            fbm(p + 3.2 * q + vec2(1.7, 9.2) + t * 0.5),
+            fbm(p + 3.2 * q + vec2(8.3, 2.8) - t * 0.4)
+          );
+          float f = fbm(p + 2.8 * r);
 
-            vec2 q = vec2(
-              fbm(uv * 2.2 + vec2(t * 0.22, -t * 0.16)),
-              fbm(uv * 2.2 + vec2(-t * 0.18, t * 0.24) + 5.2)
-            );
+          vec3 base = vec3(0.025, 0.02, 0.038);
+          vec3 col = mix(base, u_accent * 0.56, smoothstep(0.18, 0.92, f * f));
+          col += u_accent * pow(max(0.0, dot(q, r) * 0.55), 2.2) * 0.36;
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
 
-            vec2 r = vec2(
-              fbm(uv * 2.8 + 2.4 * q + vec2(t * 0.14, t * 0.11)),
-              fbm(uv * 2.8 + 2.4 * q + vec2(-t * 0.12, -t * 0.19) + 1.7)
-            );
+      function compileShader(type, src) {
+        const s = gl.createShader(type);
+        if (!s) return null;
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+      }
 
-            float f = fbm(uv * 1.9 + 2.6 * r + u_audio * 0.35);
-            float ridge = 1.0 - abs(f * 2.0 - 1.0);
-            ridge = pow(clamp(ridge, 0.0, 1.0), 3.0);
+      function resizeGL() {
+        if (!gl) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+        bgCanvas.width = Math.floor(window.innerWidth * dpr);
+        bgCanvas.height = Math.floor(window.innerHeight * dpr);
+        gl.viewport(0, 0, bgCanvas.width, bgCanvas.height);
+      }
 
-            float distM = length(uv - m);
-            float halo = exp(-distM * 3.4) * (0.35 + u_audio * 0.45);
-
-            vec3 baseCol = vec3(0.015, 0.02, 0.038);
-            vec3 col = baseCol + u_tint * (f * 0.55 + ridge * 0.65 + halo);
-            col += vec3(0.06, 0.02, 0.08) * r.x * r.y;
-
-            float vig = smoothstep(1.45, 0.25, length(uv));
-            col *= vig;
-
-            gl_FragColor = vec4(col, ${isGate ? "1.0" : "0.48"});
-          }
-        `;
-
-        const compile = (type, src) => {
-          const sh = gl.createShader(type);
-          gl.shaderSource(sh, src);
-          gl.compileShader(sh);
-          return sh;
-        };
+      function initShader() {
+        if (!gl) {
+          glBadge.textContent = "fallback";
+          return;
+        }
+        const vs = compileShader(gl.VERTEX_SHADER, vsSrc);
+        const fs = compileShader(gl.FRAGMENT_SHADER, fsSrc);
+        if (!vs || !fs) return;
 
         const prog = gl.createProgram();
-        gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
-        gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+        if (!prog) return;
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
         gl.linkProgram(prog);
-        gl.useProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
 
+        gl.useProgram(prog);
         const buf = gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
-
-        const loc = gl.getAttribLocation(prog, "a_pos");
-        gl.enableVertexAttribArray(loc);
-        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const locP = gl.getAttribLocation(prog, "p");
+        gl.enableVertexAttribArray(locP);
+        gl.vertexAttribPointer(locP, 2, gl.FLOAT, false, 0, 0);
 
         const uRes = gl.getUniformLocation(prog, "u_res");
         const uTime = gl.getUniformLocation(prog, "u_time");
+        const uAccent = gl.getUniformLocation(prog, "u_accent");
         const uMouse = gl.getUniformLocation(prog, "u_mouse");
-        const uTint = gl.getUniformLocation(prog, "u_tint");
-        const uAudio = gl.getUniformLocation(prog, "u_audio");
 
-        const resize = () => {
-          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-          canvas.width = Math.floor(window.innerWidth * dpr);
-          canvas.height = Math.floor(window.innerHeight * dpr);
-          gl.viewport(0, 0, canvas.width, canvas.height);
-        };
-        resize();
-        window.addEventListener("resize", resize);
+        resizeGL();
+        glBadge.textContent = "webgl ok";
+        let frames = 0;
+        let lastFps = performance.now();
+        const start = performance.now();
 
-        return { gl, prog, uRes, uTime, uMouse, uTint, uAudio, canvas };
-      }
+        function renderGL(now) {
+          if (gl.isContextLost()) return;
+          const t = (now - start) * 0.001;
+          const rgb = THEME_RGB[currentTheme] || THEME_RGB.crimson;
+          gl.uniform2f(uRes, bgCanvas.width, bgCanvas.height);
+          gl.uniform1f(uTime, t);
+          gl.uniform3f(uAccent, rgb[0], rgb[1], rgb[2]);
+          gl.uniform2f(uMouse, mouse.x, mouse.y);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-      const gateShader = initShader(document.getElementById("shaderBg"), 0.65, true);
-      const ambientCanvas = document.getElementById("ambientShader");
-      const ambientShader = initShader(ambientCanvas, 0.42, false);
-      let shaderEnabled = true;
-      const shaderToggle = document.getElementById("shaderToggle");
-      shaderToggle.addEventListener("click", () => {
-        shaderEnabled = !shaderEnabled;
-        ambientCanvas.style.display = shaderEnabled ? "" : "none";
-        shaderToggle.textContent = shaderEnabled ? "shader: on" : "shader: off";
-        shaderToggle.classList.toggle("is-active", shaderEnabled);
-      });
-
-      // =====================================================================
-      // CLOCK, SMOOTH SCROLL, DOCK, RAIN, PUDDLES, WAVE & FX
-      // =====================================================================
-      const clock = document.getElementById("clock");
-      const tickClock = () => {
-        clock.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      };
-      tickClock();
-      setInterval(tickClock, 15000);
-
-      let targetY = 0;
-      let currentY = 0;
-      let maxScroll = 0;
-      let lastTouchY = null;
-
-      function computeMaxScroll() {
-        maxScroll = Math.max(0, scrollRoot.getBoundingClientRect().height - window.innerHeight);
-      }
-
-      window.addEventListener("resize", computeMaxScroll);
-      window.addEventListener("wheel", (e) => {
-        if (!entered) return;
-        e.preventDefault();
-        targetY = Math.max(0, Math.min(maxScroll, targetY + e.deltaY * 0.85));
-      }, { passive: false });
-
-      scrollRoot.addEventListener("touchstart", (e) => {
-        if (!entered) return;
-        lastTouchY = e.touches[0].clientY;
-      }, { passive: true });
-
-      scrollRoot.addEventListener("touchmove", (e) => {
-        if (!entered || lastTouchY === null) return;
-        const y = e.touches[0].clientY;
-        targetY = Math.max(0, Math.min(maxScroll, targetY + (lastTouchY - y) * 1.15));
-        lastTouchY = y;
-      }, { passive: true });
-
-      const dockLinks = Array.from(document.querySelectorAll(".dock a"));
-      function updateDockActive() {
-        const sections = [
-          { id: "bio", el: document.getElementById("bio") },
-          { id: "branch", el: document.getElementById("branch") },
-          { id: "code", el: document.getElementById("code") }
-        ];
-        let activeId = "bio";
-        for (const s of sections) {
-          if (!s.el) continue;
-          if (s.el.getBoundingClientRect().top <= window.innerHeight * 0.45) activeId = s.id;
+          frames++;
+          if (now - lastFps >= 500) {
+            fpsBadge.textContent = `${Math.round((frames * 1000) / (now - lastFps))} FPS`;
+            frames = 0;
+            lastFps = now;
+          }
+          glRafId = requestAnimationFrame(renderGL);
         }
-        dockLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`));
+
+        cancelAnimationFrame(glRafId);
+        glRafId = requestAnimationFrame(renderGL);
       }
 
-      const fxCanvas = document.getElementById("fx");
-      const fctx = fxCanvas.getContext("2d");
-      const sparks = [];
-      const bursts = [];
-      const pointer = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.4 };
+      if (gl) {
+        window.addEventListener("pointermove", (e) => {
+          mouse.x = e.clientX / Math.max(window.innerWidth, 1);
+          mouse.y = 1 - e.clientY / Math.max(window.innerHeight, 1);
+        });
+        window.addEventListener("resize", resizeGL);
+        bgCanvas.addEventListener("webglcontextlost", (e) => {
+          e.preventDefault();
+          cancelAnimationFrame(glRafId);
+          glBadge.textContent = "gl lost";
+        });
+        bgCanvas.addEventListener("webglcontextrestored", () => initShader());
+        initShader();
+      }
 
-      const rfx = () => {
-        fxCanvas.width = window.innerWidth;
-        fxCanvas.height = window.innerHeight;
-      };
-      rfx();
-      window.addEventListener("resize", rfx);
-      window.addEventListener("pointermove", (e) => {
-        pointer.x = e.clientX;
-        pointer.y = e.clientY;
-      }, { passive: true });
-      window.addEventListener("pointerdown", (e) => {
-        bursts.push({ x: e.clientX, y: e.clientY, r: 6, maxR: 58, alpha: 0.78 });
-        for (let i = 0; i < 12; i += 1) {
-          const a = (Math.PI * 2 * i) / 12;
-          sparks.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * 3.0, vy: Math.sin(a) * 3.0, life: 1 });
-        }
-      });
-
-      const rainCanvas = document.getElementById("rain");
+      /* ========================================================================
+         11. AMBIENT RAIN + FLOOR RIPPLES
+         ======================================================================== */
+      const rainCanvas = document.getElementById("ambientRain");
       const rctx = rainCanvas.getContext("2d");
-      const puddleCanvas = document.getElementById("puddles");
-      const pctx = puddleCanvas.getContext("2d");
-      const rainBtn = document.getElementById("rainMode");
-      const modes = ["drizzle", "norm", "heavy"];
-      let rainLevel = 1;
       let drops = [];
       let ripples = [];
 
-      function initRain() {
+      function resizeRain() {
         rainCanvas.width = window.innerWidth;
         rainCanvas.height = window.innerHeight;
-        puddleCanvas.width = window.innerWidth;
-        puddleCanvas.height = 152;
-        const count = [90, 210, 410][rainLevel];
-        drops = Array.from({ length: count }, () => ({
-          x: Math.random() * window.innerWidth,
-          y: Math.random() * window.innerHeight,
-          len: 10 + Math.random() * 14,
-          speed: 7 + Math.random() * 8.5,
-          alpha: 0.14 + Math.random() * 0.25
+        drops = Array.from({ length: 128 }, () => ({
+          x: Math.random() * rainCanvas.width,
+          y: Math.random() * rainCanvas.height,
+          len: 10 + Math.random() * 18,
+          spd: 8 + Math.random() * 10,
+          alpha: 0.1 + Math.random() * 0.25
         }));
-        rainBtn.textContent = `rain: ${modes[rainLevel]}`;
       }
+      window.addEventListener("resize", resizeRain);
+      resizeRain();
 
-      rainBtn.onclick = () => {
-        rainLevel = (rainLevel + 1) % 3;
-        initRain();
-      };
-      document.getElementById("hudRed").onclick = () => {
-        rainLevel = 1;
-        initRain();
-      };
-      initRain();
-      window.addEventListener("resize", initRain);
-
-      const fpsBadge = document.getElementById("fpsBadge");
-      let frames = 0;
-      let lastFpsTick = performance.now();
-      const t0 = performance.now();
-
-      function drawWave(audioEnergy) {
-        const w = waveCanvas.width;
-        const h = waveCanvas.height;
-        wctx.clearRect(0, 0, w, h);
-        const bars = 40;
-        const gap = w / bars;
-        for (let i = 0; i < bars; i += 1) {
-          let amp = 0.14;
-          if (analyser && freqData && !bgm.paused) {
-            amp = (freqData[i % freqData.length] || 0) / 255;
-          } else if (spotifyLive) {
-            amp = 0.35 + 0.3 * Math.sin(performance.now() * 0.006 + i * 0.45);
-          } else if (!bgm.paused) {
-            amp = 0.25 + 0.25 * Math.abs(Math.sin(performance.now() * 0.004 + i * 0.35));
-          }
-          const bh = Math.max(4, (amp + audioEnergy * 0.2) * (h - 6));
-          const x = i * gap + gap * 0.2;
-          const y = (h - bh) * 0.5;
-          wctx.fillStyle = spotifyLive ? "rgba(29,185,84,0.75)" : "rgba(165,196,255,0.68)";
-          wctx.fillRect(x, y, Math.max(2, gap * 0.55), bh);
-        }
-      }
-
-      function loop(now) {
-        const t = (now - t0) * 0.001;
-        frames += 1;
-        if (now - lastFpsTick >= 900) {
-          fpsBadge.textContent = `${Math.round((frames * 1000) / (now - lastFpsTick))} fps`;
-          frames = 0;
-          lastFpsTick = now;
-        }
-
-        let audioEnergy = 0;
-        if (analyser && freqData && !bgm.paused) {
-          analyser.getByteFrequencyData(freqData);
-          let sum = 0;
-          for (let i = 0; i < freqData.length; i += 1) sum += freqData[i];
-          audioEnergy = sum / (freqData.length * 255);
-        } else if (spotifyLive) {
-          audioEnergy = 0.35;
-        }
-
-        const tint = THEMES[themeIdx].rgb;
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        const mx = pointer.x * dpr;
-        const my = (window.innerHeight - pointer.y) * dpr;
-
-        if (!entered && gateShader) {
-          const { gl, prog, uRes, uTime, uMouse, uTint, uAudio, canvas } = gateShader;
-          gl.useProgram(prog);
-          gl.uniform2f(uRes, canvas.width, canvas.height);
-          gl.uniform1f(uTime, t);
-          gl.uniform2f(uMouse, mx, my);
-          gl.uniform3f(uTint, tint[0], tint[1], tint[2]);
-          gl.uniform1f(uAudio, audioEnergy);
-          gl.drawArrays(gl.TRIANGLES, 0, 6);
-        }
-
-        if (entered && shaderEnabled && ambientShader) {
-          const { gl, prog, uRes, uTime, uMouse, uTint, uAudio, canvas } = ambientShader;
-          gl.useProgram(prog);
-          gl.uniform2f(uRes, canvas.width, canvas.height);
-          gl.uniform1f(uTime, t);
-          gl.uniform2f(uMouse, mx, my);
-          gl.uniform3f(uTint, tint[0], tint[1], tint[2]);
-          gl.uniform1f(uAudio, audioEnergy);
-          gl.drawArrays(gl.TRIANGLES, 0, 6);
-        }
-
-        drawWave(audioEnergy);
-
-        currentY += (targetY - currentY) * 0.18;
-        if (entered) {
-          scrollRoot.style.transform = `translate3d(0, ${(-currentY).toFixed(1)}px, 0)`;
-          updateDockActive();
-        }
-
+      function renderRain() {
         rctx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
-        for (const d of drops) {
-          d.x -= 1.6;
-          d.y += d.speed;
-          rctx.beginPath();
-          rctx.moveTo(d.x, d.y);
-          rctx.lineTo(d.x - 3.2, d.y + d.len);
-          rctx.strokeStyle = `rgba(196,214,242,${d.alpha})`;
-          rctx.stroke();
-          if (d.y > rainCanvas.height - 28) {
-            if (Math.random() < 0.085) {
-              ripples.push({ x: d.x, y: 86, rx: 2, maxRx: 36, alpha: 0.42 });
+        if (rainEnabled) {
+          rctx.lineWidth = 1;
+          for (const d of drops) {
+            rctx.strokeStyle = `rgba(255,255,255,${d.alpha})`;
+            rctx.beginPath();
+            rctx.moveTo(d.x, d.y);
+            rctx.lineTo(d.x - d.len * 0.18, d.y + d.len);
+            rctx.stroke();
+
+            d.x -= d.spd * 0.18;
+            d.y += d.spd;
+            if (d.y > rainCanvas.height) {
+              if (Math.random() < 0.24 && ripples.length < 36) {
+                ripples.push({
+                  x: d.x,
+                  y: rainCanvas.height - Math.random() * 84,
+                  r: 1,
+                  max: 14 + Math.random() * 18,
+                  a: 0.34
+                });
+              }
+              d.y = -d.len;
+              d.x = Math.random() * (rainCanvas.width + 120);
             }
-            d.y = -20;
-            d.x = Math.random() * (rainCanvas.width + 130);
+          }
+
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            const rp = ripples[i];
+            rctx.strokeStyle = `rgba(255,255,255,${rp.a})`;
+            rctx.beginPath();
+            rctx.ellipse(rp.x, rp.y, rp.r * 2.2, rp.r * 0.6, 0, 0, Math.PI * 2);
+            rctx.stroke();
+            rp.r += 0.45;
+            rp.a -= 0.012;
+            if (rp.a <= 0 || rp.r > rp.max) ripples.splice(i, 1);
           }
         }
-
-        pctx.clearRect(0, 0, puddleCanvas.width, 152);
-        for (let i = ripples.length - 1; i >= 0; i -= 1) {
-          const rp = ripples[i];
-          rp.rx += 0.85;
-          rp.alpha -= 0.014;
-          if (rp.alpha <= 0) {
-            ripples.splice(i, 1);
-            continue;
-          }
-          pctx.beginPath();
-          pctx.ellipse(rp.x, rp.y, rp.rx, rp.rx * 0.25, 0, 0, Math.PI * 2);
-          pctx.strokeStyle = `rgba(210,226,248,${rp.alpha})`;
-          pctx.stroke();
-        }
-
-        fctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-        const grad = fctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 38);
-        grad.addColorStop(0, "rgba(180,208,255,0.14)");
-        grad.addColorStop(1, "rgba(180,208,255,0)");
-        fctx.fillStyle = grad;
-        fctx.beginPath();
-        fctx.arc(pointer.x, pointer.y, 38, 0, Math.PI * 2);
-        fctx.fill();
-
-        for (let i = sparks.length - 1; i >= 0; i -= 1) {
-          const s = sparks[i];
-          s.x += s.vx;
-          s.y += s.vy;
-          s.life -= 0.045;
-          if (s.life <= 0) {
-            sparks.splice(i, 1);
-            continue;
-          }
-          fctx.fillStyle = `rgba(230,240,255,${s.life})`;
-          fctx.beginPath();
-          fctx.arc(s.x, s.y, 2 * s.life, 0, Math.PI * 2);
-          fctx.fill();
-        }
-
-        for (let i = bursts.length - 1; i >= 0; i -= 1) {
-          const b = bursts[i];
-          b.r += 2.3;
-          b.alpha -= 0.034;
-          if (b.alpha <= 0) {
-            bursts.splice(i, 1);
-            continue;
-          }
-          fctx.beginPath();
-          fctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-          fctx.strokeStyle = `rgba(218,232,252,${b.alpha})`;
-          fctx.stroke();
-        }
-
-        requestAnimationFrame(loop);
+        requestAnimationFrame(renderRain);
       }
+      requestAnimationFrame(renderRain);
 
-      requestAnimationFrame(loop);
+      /* ========================================================================
+         12. MATRIX OVERLAY (TOGGLEABLE)
+         ======================================================================== */
+      const matrixCanvas = document.getElementById("matrixCanvas");
+      const mctx = matrixCanvas.getContext("2d");
+      const glyphs = "01アイウエオカキクケコABCDEF$#%@";
+      let mDrops = [];
+      const mSize = 15;
+
+      function resizeMatrix() {
+        matrixCanvas.width = window.innerWidth;
+        matrixCanvas.height = window.innerHeight;
+        const cols = Math.floor(matrixCanvas.width / mSize);
+        mDrops = Array.from({ length: cols }, () => Math.random() * 40);
+      }
+      window.addEventListener("resize", resizeMatrix);
+      resizeMatrix();
+
+      setInterval(() => {
+        if (!matrixEnabled) return;
+        mctx.fillStyle = "rgba(7, 6, 10, 0.09)";
+        mctx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+        const rgb = THEME_RGB[currentTheme] || THEME_RGB.emerald;
+        mctx.fillStyle = `rgb(${Math.round(rgb[0] * 255)}, ${Math.round(rgb[1] * 255)}, ${Math.round(rgb[2] * 255)})`;
+        mctx.font = `${mSize}px JetBrains Mono, monospace`;
+        for (let i = 0; i < mDrops.length; i++) {
+          const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
+          mctx.fillText(ch, i * mSize, mDrops[i] * mSize);
+          if (mDrops[i] * mSize > matrixCanvas.height && Math.random() > 0.975) mDrops[i] = 0;
+          mDrops[i]++;
+        }
+      }, 48);
     })();
   </script>
 </body>
