@@ -7,19 +7,20 @@
   <meta name="theme-color" content="#06070c" />
   <style>
     :root {
-      --bg: #06070c;
-      --bg-elev: #0b0e16;
-      --panel: rgba(12, 15, 24, 0.86);
-      --panel-strong: rgba(9, 12, 19, 0.94);
+      --bg: #05060a;
+      --bg-elev: #0a0d15;
+      --panel: rgba(11, 14, 23, 0.88);
+      --panel-strong: rgba(8, 10, 17, 0.96);
       --panel-soft: rgba(255, 255, 255, 0.045);
-      --panel-hover: rgba(255, 255, 255, 0.09);
+      --panel-hover: rgba(255, 255, 255, 0.095);
       --line: rgba(255, 255, 255, 0.11);
-      --line-hi: rgba(255, 255, 255, 0.24);
-      --line-accent: rgba(165, 196, 255, 0.36);
+      --line-hi: rgba(255, 255, 255, 0.25);
+      --line-accent: rgba(165, 196, 255, 0.38);
       --text: #eef1f7;
-      --text-dim: rgba(238, 241, 247, 0.76);
+      --text-dim: rgba(238, 241, 247, 0.78);
       --muted: #8e97aa;
       --accent: #a5c4ff;
+      --accent-2: #7c9cff;
       --accent-soft: rgba(165, 196, 255, 0.14);
       --spotify: #1db954;
       --spotify-soft: rgba(29, 185, 84, 0.16);
@@ -39,6 +40,27 @@
       --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       --font-serif: Georgia, "Times New Roman", serif;
+    }
+
+    body[data-theme="violet"] {
+      --accent: #c4a5ff;
+      --accent-2: #8b5cf6;
+      --accent-soft: rgba(196, 165, 255, 0.16);
+      --line-accent: rgba(196, 165, 255, 0.42);
+    }
+
+    body[data-theme="emerald"] {
+      --accent: #6ee7b7;
+      --accent-2: #10b981;
+      --accent-soft: rgba(110, 231, 183, 0.15);
+      --line-accent: rgba(110, 231, 183, 0.4);
+    }
+
+    body[data-theme="crimson"] {
+      --accent: #fda4af;
+      --accent-2: #f43f5e;
+      --accent-soft: rgba(253, 164, 175, 0.15);
+      --line-accent: rgba(253, 164, 175, 0.4);
     }
 
     *,
@@ -66,12 +88,12 @@
     }
 
     ::selection {
-      background: rgba(165, 196, 255, 0.25);
+      background: var(--accent-soft);
       color: var(--text);
     }
 
     /* =========================================================================
-       GATE & SHADER INTRO
+       GATE & HARD GLSL SHADER
        ========================================================================= */
     .gate {
       position: fixed;
@@ -82,7 +104,7 @@
       cursor: pointer;
       user-select: none;
       overflow: hidden;
-      background: #05060b;
+      background: #040509;
       transition:
         transform 0.85s var(--ease-out),
         opacity 0.65s ease,
@@ -92,7 +114,7 @@
     .gate.is-leaving {
       transform: translate3d(0, -104%, 0);
       opacity: 0;
-      filter: blur(8px);
+      filter: blur(10px);
       pointer-events: none;
     }
 
@@ -103,13 +125,13 @@
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 45%, transparent 32%, rgba(4, 6, 11, 0.78) 100%),
+        radial-gradient(circle at 50% 45%, transparent 26%, rgba(3, 4, 8, 0.84) 100%),
         repeating-linear-gradient(
           180deg,
-          rgba(255, 255, 255, 0.018) 0px,
-          rgba(255, 255, 255, 0.018) 1px,
+          rgba(255, 255, 255, 0.022) 0px,
+          rgba(255, 255, 255, 0.022) 1px,
           transparent 1px,
-          transparent 4px
+          transparent 3px
         );
     }
 
@@ -128,24 +150,24 @@
       display: grid;
       gap: 18px;
       padding: 32px 24px;
-      max-width: 680px;
+      max-width: 720px;
       width: 100%;
     }
 
     .gate-kicker {
       font-size: 11px;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.32em;
       text-transform: uppercase;
-      color: rgba(238, 241, 247, 0.66);
+      color: rgba(238, 241, 247, 0.68);
     }
 
     .gate-title {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: clamp(54px, 12vw, 98px);
+      font-size: clamp(56px, 12vw, 104px);
       line-height: 0.9;
       letter-spacing: -0.035em;
-      text-shadow: 0 12px 42px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 14px 48px rgba(0, 0, 0, 0.75);
     }
 
     .gate-meta {
@@ -157,13 +179,14 @@
       color: var(--muted);
       letter-spacing: 0.14em;
       text-transform: uppercase;
+      flex-wrap: wrap;
     }
 
     .gate-meta span {
       padding: 4px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(8, 11, 18, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(8, 11, 18, 0.72);
     }
 
     .lang-switch {
@@ -172,7 +195,7 @@
       gap: 6px;
       padding: 5px;
       border-radius: 999px;
-      background: rgba(10, 13, 20, 0.78);
+      background: rgba(10, 13, 20, 0.8);
       border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(12px);
     }
@@ -187,7 +210,7 @@
       font-size: 12px;
       letter-spacing: 0.14em;
       cursor: pointer;
-      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     .lang-btn.active,
@@ -216,7 +239,7 @@
     .welcome-title {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: clamp(38px, 8vw, 72px);
+      font-size: clamp(40px, 8vw, 74px);
       line-height: 1;
     }
 
@@ -242,28 +265,26 @@
       font-size: 12px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: rgba(215, 226, 244, 0.9);
+      color: rgba(215, 226, 244, 0.92);
       animation: pulseCta 2.6s ease-in-out infinite;
     }
 
     @keyframes pulseCta {
-      0%, 100% { opacity: 0.62; }
+      0%, 100% { opacity: 0.6; }
       50% { opacity: 1; }
     }
 
     /* =========================================================================
-       ATMOSPHERE LAYERS (BACKDROP, SHADER AMBIENT, RAIN, FX, PUDDLES)
+       ATMOSPHERE LAYERS
        ========================================================================= */
     .backdrop {
       position: fixed;
       inset: -24px;
       z-index: -4;
       background:
-        radial-gradient(circle at 16% 14%, rgba(92, 134, 214, 0.18), transparent 46%),
-        radial-gradient(circle at 84% 78%, rgba(72, 98, 168, 0.16), transparent 52%),
-        radial-gradient(circle at 52% 45%, rgba(29, 185, 84, 0.05), transparent 60%),
-        linear-gradient(180deg, #07090f 0%, #05060a 58%, #080b13 100%);
-      transition: transform 0.35s var(--ease-out);
+        radial-gradient(circle at 16% 14%, rgba(92, 134, 214, 0.16), transparent 46%),
+        radial-gradient(circle at 84% 78%, rgba(72, 98, 168, 0.15), transparent 52%),
+        linear-gradient(180deg, #06080f 0%, #040509 58%, #070a12 100%);
     }
 
     .dots {
@@ -271,7 +292,7 @@
       inset: 0;
       z-index: -3;
       pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
       background-size: 20px 20px;
       mask-image: radial-gradient(circle at 50% 35%, black 35%, transparent 92%);
     }
@@ -283,7 +304,7 @@
       height: 100%;
       z-index: 4;
       pointer-events: none;
-      opacity: 0.34;
+      opacity: 0.48;
       mix-blend-mode: screen;
     }
 
@@ -306,14 +327,14 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 148px;
+      height: 152px;
       width: 100%;
       z-index: 26;
       pointer-events: none;
     }
 
     /* =========================================================================
-       SCROLL ROOT & PAGE LAYOUT
+       SCROLL ROOT & PAGE
        ========================================================================= */
     .scroll-root {
       position: fixed;
@@ -330,9 +351,9 @@
     }
 
     .page {
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 16px 16px 156px;
+      padding: 16px 16px 160px;
       display: grid;
       gap: 16px;
     }
@@ -440,7 +461,7 @@
     }
 
     /* =========================================================================
-       BENTO CARDS
+       BENTO GRID
        ========================================================================= */
     .bento-3 {
       display: grid;
@@ -470,8 +491,8 @@
       inset: 0;
       pointer-events: none;
       background: radial-gradient(
-        420px circle at var(--mx, 50%) var(--my, 0%),
-        rgba(165, 196, 255, 0.08),
+        440px circle at var(--mx, 50%) var(--my, 0%),
+        var(--accent-soft),
         transparent 62%
       );
       opacity: 0;
@@ -524,7 +545,6 @@
       height: 8px;
       border-radius: 50%;
       background: var(--offline);
-      box-shadow: 0 0 0 0 rgba(107, 114, 128, 0);
       transition: background 0.25s ease, box-shadow 0.25s ease;
     }
 
@@ -548,8 +568,7 @@
       min-height: 224px;
       border-radius: var(--radius-lg);
       border: 1px solid rgba(255, 255, 255, 0.07);
-      background:
-        radial-gradient(circle at 50% 35%, rgba(165, 196, 255, 0.16), rgba(8, 10, 16, 0.92));
+      background: radial-gradient(circle at 50% 35%, var(--accent-soft), rgba(8, 10, 16, 0.94));
       display: grid;
       place-items: center;
       padding: 20px;
@@ -609,15 +628,15 @@
     }
 
     /* =========================================================================
-       AUDIO & SPOTIFY EMBED
+       AUDIO, WAVEFORM & SPOTIFY EMBED
        ========================================================================= */
     .cover {
-      width: 156px;
-      height: 156px;
+      width: 154px;
+      height: 154px;
       margin: 0 auto;
       border-radius: var(--radius-lg);
       border: 1px solid var(--line);
-      background: linear-gradient(145deg, rgba(165, 196, 255, 0.22), rgba(20, 24, 36, 0.95));
+      background: linear-gradient(145deg, var(--accent-soft), rgba(20, 24, 36, 0.96));
       display: grid;
       place-items: center;
       font-family: var(--font-serif);
@@ -628,13 +647,22 @@
     }
 
     .cover.is-playing {
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
     }
 
     .cover img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
+    }
+
+    canvas#waveCanvas {
+      width: 100%;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(6, 8, 13, 0.72);
       display: block;
     }
 
@@ -735,7 +763,7 @@
     }
 
     input[type="range"].vol {
-      width: 78px;
+      width: 74px;
       accent-color: var(--accent);
       cursor: pointer;
     }
@@ -753,7 +781,7 @@
       width: 56px;
       height: 56px;
       border-radius: 50%;
-      border: 2px solid rgba(165, 196, 255, 0.35);
+      border: 2px solid var(--line-accent);
       background: #141926;
       display: grid;
       place-items: center;
@@ -836,7 +864,7 @@
       width: 44px;
       height: 44px;
       border-radius: 9px;
-      background: rgba(165, 196, 255, 0.16);
+      background: var(--accent-soft);
       display: grid;
       place-items: center;
       font-weight: 700;
@@ -852,7 +880,7 @@
     }
 
     /* =========================================================================
-       INTERACTIVE BRANCH ("ВЕТКА" / VAULT / LOGS / TERMINAL)
+       BRANCH (NODES + SHELL ONLY, NO TIMELINE, NO EXTRA TEXT)
        ========================================================================= */
     .branch-section {
       border-radius: var(--radius-xl);
@@ -945,35 +973,6 @@
       line-height: 1.5;
     }
 
-    .timeline {
-      display: grid;
-      gap: 10px;
-      border-left: 1px solid var(--line-accent);
-      margin-left: 8px;
-      padding-left: 16px;
-    }
-
-    .timeline-item {
-      position: relative;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.025);
-      font-size: 12px;
-    }
-
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: -21px;
-      top: 15px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px rgba(165, 196, 255, 0.6);
-    }
-
     .term-box {
       border-radius: var(--radius-md);
       border: 1px solid var(--line);
@@ -983,7 +982,7 @@
 
     .term-log {
       padding: 12px 14px;
-      max-height: 180px;
+      max-height: 200px;
       overflow-y: auto;
       font-size: 12px;
       line-height: 1.55;
@@ -1028,6 +1027,8 @@
       border-bottom: 1px solid var(--line);
       font-size: 12px;
       color: var(--muted);
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .win-body {
@@ -1083,32 +1084,20 @@
         grid-template-columns: 1fr;
       }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      .gate,
-      .scroll-root,
-      .card,
-      .showcase-word,
-      .btn,
-      .chip-link {
-        transition: none !important;
-        animation: none !important;
-      }
-    }
   </style>
 </head>
-<body>
+<body data-theme="ice">
   <!-- GATE -->
   <div class="gate" id="gate" role="button" tabindex="0" aria-label="Enter bio profile">
     <canvas id="shaderBg"></canvas>
     <div class="gate-ui">
-      <div class="gate-kicker">bio / assets-bio</div>
+      <div class="gate-kicker">assets-bio</div>
       <div class="gate-title">assets</div>
 
       <div class="gate-meta">
         <span>@extrapython</span>
         <span>lanyard ws</span>
-        <span>webgl + rain</span>
+        <span>glsl fbm</span>
       </div>
 
       <div class="lang-switch" id="gateLang">
@@ -1146,8 +1135,9 @@
         </div>
         <div class="hud-right">
           <button class="btn" id="hudLang" type="button">RU</button>
+          <button class="btn" id="themeBtn" type="button">theme: ice</button>
           <button class="btn" id="rainMode" type="button">rain: norm</button>
-          <button class="btn" id="shaderToggle" type="button">shader: on</button>
+          <button class="btn is-active" id="shaderToggle" type="button">shader: on</button>
           <button class="btn" id="copyBtn" type="button">copy @</button>
           <span class="pill-badge" id="clock">--:--</span>
         </div>
@@ -1191,6 +1181,7 @@
             </div>
           </div>
           <div class="cover" id="coverBox"><span id="coverLabel">01</span></div>
+          <canvas id="waveCanvas" width="320" height="36"></canvas>
           <div class="track-meta">
             <div class="track-name" id="trackTitle">Baby Cute — Универ</div>
             <div class="track-sub" id="trackFile">./track.m4a</div>
@@ -1255,16 +1246,12 @@
         </div>
       </section>
 
-      <!-- INTERACTIVE BRANCH -->
+      <!-- BRANCH (NODES + SHELL) -->
       <section class="branch-section" id="branch">
         <div class="branch-head">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span class="pill-badge live">branch / alt</span>
-            <span style="font-size:12px;color:var(--muted);">доп. ветка: заметки, таймлайн, консоль</span>
-          </div>
+          <span class="pill-badge live">branch / alt</span>
           <div class="branch-tabs" role="tablist">
             <button class="tab-btn is-active" data-tab="nodes" type="button">nodes</button>
-            <button class="tab-btn" data-tab="timeline" type="button">timeline</button>
             <button class="tab-btn" data-tab="terminal" type="button">shell</button>
           </div>
         </div>
@@ -1282,7 +1269,10 @@
             </div>
             <span>calc.py — Python</span>
           </div>
-          <span id="codeState">ready</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="btn" id="copyCodeBtn" type="button">copy</button>
+            <span id="codeState">ready</span>
+          </div>
         </div>
         <div class="win-body" id="codeBody"></div>
       </section>
@@ -1297,7 +1287,7 @@
     <a href="#code">calc.py</a>
   </nav>
 
-  <audio id="bgm" loop preload="auto"></audio>
+  <audio id="bgm" loop preload="auto" crossorigin="anonymous"></audio>
 
   <script>
     (() => {
@@ -1317,6 +1307,12 @@
       const HANDLE = "@ExtraPython";
       const SPOTIFY_EMBED_URL = "https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT?theme=0";
       const SHOWCASE_WORDS = ["assets", "bio", "lanyard", "shader"];
+      const THEMES = [
+        { id: "ice", label: "ice", rgb: [0.35, 0.56, 0.96] },
+        { id: "violet", label: "violet", rgb: [0.68, 0.42, 0.98] },
+        { id: "emerald", label: "emerald", rgb: [0.16, 0.82, 0.58] },
+        { id: "crimson", label: "crimson", rgb: [0.94, 0.28, 0.42] }
+      ];
 
       const i18n = {
         ru: {
@@ -1337,12 +1333,15 @@
       let entered = false;
       let welcomeTimer = null;
       let wordIdx = 0;
+      let themeIdx = 0;
+      let activeBranchTab = "nodes";
 
       const gate = document.getElementById("gate");
       const welcomeTitle = document.getElementById("welcomeTitle");
       const welcomeSub = document.getElementById("welcomeSub");
       const gateCta = document.getElementById("gateCta");
       const hudLang = document.getElementById("hudLang");
+      const themeBtn = document.getElementById("themeBtn");
       const copyBtn = document.getElementById("copyBtn");
       const scrollRoot = document.getElementById("scrollRoot");
       const wordEl = document.getElementById("word");
@@ -1367,6 +1366,7 @@
         clearTimeout(welcomeTimer);
         gate.classList.add("is-leaving");
         scrollRoot.classList.add("is-ready");
+        ensureAudioAnalyser();
         setBgm(true);
         startTyping();
         computeMaxScroll();
@@ -1405,6 +1405,13 @@
       hudLang.addEventListener("click", () => setLang(lang === "ru" ? "en" : "ru"));
       setLang("ru");
 
+      themeBtn.addEventListener("click", () => {
+        themeIdx = (themeIdx + 1) % THEMES.length;
+        const t = THEMES[themeIdx];
+        document.body.dataset.theme = t.id;
+        themeBtn.textContent = `theme: ${t.label}`;
+      });
+
       wordEl.addEventListener("click", () => {
         wordIdx = (wordIdx + 1) % SHOWCASE_WORDS.length;
         wordEl.textContent = SHOWCASE_WORDS[wordIdx];
@@ -1442,7 +1449,6 @@
 
       copyBtn.addEventListener("click", () => copyText(HANDLE, copyBtn, "copied"));
 
-      // Card hover spotlight
       document.querySelectorAll(".card").forEach((card) => {
         card.addEventListener("pointermove", (e) => {
           const r = card.getBoundingClientRect();
@@ -1452,7 +1458,7 @@
       });
 
       // =====================================================================
-      // AUDIO + SPOTIFY OVERRIDE + EMBED
+      // AUDIO + WEBAUDIO ANALYSER + SPOTIFY OVERRIDE + EMBED
       // =====================================================================
       const tracks = [
         { title: "Baby Cute — Универ", src: "./track.m4a" },
@@ -1462,6 +1468,9 @@
       let trackIdx = 0;
       let spotifyLive = null;
       let wasSpotify = false;
+      let audioCtx = null;
+      let analyser = null;
+      let freqData = null;
 
       const bgm = document.getElementById("bgm");
       const playBtn = document.getElementById("playBtn");
@@ -1477,9 +1486,26 @@
       const spotifyEmbedBox = document.getElementById("spotifyEmbedBox");
       const spotifyEmbedFrame = document.getElementById("spotifyEmbedFrame");
       const toggleSpotifyEmbed = document.getElementById("toggleSpotifyEmbed");
+      const waveCanvas = document.getElementById("waveCanvas");
+      const wctx = waveCanvas.getContext("2d");
       let targetVol = parseFloat(volSlider.value);
 
       spotifyEmbedFrame.src = SPOTIFY_EMBED_URL;
+
+      function ensureAudioAnalyser() {
+        if (audioCtx) return;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        try {
+          audioCtx = new Ctx();
+          const src = audioCtx.createMediaElementSource(bgm);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 128;
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+          src.connect(analyser);
+          analyser.connect(audioCtx.destination);
+        } catch {}
+      }
 
       const fmt = (s) => {
         if (!isFinite(s) || s < 0) return "0:00";
@@ -1533,6 +1559,10 @@
 
       async function setBgm(on) {
         if (spotifyLive) return;
+        ensureAudioAnalyser();
+        if (audioCtx && audioCtx.state === "suspended") {
+          try { await audioCtx.resume(); } catch {}
+        }
         if (on) {
           try {
             bgm.volume = targetVol;
@@ -1718,46 +1748,36 @@
       setInterval(pollLanyard, 30000);
 
       // =====================================================================
-      // INTERACTIVE BRANCH ("ВЕТКА")
+      // BRANCH (NODES + SHELL)
       // =====================================================================
       const branchBody = document.getElementById("branchBody");
       const termHistory = [
-        "[boot] assets-bio branch initialized",
-        "[discord] target=1337034794852417586 -> lanyard ws + rest fallback",
-        "[tg] handle=@ExtraPython",
-        "type 'help' for commands: status, tg, discord, rain, clear"
+        "[boot] assets-bio ready",
+        "[discord] 1337034794852417586",
+        "[tg] @ExtraPython",
+        "help | status | tg | discord | theme | rain | clear"
       ];
 
       function renderBranch(tab) {
+        activeBranchTab = tab;
         if (tab === "nodes") {
           branchBody.innerHTML = `
             <div class="branch-grid">
               <div class="branch-node">
                 <div class="branch-node-head"><span>node 01</span><span>discord</span></div>
                 <div class="branch-node-title">Lanyard Presence</div>
-                <div class="branch-node-text">Живой статус, .gif-аватар, кастомный статус (type 4) и мгновенный оверрайд под Spotify.</div>
+                <div class="branch-node-text">WS + REST, .gif-аватар, type 4 статус и Spotify override.</div>
               </div>
               <div class="branch-node">
                 <div class="branch-node-head"><span>node 02</span><span>telegram</span></div>
                 <div class="branch-node-title">@ExtraPython</div>
-                <div class="branch-node-text">Прямой контакт и ссылки на профиль без редиректов-прокладок.</div>
+                <div class="branch-node-text">Прямой контакт и ссылки на профиль.</div>
               </div>
               <div class="branch-node">
-                <div class="branch-node-head"><span>node 03</span><span>render</span></div>
-                <div class="branch-node-title">Shader + Rain Stack</div>
-                <div class="branch-node-text">WebGL-гейт, фоновый шейдер, капли, лужи с рябью и мягкий spring-скролл.</div>
+                <div class="branch-node-head"><span>node 03</span><span>glsl</span></div>
+                <div class="branch-node-title">FBM Shader + Rain</div>
+                <div class="branch-node-text">Domain warping, хроматический сдвиг, капли и лужи.</div>
               </div>
-            </div>
-          `;
-          return;
-        }
-
-        if (tab === "timeline") {
-          branchBody.innerHTML = `
-            <div class="timeline">
-              <div class="timeline-item"><b>v1.0</b> — базовый bento-профиль, гейт RU/EN и локальный плеер.</div>
-              <div class="timeline-item"><b>v1.4</b> — интеграция Lanyard по ID 1337034794852417586, сброс иконок и прогресс-бара.</div>
-              <div class="timeline-item"><b>v2.0</b> — WebSocket-стрим, поддержка .gif-аватарок, Spotify Embed и ветка shell.</div>
             </div>
           `;
           return;
@@ -1768,7 +1788,7 @@
             <div class="term-log" id="termLog">${termHistory.map((l) => `<div>${l}</div>`).join("")}</div>
             <form class="term-form" id="termForm">
               <span style="color:var(--accent);">$</span>
-              <input class="term-input" id="termInput" type="text" placeholder="help / status / tg / rain" autocomplete="off" />
+              <input class="term-input" id="termInput" type="text" placeholder="help / status / tg / theme / rain" autocomplete="off" />
               <button class="btn" type="submit">run</button>
             </form>
           </div>
@@ -1778,6 +1798,7 @@
         const termForm = document.getElementById("termForm");
         const termInput = document.getElementById("termInput");
         termLog.scrollTop = termLog.scrollHeight;
+        termInput.focus();
 
         termForm.addEventListener("submit", (e) => {
           e.preventDefault();
@@ -1785,21 +1806,27 @@
           if (!cmd) return;
           termHistory.push(`$ ${cmd}`);
           if (cmd === "help") {
-            termHistory.push("commands: help, status, tg, discord, rain, clear");
+            termHistory.push("help, status, tg, discord, theme, rain, clear");
           } else if (cmd === "status") {
-            termHistory.push(`discord=${dcStatus.textContent} | sync=${dcSyncLabel.textContent} | spotify=${spotifyLive ? spotifyLive.song : "off"}`);
+            termHistory.push(`dc=${dcStatus.textContent} | sync=${dcSyncLabel.textContent} | sp=${spotifyLive ? spotifyLive.song : "off"}`);
           } else if (cmd === "tg") {
-            termHistory.push("telegram: https://t.me/ExtraPython (@ExtraPython)");
+            termHistory.push("https://t.me/ExtraPython");
           } else if (cmd === "discord") {
-            termHistory.push(`discord id: ${DISCORD_CFG.userId}`);
+            termHistory.push(DISCORD_CFG.userId);
+          } else if (cmd === "theme") {
+            themeIdx = (themeIdx + 1) % THEMES.length;
+            const t = THEMES[themeIdx];
+            document.body.dataset.theme = t.id;
+            themeBtn.textContent = `theme: ${t.label}`;
+            termHistory.push(`theme -> ${t.label}`);
           } else if (cmd === "rain") {
             rainLevel = (rainLevel + 1) % 3;
             initRain();
-            termHistory.push(`rain mode -> ${modes[rainLevel]}`);
+            termHistory.push(`rain -> ${modes[rainLevel]}`);
           } else if (cmd === "clear") {
             termHistory.length = 0;
           } else {
-            termHistory.push(`unknown command: ${cmd}`);
+            termHistory.push(`unknown: ${cmd}`);
           }
           termInput.value = "";
           renderBranch("terminal");
@@ -1830,6 +1857,7 @@
       const codeWin = document.getElementById("code");
       const codeBody = document.getElementById("codeBody");
       const codeState = document.getElementById("codeState");
+      const copyCodeBtn = document.getElementById("copyCodeBtn");
       let typeTimer = null;
 
       function startTyping() {
@@ -1843,9 +1871,10 @@
             clearInterval(typeTimer);
             codeState.textContent = "ready";
           }
-        }, 24);
+        }, 22);
       }
 
+      copyCodeBtn.onclick = () => copyText(pyCode, copyCodeBtn, "copied");
       document.getElementById("codeReplay").onclick = startTyping;
       document.getElementById("codeMin").onclick = () => {
         codeWin.classList.toggle("is-min");
@@ -1861,9 +1890,9 @@
       document.getElementById("hudGreen").onclick = () => setBgm(bgm.paused);
 
       // =====================================================================
-      // WEBGL SHADERS (GATE + AMBIENT)
+      // HARD GLSL FBM SHADERS (GATE + AMBIENT)
       // =====================================================================
-      function initShader(canvas, speedMul, colorA, colorB, isGate = false) {
+      function initShader(canvas, speedMul, isGate) {
         const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
         if (!gl) return null;
 
@@ -1873,15 +1902,66 @@
           uniform vec2 u_res;
           uniform float u_time;
           uniform vec2 u_mouse;
+          uniform vec3 u_tint;
+          uniform float u_audio;
+
+          float hash(vec2 p) {
+            return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+          }
+
+          float noise(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            vec2 u = f * f * (3.0 - 2.0 * f);
+            return mix(
+              mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+              mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+              u.y
+            );
+          }
+
+          float fbm(vec2 p) {
+            float v = 0.0;
+            float a = 0.5;
+            mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+            for (int i = 0; i < 5; i++) {
+              v += a * noise(p);
+              p = rot * p * 2.04 + vec2(13.1, 7.7);
+              a *= 0.5;
+            }
+            return v;
+          }
+
           void main() {
-            vec2 uv = gl_FragCoord.xy / u_res.xy;
-            vec2 m = u_mouse / u_res.xy;
-            float d = length(uv - m);
-            float wave = sin(uv.x * 5.5 + u_time * ${speedMul.toFixed(2)}) * cos(uv.y * 4.5 - u_time * ${(speedMul * 0.72).toFixed(2)});
-            float glow = exp(-d * 4.2) * 0.32;
-            float mixAmt = clamp(wave * 0.5 + 0.5 + glow, 0.0, 1.0);
-            vec3 c = mix(vec3(${colorA}), vec3(${colorB}), mixAmt);
-            gl_FragColor = vec4(c, ${isGate ? "1.0" : "0.42"});
+            vec2 uv = (gl_FragCoord.xy - 0.5 * u_res.xy) / min(u_res.x, u_res.y);
+            vec2 m = (u_mouse - 0.5 * u_res.xy) / min(u_res.x, u_res.y);
+            float t = u_time * ${speedMul.toFixed(2)};
+
+            vec2 q = vec2(
+              fbm(uv * 2.2 + vec2(t * 0.22, -t * 0.16)),
+              fbm(uv * 2.2 + vec2(-t * 0.18, t * 0.24) + 5.2)
+            );
+
+            vec2 r = vec2(
+              fbm(uv * 2.8 + 2.4 * q + vec2(t * 0.14, t * 0.11)),
+              fbm(uv * 2.8 + 2.4 * q + vec2(-t * 0.12, -t * 0.19) + 1.7)
+            );
+
+            float f = fbm(uv * 1.9 + 2.6 * r + u_audio * 0.35);
+            float ridge = 1.0 - abs(f * 2.0 - 1.0);
+            ridge = pow(clamp(ridge, 0.0, 1.0), 3.0);
+
+            float distM = length(uv - m);
+            float halo = exp(-distM * 3.4) * (0.35 + u_audio * 0.45);
+
+            vec3 baseCol = vec3(0.015, 0.02, 0.038);
+            vec3 col = baseCol + u_tint * (f * 0.55 + ridge * 0.65 + halo);
+            col += vec3(0.06, 0.02, 0.08) * r.x * r.y;
+
+            float vig = smoothstep(1.45, 0.25, length(uv));
+            col *= vig;
+
+            gl_FragColor = vec4(col, ${isGate ? "1.0" : "0.48"});
           }
         `;
 
@@ -1909,33 +1989,24 @@
         const uRes = gl.getUniformLocation(prog, "u_res");
         const uTime = gl.getUniformLocation(prog, "u_time");
         const uMouse = gl.getUniformLocation(prog, "u_mouse");
+        const uTint = gl.getUniformLocation(prog, "u_tint");
+        const uAudio = gl.getUniformLocation(prog, "u_audio");
 
         const resize = () => {
-          canvas.width = window.innerWidth;
-          canvas.height = window.innerHeight;
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          canvas.width = Math.floor(window.innerWidth * dpr);
+          canvas.height = Math.floor(window.innerHeight * dpr);
           gl.viewport(0, 0, canvas.width, canvas.height);
         };
         resize();
         window.addEventListener("resize", resize);
 
-        return { gl, uRes, uTime, uMouse, canvas };
+        return { gl, prog, uRes, uTime, uMouse, uTint, uAudio, canvas };
       }
 
-      const gateShader = initShader(
-        document.getElementById("shaderBg"),
-        0.55,
-        "0.02, 0.03, 0.06",
-        "0.16, 0.24, 0.42",
-        true
-      );
+      const gateShader = initShader(document.getElementById("shaderBg"), 0.65, true);
       const ambientCanvas = document.getElementById("ambientShader");
-      const ambientShader = initShader(
-        ambientCanvas,
-        0.32,
-        "0.01, 0.02, 0.04",
-        "0.10, 0.18, 0.30",
-        false
-      );
+      const ambientShader = initShader(ambientCanvas, 0.42, false);
       let shaderEnabled = true;
       const shaderToggle = document.getElementById("shaderToggle");
       shaderToggle.addEventListener("click", () => {
@@ -1946,7 +2017,7 @@
       });
 
       // =====================================================================
-      // CLOCK, SMOOTH SCROLL, DOCK, RAIN, PUDDLES & FX
+      // CLOCK, SMOOTH SCROLL, DOCK, RAIN, PUDDLES, WAVE & FX
       // =====================================================================
       const clock = document.getElementById("clock");
       const tickClock = () => {
@@ -1993,8 +2064,7 @@
         let activeId = "bio";
         for (const s of sections) {
           if (!s.el) continue;
-          const top = s.el.getBoundingClientRect().top;
-          if (top <= window.innerHeight * 0.45) activeId = s.id;
+          if (s.el.getBoundingClientRect().top <= window.innerHeight * 0.45) activeId = s.id;
         }
         dockLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`));
       }
@@ -2016,10 +2086,10 @@
         pointer.y = e.clientY;
       }, { passive: true });
       window.addEventListener("pointerdown", (e) => {
-        bursts.push({ x: e.clientX, y: e.clientY, r: 6, maxR: 56, alpha: 0.75 });
+        bursts.push({ x: e.clientX, y: e.clientY, r: 6, maxR: 58, alpha: 0.78 });
         for (let i = 0; i < 12; i += 1) {
           const a = (Math.PI * 2 * i) / 12;
-          sparks.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * 2.9, vy: Math.sin(a) * 2.9, life: 1 });
+          sparks.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * 3.0, vy: Math.sin(a) * 3.0, life: 1 });
         }
       });
 
@@ -2037,8 +2107,8 @@
         rainCanvas.width = window.innerWidth;
         rainCanvas.height = window.innerHeight;
         puddleCanvas.width = window.innerWidth;
-        puddleCanvas.height = 148;
-        const count = [85, 195, 385][rainLevel];
+        puddleCanvas.height = 152;
+        const count = [90, 210, 410][rainLevel];
         drops = Array.from({ length: count }, () => ({
           x: Math.random() * window.innerWidth,
           y: Math.random() * window.innerHeight,
@@ -2065,6 +2135,29 @@
       let lastFpsTick = performance.now();
       const t0 = performance.now();
 
+      function drawWave(audioEnergy) {
+        const w = waveCanvas.width;
+        const h = waveCanvas.height;
+        wctx.clearRect(0, 0, w, h);
+        const bars = 40;
+        const gap = w / bars;
+        for (let i = 0; i < bars; i += 1) {
+          let amp = 0.14;
+          if (analyser && freqData && !bgm.paused) {
+            amp = (freqData[i % freqData.length] || 0) / 255;
+          } else if (spotifyLive) {
+            amp = 0.35 + 0.3 * Math.sin(performance.now() * 0.006 + i * 0.45);
+          } else if (!bgm.paused) {
+            amp = 0.25 + 0.25 * Math.abs(Math.sin(performance.now() * 0.004 + i * 0.35));
+          }
+          const bh = Math.max(4, (amp + audioEnergy * 0.2) * (h - 6));
+          const x = i * gap + gap * 0.2;
+          const y = (h - bh) * 0.5;
+          wctx.fillStyle = spotifyLive ? "rgba(29,185,84,0.75)" : "rgba(165,196,255,0.68)";
+          wctx.fillRect(x, y, Math.max(2, gap * 0.55), bh);
+        }
+      }
+
       function loop(now) {
         const t = (now - t0) * 0.001;
         frames += 1;
@@ -2074,23 +2167,44 @@
           lastFpsTick = now;
         }
 
+        let audioEnergy = 0;
+        if (analyser && freqData && !bgm.paused) {
+          analyser.getByteFrequencyData(freqData);
+          let sum = 0;
+          for (let i = 0; i < freqData.length; i += 1) sum += freqData[i];
+          audioEnergy = sum / (freqData.length * 255);
+        } else if (spotifyLive) {
+          audioEnergy = 0.35;
+        }
+
+        const tint = THEMES[themeIdx].rgb;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const mx = pointer.x * dpr;
+        const my = (window.innerHeight - pointer.y) * dpr;
+
         if (!entered && gateShader) {
-          const { gl, uRes, uTime, uMouse, canvas } = gateShader;
-          gl.useProgram(gl.getParameter(gl.CURRENT_PROGRAM));
+          const { gl, prog, uRes, uTime, uMouse, uTint, uAudio, canvas } = gateShader;
+          gl.useProgram(prog);
           gl.uniform2f(uRes, canvas.width, canvas.height);
           gl.uniform1f(uTime, t);
-          gl.uniform2f(uMouse, pointer.x, canvas.height - pointer.y);
+          gl.uniform2f(uMouse, mx, my);
+          gl.uniform3f(uTint, tint[0], tint[1], tint[2]);
+          gl.uniform1f(uAudio, audioEnergy);
           gl.drawArrays(gl.TRIANGLES, 0, 6);
         }
 
         if (entered && shaderEnabled && ambientShader) {
-          const { gl, uRes, uTime, uMouse, canvas } = ambientShader;
-          gl.useProgram(gl.getParameter(gl.CURRENT_PROGRAM));
+          const { gl, prog, uRes, uTime, uMouse, uTint, uAudio, canvas } = ambientShader;
+          gl.useProgram(prog);
           gl.uniform2f(uRes, canvas.width, canvas.height);
           gl.uniform1f(uTime, t);
-          gl.uniform2f(uMouse, pointer.x, canvas.height - pointer.y);
+          gl.uniform2f(uMouse, mx, my);
+          gl.uniform3f(uTint, tint[0], tint[1], tint[2]);
+          gl.uniform1f(uAudio, audioEnergy);
           gl.drawArrays(gl.TRIANGLES, 0, 6);
         }
+
+        drawWave(audioEnergy);
 
         currentY += (targetY - currentY) * 0.18;
         if (entered) {
@@ -2109,14 +2223,14 @@
           rctx.stroke();
           if (d.y > rainCanvas.height - 28) {
             if (Math.random() < 0.085) {
-              ripples.push({ x: d.x, y: 84, rx: 2, maxRx: 36, alpha: 0.42 });
+              ripples.push({ x: d.x, y: 86, rx: 2, maxRx: 36, alpha: 0.42 });
             }
             d.y = -20;
             d.x = Math.random() * (rainCanvas.width + 130);
           }
         }
 
-        pctx.clearRect(0, 0, puddleCanvas.width, 148);
+        pctx.clearRect(0, 0, puddleCanvas.width, 152);
         for (let i = ripples.length - 1; i >= 0; i -= 1) {
           const rp = ripples[i];
           rp.rx += 0.85;
